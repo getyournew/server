@@ -418,8 +418,7 @@
                     var(--cat-rgb, var(--accent-rgb)),
                     var(--brief-tint-alpha)
                 );
-                border: 1px solid
-                    rgba(var(--cat-rgb, var(--accent-rgb)), 0.28);
+                border: 1px solid rgba(var(--cat-rgb, var(--accent-rgb)), 0.28);
                 border-left: 4px solid rgb(var(--cat-rgb, var(--accent-rgb)));
                 border-radius: 12px;
                 padding: 12px 16px;
@@ -460,8 +459,7 @@
                     var(--cat-rgb, var(--accent-rgb)),
                     var(--mini-tint-alpha)
                 );
-                border: 1px solid
-                    rgba(var(--cat-rgb, var(--accent-rgb)), 0.26);
+                border: 1px solid rgba(var(--cat-rgb, var(--accent-rgb)), 0.26);
                 border-left: 3.5px solid rgb(var(--cat-rgb, var(--accent-rgb)));
                 border-radius: 8px;
                 padding: 10px 12px;
@@ -879,9 +877,340 @@
                 background: rgba(113, 113, 122, 0.28);
                 border-radius: 6px;
             }
+            /* =========================================================================
+                           7. LIQUID GLASS THEMES (GLASS-LIGHT & GLASS-DARK) + CUSTOM WALLPAPER
+                           ========================================================================= */
+            :root {
+                --glass-blur: 22px;
+                --glass-sat: 165%;
+                --glass-opacity: 0.42;
+                --glass-rim: 0.65;
+                --glass-sheen: 0.28;
+                --wp-blur: 0px;
+                --wp-dim: 0.14;
+            }
+
+            /* Lớp nền cố định phía sau toàn bộ giao diện */
+            #appWallpaperLayer {
+                position: fixed;
+                inset: 0;
+                z-index: -1;
+                pointer-events: none;
+                overflow: hidden;
+                display: none;
+                background-color: var(--bg-page);
+            }
+
+            html.has-wallpaper #appWallpaperLayer,
+            html[data-theme="glass-light"] #appWallpaperLayer,
+            html[data-theme="glass-dark"] #appWallpaperLayer {
+                display: block;
+            }
+
+            html.has-wallpaper,
+            html.has-wallpaper body,
+            html[data-theme="glass-light"],
+            html[data-theme="glass-light"] body,
+            html[data-theme="glass-dark"],
+            html[data-theme="glass-dark"] body {
+                background-color: transparent !important;
+            }
+
+            #appWallpaperImg {
+                position: absolute;
+                inset: calc(var(--wp-blur, 0px) * -1.6);
+                width: calc(100% + var(--wp-blur, 0px) * 3.2);
+                height: calc(100% + var(--wp-blur, 0px) * 3.2);
+                object-fit: cover;
+                object-position: center;
+                filter: blur(var(--wp-blur, 0px));
+                transition: filter 180ms var(--ease-std);
+                will-change: filter;
+            }
+
+            #appWallpaperDim {
+                position: absolute;
+                inset: 0;
+                background-color: rgba(10, 15, 28, var(--wp-dim, 0.14));
+                transition: background-color 180ms var(--ease-std);
+            }
+
+            /* Liquid Glass — Kính Sáng (giống mẫu Hoa Iris & Sóng lụa trắng) */
+            html[data-theme="glass-light"] {
+                --bg-page: #dce8f5;
+                --bg-surface: rgba(255, 255, 255, var(--glass-opacity, 0.42));
+                --bg-subtle: rgba(
+                    255,
+                    255,
+                    255,
+                    calc(var(--glass-opacity, 0.42) * 0.72)
+                );
+                --bg-hover: rgba(
+                    255,
+                    255,
+                    255,
+                    calc(var(--glass-opacity, 0.42) + 0.16)
+                );
+                --bg-active: rgba(
+                    255,
+                    255,
+                    255,
+                    calc(var(--glass-opacity, 0.42) + 0.24)
+                );
+                --bg-input: rgba(255, 255, 255, 0.58);
+
+                --text-primary: #0f172a;
+                --text-secondary: #1e293b;
+                --text-muted: #475569;
+
+                --border-hairline: rgba(255, 255, 255, 0.52);
+                --border-strong: rgba(255, 255, 255, 0.78);
+                --shadow-soft:
+                    0 12px 32px -10px rgba(15, 23, 42, 0.16),
+                    0 2px 8px rgba(15, 23, 42, 0.06);
+                --shadow-popover:
+                    0 20px 48px -12px rgba(15, 23, 42, 0.24),
+                    0 4px 12px rgba(15, 23, 42, 0.08);
+
+                --col-today-bg: rgba(var(--accent-rgb), 0.14);
+                --col-today-head: rgba(var(--accent-rgb), 0.24);
+                --col-tomorrow-bg: rgba(var(--tomorrow-rgb), 0.1);
+                --col-tomorrow-head: rgba(var(--tomorrow-rgb), 0.18);
+                --card-tint-alpha: 0.24;
+                --card-today-tint-alpha: 0.32;
+                --card-tomorrow-tint-alpha: 0.27;
+                --card-border-alpha: 0.52;
+                --brief-tint-alpha: 0.18;
+                --mini-tint-alpha: 0.16;
+
+                --glass-specular-shadow:
+                    inset 0 1px 0 0 rgba(255, 255, 255, var(--glass-rim, 0.65)),
+                    inset 1px 0 0 0
+                        rgba(255, 255, 255, calc(var(--glass-rim, 0.65) * 0.55)),
+                    inset 0 -1px 0 0 rgba(255, 255, 255, 0.22);
+                --glass-sheen-grad: linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, var(--glass-sheen, 0.28)) 0%,
+                    rgba(255, 255, 255, 0.04) 48%,
+                    rgba(255, 255, 255, 0.12) 100%
+                );
+                --glass-sticky-bg: rgba(255, 255, 255, 0.72);
+            }
+
+            /* Liquid Glass — Kính Tối (giống mẫu Settings nền đồi xanh) */
+            html[data-theme="glass-dark"] {
+                --tomorrow-ink: #38bdf8;
+                --bg-page: #0b111c;
+                --bg-surface: rgba(15, 23, 36, var(--glass-opacity, 0.44));
+                --bg-subtle: rgba(
+                    15,
+                    23,
+                    36,
+                    calc(var(--glass-opacity, 0.44) * 0.72)
+                );
+                --bg-hover: rgba(255, 255, 255, 0.12);
+                --bg-active: rgba(255, 255, 255, 0.18);
+                --bg-input: rgba(15, 23, 36, 0.56);
+
+                --text-primary: #f8fafc;
+                --text-secondary: #e2e8f0;
+                --text-muted: #cbd5e1;
+
+                --ok: #4ade80;
+                --ok-rgb: 74, 222, 128;
+                --warn: #fbbf24;
+                --warn-rgb: 251, 191, 36;
+                --err: #f87171;
+                --err-rgb: 248, 113, 113;
+
+                --border-hairline: rgba(255, 255, 255, 0.2);
+                --border-strong: rgba(255, 255, 255, 0.34);
+                --shadow-soft:
+                    0 16px 40px -12px rgba(0, 0, 0, 0.45),
+                    0 4px 12px rgba(0, 0, 0, 0.2);
+                --shadow-popover: 0 24px 56px -12px rgba(0, 0, 0, 0.62);
+
+                --col-today-bg: rgba(var(--accent-rgb), 0.2);
+                --col-today-head: rgba(var(--accent-rgb), 0.32);
+                --col-tomorrow-bg: rgba(var(--tomorrow-rgb), 0.14);
+                --col-tomorrow-head: rgba(var(--tomorrow-rgb), 0.22);
+                --card-tint-alpha: 0.28;
+                --card-today-tint-alpha: 0.36;
+                --card-tomorrow-tint-alpha: 0.32;
+                --card-border-alpha: 0.55;
+                --brief-tint-alpha: 0.24;
+                --mini-tint-alpha: 0.2;
+
+                --glass-specular-shadow:
+                    inset 0 1px 0 0
+                        rgba(255, 255, 255, calc(var(--glass-rim, 0.65) * 0.48)),
+                    inset 1px 0 0 0
+                        rgba(255, 255, 255, calc(var(--glass-rim, 0.65) * 0.24)),
+                    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08);
+                --glass-sheen-grad: linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, calc(var(--glass-sheen, 0.28) * 0.42))
+                        0%,
+                    rgba(255, 255, 255, 0.02) 52%,
+                    rgba(255, 255, 255, 0.06) 100%
+                );
+                --glass-sticky-bg: rgba(15, 23, 36, 0.72);
+            }
+
+            /* Áp dụng hiệu ứng quang học Liquid Glass cho các bề mặt chính */
+            html[data-theme^="glass-"] .ui-panel,
+            html[data-theme^="glass-"] .ui-modal,
+            html[data-theme^="glass-"] .gpa-stat-card,
+            html[data-theme^="glass-"] .gpa-course-card {
+                background-image: var(--glass-sheen-grad);
+                backdrop-filter: blur(var(--glass-blur, 22px))
+                    saturate(var(--glass-sat, 165%));
+                -webkit-backdrop-filter: blur(var(--glass-blur, 22px))
+                    saturate(var(--glass-sat, 165%));
+                box-shadow: var(--shadow-soft), var(--glass-specular-shadow);
+                border-radius: 20px;
+            }
+
+            html[data-theme^="glass-"] .ui-modal {
+                box-shadow: var(--shadow-popover), var(--glass-specular-shadow);
+            }
+
+            html[data-theme^="glass-"]
+                .ui-btn:not(.ui-btn-primary):not(.ui-btn-ghost),
+            html[data-theme^="glass-"] .ui-segment {
+                backdrop-filter: blur(12px) saturate(140%);
+                -webkit-backdrop-filter: blur(12px) saturate(140%);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            }
+
+            html[data-theme^="glass-"] .ui-segment-btn.is-active {
+                box-shadow:
+                    0 2px 8px rgba(15, 23, 42, 0.1),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            }
+
+            html[data-theme^="glass-"] .grid-slot {
+                background-color: transparent;
+            }
+
+            html[data-theme^="glass-"] .grid-slot-today {
+                background-color: var(--col-today-bg);
+            }
+
+            html[data-theme^="glass-"]
+                .grid-slot-tomorrow:not(.grid-slot-today) {
+                background-color: var(--col-tomorrow-bg);
+            }
+
+            html[data-theme^="glass-"] .grid-period-cell,
+            html[data-theme^="glass-"] .grid-head-cell,
+            html[data-theme^="glass-"] .grid-foot-cell {
+                background-color: var(--bg-subtle);
+            }
+
+            html[data-theme^="glass-"] .grid-sticky-col {
+                background-color: var(--glass-sticky-bg);
+                backdrop-filter: blur(16px) saturate(150%);
+                -webkit-backdrop-filter: blur(16px) saturate(150%);
+            }
+
+            html[data-theme^="glass-"] .course-block,
+            html[data-theme^="glass-"] .brief-card,
+            html[data-theme^="glass-"] .tomorrow-mini-card {
+                backdrop-filter: blur(10px) saturate(150%);
+                -webkit-backdrop-filter: blur(10px) saturate(150%);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+            }
+
+            html[data-theme="glass-dark"] .text-primary,
+            html[data-theme="glass-dark"] .course-block,
+            html[data-theme="glass-dark"] .brief-card {
+                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+            }
+
+            /* Modal cắt & canh hình nền */
+            .bg-crop-stage {
+                position: relative;
+                width: 100%;
+                height: 360px;
+                border-radius: 14px;
+                overflow: hidden;
+                background: repeating-conic-gradient(
+                        rgba(148, 163, 184, 0.14) 0% 25%,
+                        rgba(148, 163, 184, 0.04) 0% 50%
+                    )
+                    50% / 20px 20px;
+                border: 1px solid var(--border-strong);
+                touch-action: none;
+                cursor: grab;
+            }
+
+            @media (min-width: 1024px) {
+                .bg-crop-stage {
+                    height: 440px;
+                }
+            }
+
+            .bg-crop-stage:active {
+                cursor: grabbing;
+            }
+
+            .wp-preset-card {
+                position: relative;
+                height: 54px;
+                border-radius: 10px;
+                overflow: hidden;
+                border: 1.5px solid var(--border-hairline);
+                cursor: pointer;
+                transition:
+                    border-color 150ms var(--ease-std),
+                    transform 120ms var(--ease-std);
+            }
+
+            .wp-preset-card:hover {
+                border-color: var(--border-strong);
+                transform: translateY(-1px);
+            }
+
+            .wp-preset-card.is-selected {
+                border-color: var(--accent);
+                box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.28);
+            }
+
+            .align-9-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 4px;
+            }
+
+            .align-9-btn {
+                height: 28px;
+                border-radius: 6px;
+                font-size: 11px;
+                font-weight: 500;
+                border: 1px solid var(--border-hairline);
+                background-color: var(--bg-surface);
+                color: var(--text-secondary);
+                cursor: pointer;
+                transition:
+                    background-color 140ms var(--ease-std),
+                    border-color 140ms var(--ease-std),
+                    color 140ms var(--ease-std);
+            }
+
+            .align-9-btn:hover {
+                background-color: var(--bg-subtle);
+                border-color: var(--accent);
+                color: var(--accent);
+            }
         </style>
     </head>
     <body class="antialiased">
+        <!-- Lớp hình nền tùy chỉnh cho chế độ Liquid Glass -->
+        <div id="appWallpaperLayer" aria-hidden="true">
+            <img id="appWallpaperImg" alt="" />
+            <div id="appWallpaperDim"></div>
+        </div>
         <main
             class="app-shell-enter max-w-[1480px] mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col gap-4"
         >
@@ -904,9 +1233,17 @@
                             aria-hidden="true"
                         >
                             <svg class="ui-icon" viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="18" rx="2" />
+                                <rect
+                                    x="3"
+                                    y="4"
+                                    width="18"
+                                    height="18"
+                                    rx="2"
+                                />
                                 <path d="M16 2v4M8 2v4M3 10h18" />
-                                <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
+                                <path
+                                    d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"
+                                />
                             </svg>
                         </div>
 
@@ -943,7 +1280,9 @@
                                 <span id="weekSubtitle">
                                     Chưa có dữ liệu thời khóa biểu
                                 </span>
-                                <span class="text-muted" aria-hidden="true">/</span>
+                                <span class="text-muted" aria-hidden="true"
+                                    >/</span
+                                >
                                 <span
                                     class="inline-flex items-center gap-1.5 font-mono-num text-[12px] text-primary"
                                 >
@@ -990,7 +1329,10 @@
                             class="ui-btn ui-btn-sm"
                             title="Chuyển đổi nền: Light, Warm Paper, Dark"
                         >
-                            <span id="themeModeIcon" class="inline-flex items-center text-secondary"></span>
+                            <span
+                                id="themeModeIcon"
+                                class="inline-flex items-center text-secondary"
+                            ></span>
                             <span id="themeModeLabel">Light</span>
                         </button>
 
@@ -1002,10 +1344,17 @@
                             class="ui-btn ui-btn-sm"
                             title="Tùy chỉnh nền, màu nhấn và tỷ lệ hiển thị"
                         >
-                            <svg class="ui-icon text-secondary" viewBox="0 0 24 24">
-                                <path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" />
+                            <svg
+                                class="ui-icon text-secondary"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"
+                                />
                                 <path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
-                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                                <path
+                                    d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                                />
                             </svg>
                             <span>Hiển thị</span>
                             <span
@@ -1022,7 +1371,10 @@
                             onclick="goToToday()"
                             class="ui-btn ui-btn-sm"
                         >
-                            <svg class="ui-icon text-secondary" viewBox="0 0 24 24">
+                            <svg
+                                class="ui-icon text-secondary"
+                                viewBox="0 0 24 24"
+                            >
                                 <circle cx="12" cy="12" r="9" />
                                 <path d="M12 7v5l3 2" />
                             </svg>
@@ -1036,9 +1388,13 @@
                             class="ui-btn ui-btn-sm ui-btn-primary"
                         >
                             <svg class="ui-icon" viewBox="0 0 24 24">
-                                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                                <path
+                                    d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
+                                />
                                 <path d="M3 3v5h5" />
-                                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                                <path
+                                    d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"
+                                />
                                 <path d="M16 16h5v5" />
                             </svg>
                             <span>Đồng bộ SGU</span>
@@ -1053,7 +1409,11 @@
                 >
                     <!-- Primary App Tabs -->
                     <div class="flex flex-wrap items-center gap-3">
-                        <div class="ui-segment" role="tablist" aria-label="Chuyển đổi chức năng">
+                        <div
+                            class="ui-segment"
+                            role="tablist"
+                            aria-label="Chuyển đổi chức năng"
+                        >
                             <button
                                 type="button"
                                 role="tab"
@@ -1062,8 +1422,17 @@
                                 onclick="switchMainTab('timetable')"
                                 class="ui-segment-btn is-active inline-flex items-center gap-2"
                             >
-                                <svg class="ui-icon w-3.5 h-3.5" viewBox="0 0 24 24">
-                                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                                <svg
+                                    class="ui-icon w-3.5 h-3.5"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <rect
+                                        x="3"
+                                        y="4"
+                                        width="18"
+                                        height="18"
+                                        rx="2"
+                                    />
                                     <path d="M16 2v4M8 2v4M3 10h18" />
                                 </svg>
                                 <span>Thời khóa biểu</span>
@@ -1076,7 +1445,10 @@
                                 onclick="switchMainTab('gpa')"
                                 class="ui-segment-btn inline-flex items-center gap-2"
                             >
-                                <svg class="ui-icon w-3.5 h-3.5" viewBox="0 0 24 24">
+                                <svg
+                                    class="ui-icon w-3.5 h-3.5"
+                                    viewBox="0 0 24 24"
+                                >
                                     <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
                                     <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
                                 </svg>
@@ -1138,8 +1510,13 @@
                             onclick="openSummaryModal()"
                             class="ui-btn ui-btn-sm"
                         >
-                            <svg class="ui-icon text-secondary" viewBox="0 0 24 24">
-                                <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+                            <svg
+                                class="ui-icon text-secondary"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"
+                                />
                             </svg>
                             <span>Danh sách đã chọn</span>
                         </button>
@@ -1161,7 +1538,10 @@
                         id="gpaHeaderActions"
                         class="hidden flex-wrap items-center gap-2"
                     >
-                        <div class="ui-segment" title="Chọn hệ quy đổi từ thang 10 sang thang 4">
+                        <div
+                            class="ui-segment"
+                            title="Chọn hệ quy đổi từ thang 10 sang thang 4"
+                        >
                             <button
                                 type="button"
                                 id="btnGpaScale8"
@@ -1185,8 +1565,17 @@
                             onclick="toggleGpaScaleTable()"
                             class="ui-btn ui-btn-sm"
                         >
-                            <svg class="ui-icon text-secondary" viewBox="0 0 24 24">
-                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <svg
+                                class="ui-icon text-secondary"
+                                viewBox="0 0 24 24"
+                            >
+                                <rect
+                                    x="3"
+                                    y="3"
+                                    width="18"
+                                    height="18"
+                                    rx="2"
+                                />
                                 <path d="M3 9h18M3 15h18M9 3v18" />
                             </svg>
                             <span>Bảng quy đổi</span>
@@ -1198,8 +1587,13 @@
                             class="ui-btn ui-btn-sm"
                             title="Sao lưu bảng điểm ra tệp JSON"
                         >
-                            <svg class="ui-icon text-secondary" viewBox="0 0 24 24">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <svg
+                                class="ui-icon text-secondary"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                                />
                                 <polyline points="7 10 12 15 17 10" />
                                 <line x1="12" y1="15" x2="12" y2="3" />
                             </svg>
@@ -1212,8 +1606,13 @@
                             class="ui-btn ui-btn-sm"
                             title="Khôi phục bảng điểm từ tệp JSON"
                         >
-                            <svg class="ui-icon text-secondary" viewBox="0 0 24 24">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <svg
+                                class="ui-icon text-secondary"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                                />
                                 <polyline points="17 8 12 3 7 8" />
                                 <line x1="12" y1="3" x2="12" y2="15" />
                             </svg>
@@ -1234,76 +1633,91 @@
                  TAB 1: TIMETABLE WORKSPACE
                  ======================================================================= -->
             <div id="timetableTabPanel" class="flex flex-col gap-4">
-            <!-- =======================================================================
+                <!-- =======================================================================
                  2. SEMESTER & WEEK NAVIGATOR
                  ======================================================================= -->
-            <section
-                id="weekNavigatorBar"
-                class="ui-panel px-4 sm:px-5 py-3"
-            ></section>
+                <section
+                    id="weekNavigatorBar"
+                    class="ui-panel px-4 sm:px-5 py-3"
+                ></section>
 
-            <!-- =======================================================================
+                <!-- =======================================================================
                  3. TODAY & TOMORROW LECTURE BRIEF (MOMENT 2)
                  ======================================================================= -->
-            <section
-                id="todayHeroSpotlight"
-                class="hidden ui-panel p-4 sm:p-5"
-            ></section>
+                <section
+                    id="todayHeroSpotlight"
+                    class="hidden ui-panel p-4 sm:p-5"
+                ></section>
 
-            <!-- =======================================================================
+                <!-- =======================================================================
                  4. 14x7 ACADEMIC TIMETABLE GRID (MOMENT 1)
                  ======================================================================= -->
-            <section id="timetableShell" class="ui-panel overflow-hidden">
-                <div
-                    id="timetableEmptyState"
-                    class="px-6 py-12 sm:py-16 flex flex-col items-center justify-center text-center gap-4"
-                >
+                <section id="timetableShell" class="ui-panel overflow-hidden">
                     <div
-                        class="w-12 h-12 rounded-[12px] flex items-center justify-center"
-                        style="
-                            background-color: var(--bg-subtle);
-                            border: 1px solid var(--border-hairline);
-                            color: var(--text-secondary);
-                        "
-                        aria-hidden="true"
+                        id="timetableEmptyState"
+                        class="px-6 py-12 sm:py-16 flex flex-col items-center justify-center text-center gap-4"
                     >
-                        <svg class="ui-icon w-6 h-6" viewBox="0 0 24 24">
-                            <rect x="3" y="4" width="18" height="18" rx="2" />
-                            <path d="M16 2v4M8 2v4M3 10h18" />
-                        </svg>
+                        <div
+                            class="w-12 h-12 rounded-[12px] flex items-center justify-center"
+                            style="
+                                background-color: var(--bg-subtle);
+                                border: 1px solid var(--border-hairline);
+                                color: var(--text-secondary);
+                            "
+                            aria-hidden="true"
+                        >
+                            <svg class="ui-icon w-6 h-6" viewBox="0 0 24 24">
+                                <rect
+                                    x="3"
+                                    y="4"
+                                    width="18"
+                                    height="18"
+                                    rx="2"
+                                />
+                                <path d="M16 2v4M8 2v4M3 10h18" />
+                            </svg>
+                        </div>
+                        <div class="flex flex-col gap-1 max-w-md">
+                            <h2 class="text-[16px] font-semibold text-primary">
+                                Chưa có dữ liệu thời khóa biểu trên thiết bị này
+                            </h2>
+                            <p
+                                class="text-[13px] text-secondary leading-relaxed"
+                            >
+                                Mở Đồng bộ SGU và đăng nhập bằng tài khoản cổng
+                                đào tạo để tải toàn bộ học kỳ về lưu cục bộ trên
+                                trình duyệt.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="openLiveSyncModal()"
+                            class="ui-btn ui-btn-primary"
+                        >
+                            <svg class="ui-icon" viewBox="0 0 24 24">
+                                <path
+                                    d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
+                                />
+                                <path d="M3 3v5h5" />
+                                <path
+                                    d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"
+                                />
+                                <path d="M16 16h5v5" />
+                            </svg>
+                            <span>Đồng bộ SGU ngay</span>
+                        </button>
                     </div>
-                    <div class="flex flex-col gap-1 max-w-md">
-                        <h2 class="text-[16px] font-semibold text-primary">
-                            Chưa có dữ liệu thời khóa biểu trên thiết bị này
-                        </h2>
-                        <p class="text-[13px] text-secondary leading-relaxed">
-                            Mở Đồng bộ SGU và đăng nhập bằng tài khoản cổng đào
-                            tạo để tải toàn bộ học kỳ về lưu cục bộ trên trình
-                            duyệt.
-                        </p>
-                    </div>
-                    <button
-                        type="button"
-                        onclick="openLiveSyncModal()"
-                        class="ui-btn ui-btn-primary"
-                    >
-                        <svg class="ui-icon" viewBox="0 0 24 24">
-                            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                            <path d="M3 3v5h5" />
-                            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-                            <path d="M16 16h5v5" />
-                        </svg>
-                        <span>Đồng bộ SGU ngay</span>
-                    </button>
-                </div>
 
-                <div
-                    id="timetableGridWrapper"
-                    class="hidden timetable-viewport"
-                >
-                    <div id="timetableGrid" class="sgu-grid text-[12px]"></div>
-                </div>
-            </section>
+                    <div
+                        id="timetableGridWrapper"
+                        class="hidden timetable-viewport"
+                    >
+                        <div
+                            id="timetableGrid"
+                            class="sgu-grid text-[12px]"
+                        ></div>
+                    </div>
+                </section>
             </div>
 
             <!-- =======================================================================
@@ -1360,9 +1774,14 @@
                                 class="ui-btn ui-btn-sm"
                                 title="Lấy danh sách môn học từ thời khóa biểu đã đồng bộ"
                             >
-                                <svg class="ui-icon text-secondary" viewBox="0 0 24 24">
+                                <svg
+                                    class="ui-icon text-secondary"
+                                    viewBox="0 0 24 24"
+                                >
                                     <path d="M12 3v12m0 0-4-4m4 4 4-4" />
-                                    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+                                    <path
+                                        d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+                                    />
                                 </svg>
                                 <span>Nhập môn từ TKB</span>
                             </button>
@@ -1530,7 +1949,7 @@
                 <span class="text-[12px] font-medium text-secondary">
                     Bề mặt nền
                 </span>
-                <div id="themeModeSwitcherGrid" class="grid grid-cols-3 gap-2">
+                <div id="themeModeSwitcherGrid" class="grid grid-cols-2 gap-2">
                     <button
                         type="button"
                         data-theme-mode="light"
@@ -1555,6 +1974,125 @@
                     >
                         Dark
                     </button>
+                    <button
+                        type="button"
+                        data-theme-mode="glass-light"
+                        onclick="setThemeMode('glass-light')"
+                        class="ui-btn ui-btn-sm"
+                    >
+                        Kính sáng
+                    </button>
+                    <button
+                        type="button"
+                        data-theme-mode="glass-dark"
+                        onclick="setThemeMode('glass-dark')"
+                        class="ui-btn ui-btn-sm col-span-2"
+                    >
+                        Kính tối (Liquid Glass)
+                    </button>
+                </div>
+
+                <!-- Khu vực tùy chỉnh nhanh Hình nền & Liquid Glass -->
+                <div
+                    class="mt-2 p-3 rounded-[12px] flex flex-col gap-2.5"
+                    style="
+                        background-color: var(--bg-subtle);
+                        border: 1px solid var(--border-hairline);
+                    "
+                >
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[12px] font-medium text-primary">
+                            Hình nền & Liquid Glass
+                        </span>
+                        <button
+                            type="button"
+                            onclick="openBgStudioModal()"
+                            class="ui-btn ui-btn-sm ui-btn-primary h-7 px-2.5 text-[11px]"
+                        >
+                            Đổi & Cắt ảnh
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <div
+                            class="flex items-center justify-between text-[11px] text-secondary"
+                        >
+                            <span>Độ mờ kính (Blur)</span>
+                            <span id="popGlassBlurVal" class="font-mono-num"
+                                >22px</span
+                            >
+                        </div>
+                        <input
+                            type="range"
+                            id="popGlassBlurSlider"
+                            min="4"
+                            max="40"
+                            step="1"
+                            value="22"
+                            oninput="
+                                updateGlassSetting(
+                                    'glassBlur',
+                                    Number(this.value),
+                                )
+                            "
+                            class="w-full cursor-pointer"
+                            style="accent-color: var(--accent)"
+                        />
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <div
+                            class="flex items-center justify-between text-[11px] text-secondary"
+                        >
+                            <span>Độ đục kính (Opacity)</span>
+                            <span id="popGlassOpacityVal" class="font-mono-num"
+                                >42%</span
+                            >
+                        </div>
+                        <input
+                            type="range"
+                            id="popGlassOpacitySlider"
+                            min="16"
+                            max="82"
+                            step="1"
+                            value="42"
+                            oninput="
+                                updateGlassSetting(
+                                    'glassOpacity',
+                                    Number(this.value) / 100,
+                                )
+                            "
+                            class="w-full cursor-pointer"
+                            style="accent-color: var(--accent)"
+                        />
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <div
+                            class="flex items-center justify-between text-[11px] text-secondary"
+                        >
+                            <span>Phủ tối ảnh nền</span>
+                            <span id="popWpDimVal" class="font-mono-num"
+                                >14%</span
+                            >
+                        </div>
+                        <input
+                            type="range"
+                            id="popWpDimSlider"
+                            min="0"
+                            max="70"
+                            step="1"
+                            value="14"
+                            oninput="
+                                updateGlassSetting(
+                                    'wpDim',
+                                    Number(this.value) / 100,
+                                )
+                            "
+                            class="w-full cursor-pointer"
+                            style="accent-color: var(--accent)"
+                        />
+                    </div>
                 </div>
             </div>
 
@@ -1571,7 +2109,10 @@
                         #1D4ED8
                     </span>
                 </div>
-                <div id="presetPaletteList" class="grid grid-cols-2 gap-2"></div>
+                <div
+                    id="presetPaletteList"
+                    class="grid grid-cols-2 gap-2"
+                ></div>
 
                 <label
                     class="ui-btn ui-btn-sm justify-between px-3 cursor-pointer"
@@ -1700,8 +2241,14 @@
                                 title="Hiện hoặc ẩn mật khẩu"
                                 aria-label="Hiện hoặc ẩn mật khẩu"
                             >
-                                <svg id="iconTogglePass" class="ui-icon" viewBox="0 0 24 24">
-                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                                <svg
+                                    id="iconTogglePass"
+                                    class="ui-icon"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"
+                                    />
                                     <circle cx="12" cy="12" r="3" />
                                 </svg>
                             </button>
@@ -1730,9 +2277,7 @@
                 </div>
 
                 <!-- Scope & Local MSSV Memory -->
-                <div
-                    class="flex flex-wrap items-center justify-between gap-3"
-                >
+                <div class="flex flex-wrap items-center justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="text-[12px] text-secondary">
                             Phạm vi quét
@@ -1960,7 +2505,8 @@
                             <span
                                 id="hudPercentText"
                                 class="text-zinc-100 font-medium shrink-0"
-                                >  0%</span
+                            >
+                                0%</span
                             >
                         </div>
                     </div>
@@ -2154,11 +2700,21 @@
                                 id="gpaImportDefaultPreset"
                                 class="ui-input w-full"
                             >
-                                <option value="40-60">0.4 Quá trình · 0.6 Cuối kỳ</option>
-                                <option value="50-50">0.5 Quá trình · 0.5 Cuối kỳ</option>
-                                <option value="30-70">0.3 Quá trình · 0.7 Cuối kỳ</option>
-                                <option value="20-30-50">0.2 CC · 0.3 GK · 0.5 CK</option>
-                                <option value="10-30-60">0.1 CC · 0.3 GK · 0.6 CK</option>
+                                <option value="40-60">
+                                    0.4 Quá trình · 0.6 Cuối kỳ
+                                </option>
+                                <option value="50-50">
+                                    0.5 Quá trình · 0.5 Cuối kỳ
+                                </option>
+                                <option value="30-70">
+                                    0.3 Quá trình · 0.7 Cuối kỳ
+                                </option>
+                                <option value="20-30-50">
+                                    0.2 CC · 0.3 GK · 0.5 CK
+                                </option>
+                                <option value="10-30-60">
+                                    0.1 CC · 0.3 GK · 0.6 CK
+                                </option>
                             </select>
                         </div>
                     </div>
@@ -2196,6 +2752,461 @@
         </div>
 
         <!-- Toast Notification (quiet surface, named property transition) -->
+        <!-- =========================================================================
+                     MODAL: BACKGROUND STUDIO — THAY ĐỔI, CANH & CẮT HÌNH NỀN LIQUID GLASS
+                     ========================================================================= -->
+        <div
+            id="bgStudioModal"
+            class="fixed inset-0 z-[75] hidden items-center justify-center p-3 sm:p-5 overflow-y-auto"
+            style="background-color: rgba(15, 23, 42, 0.62)"
+            onclick="if (event.target === this) closeBgStudioModal();"
+        >
+            <div
+                class="ui-modal max-w-5xl w-full p-4 sm:p-5 flex flex-col gap-4 my-auto"
+            >
+                <!-- Header -->
+                <div
+                    class="flex items-center justify-between gap-3 pb-3"
+                    style="border-bottom: 1px solid var(--border-hairline)"
+                >
+                    <div class="flex flex-col gap-0.5">
+                        <h2 class="text-[16px] font-semibold text-primary">
+                            Tùy chỉnh hình nền & Liquid Glass
+                        </h2>
+                        <p class="text-[12px] text-secondary">
+                            Tải ảnh hoặc chọn mẫu có sẵn, kéo trực tiếp trên
+                            khung để canh vị trí, phóng to, xoay và cắt.
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="closeBgStudioModal()"
+                        class="ui-btn ui-btn-icon-sm ui-btn-ghost shrink-0"
+                        aria-label="Đóng trình cắt ảnh nền"
+                    >
+                        <svg class="ui-icon" viewBox="0 0 24 24">
+                            <path d="M18 6 6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Main Layout: Interactive Cropper + Controls -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                    <!-- Left: Canvas Cropper -->
+                    <div class="lg:col-span-7 flex flex-col gap-3">
+                        <div class="bg-crop-stage" id="bgCropStage">
+                            <canvas
+                                id="bgCropCanvas"
+                                class="w-full h-full block"
+                            ></canvas>
+
+                            <!-- Khung preview mẫu Liquid Glass thu nhỏ -->
+                            <div
+                                id="bgGlassMiniPreview"
+                                class="pointer-events-none absolute bottom-3 left-3 px-3 py-2 rounded-[14px] flex flex-col gap-0.5 text-[11px]"
+                                style="
+                                    background: var(--bg-surface);
+                                    border: 1px solid var(--border-strong);
+                                    backdrop-filter: blur(
+                                            var(--glass-blur, 22px)
+                                        )
+                                        saturate(var(--glass-sat, 165%));
+                                    -webkit-backdrop-filter: blur(
+                                            var(--glass-blur, 22px)
+                                        )
+                                        saturate(var(--glass-sat, 165%));
+                                    box-shadow:
+                                        0 8px 24px rgba(0, 0, 0, 0.18),
+                                        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+                                    color: var(--text-primary);
+                                "
+                            >
+                                <span class="font-semibold"
+                                    >Xem thử kính mờ</span
+                                >
+                                <span class="font-mono-num opacity-80">
+                                    Kéo ảnh để canh · Cuộn để zoom
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Transform Bar -->
+                        <div
+                            class="flex flex-wrap items-center justify-between gap-2"
+                        >
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button
+                                    type="button"
+                                    onclick="triggerBgFileUpload()"
+                                    class="ui-btn ui-btn-sm ui-btn-primary"
+                                >
+                                    Tải ảnh từ máy
+                                </button>
+                                <input
+                                    type="file"
+                                    id="bgUploadFileInput"
+                                    accept="image/*"
+                                    onchange="handleBgFileSelected(event)"
+                                    class="hidden"
+                                />
+                                <button
+                                    type="button"
+                                    onclick="bgEditorFitMode('fill')"
+                                    class="ui-btn ui-btn-sm"
+                                    title="Lấp đầy khung cắt"
+                                >
+                                    Lấp đầy
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="bgEditorFitMode('fit')"
+                                    class="ui-btn ui-btn-sm"
+                                    title="Hiển thị trọn ảnh"
+                                >
+                                    Vừa khung
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="bgEditorRotateStep(90)"
+                                    class="ui-btn ui-btn-sm"
+                                    title="Xoay 90 độ"
+                                >
+                                    Xoay 90°
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="bgEditorToggleFlip('h')"
+                                    class="ui-btn ui-btn-sm"
+                                    title="Lật ngang ảnh"
+                                >
+                                    Lật ngang
+                                </button>
+                            </div>
+
+                            <label
+                                class="inline-flex items-center gap-1.5 text-[12px] text-secondary cursor-pointer"
+                            >
+                                <input
+                                    type="checkbox"
+                                    id="bgTogglePreviewCard"
+                                    checked
+                                    onchange="toggleBgMiniPreview(this.checked)"
+                                    style="accent-color: var(--accent)"
+                                />
+                                <span>Hiện thẻ kính mẫu</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Right: Presets, Ratio, 9-Point Align & Sliders -->
+                    <div
+                        class="lg:col-span-5 flex flex-col gap-3 max-h-[490px] overflow-y-auto pr-1"
+                    >
+                        <!-- 4 Hình nền mẫu dựng sẵn -->
+                        <div class="flex flex-col gap-1.5">
+                            <span
+                                class="text-[12px] font-medium text-secondary"
+                            >
+                                Hình nền mẫu Liquid Glass
+                            </span>
+                            <div
+                                id="bgPresetGrid"
+                                class="grid grid-cols-2 gap-2"
+                            ></div>
+                        </div>
+
+                        <!-- Tỷ lệ cắt -->
+                        <div class="flex flex-col gap-1.5">
+                            <span
+                                class="text-[12px] font-medium text-secondary"
+                            >
+                                Tỷ lệ khung cắt
+                            </span>
+                            <div
+                                id="bgAspectRatioGroup"
+                                class="flex flex-wrap gap-1.5"
+                            >
+                                <button
+                                    type="button"
+                                    data-bg-ratio="viewport"
+                                    onclick="setBgCropAspect('viewport')"
+                                    class="ui-btn ui-btn-sm"
+                                >
+                                    Màn hình
+                                </button>
+                                <button
+                                    type="button"
+                                    data-bg-ratio="16:9"
+                                    onclick="setBgCropAspect('16:9')"
+                                    class="ui-btn ui-btn-sm"
+                                >
+                                    16:9
+                                </button>
+                                <button
+                                    type="button"
+                                    data-bg-ratio="4:3"
+                                    onclick="setBgCropAspect('4:3')"
+                                    class="ui-btn ui-btn-sm"
+                                >
+                                    4:3
+                                </button>
+                                <button
+                                    type="button"
+                                    data-bg-ratio="1:1"
+                                    onclick="setBgCropAspect('1:1')"
+                                    class="ui-btn ui-btn-sm"
+                                >
+                                    1:1
+                                </button>
+                                <button
+                                    type="button"
+                                    data-bg-ratio="9:16"
+                                    onclick="setBgCropAspect('9:16')"
+                                    class="ui-btn ui-btn-sm"
+                                >
+                                    9:16
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Canh vị trí 9 điểm -->
+                        <div class="flex flex-col gap-1.5">
+                            <span
+                                class="text-[12px] font-medium text-secondary"
+                            >
+                                Canh nhanh vị trí ảnh
+                            </span>
+                            <div class="align-9-grid">
+                                <button
+                                    type="button"
+                                    class="align-9-btn"
+                                    onclick="bgEditorAlign(-1, -1)"
+                                >
+                                    Trên-Trái
+                                </button>
+                                <button
+                                    type="button"
+                                    class="align-9-btn"
+                                    onclick="bgEditorAlign(0, -1)"
+                                >
+                                    Trên-Giữa
+                                </button>
+                                <button
+                                    type="button"
+                                    class="align-9-btn"
+                                    onclick="bgEditorAlign(1, -1)"
+                                >
+                                    Trên-Phải
+                                </button>
+                                <button
+                                    type="button"
+                                    class="align-9-btn"
+                                    onclick="bgEditorAlign(-1, 0)"
+                                >
+                                    Giữa-Trái
+                                </button>
+                                <button
+                                    type="button"
+                                    class="align-9-btn"
+                                    onclick="bgEditorAlign(0, 0)"
+                                >
+                                    Chính giữa
+                                </button>
+                                <button
+                                    type="button"
+                                    class="align-9-btn"
+                                    onclick="bgEditorAlign(1, 0)"
+                                >
+                                    Giữa-Phải
+                                </button>
+                                <button
+                                    type="button"
+                                    class="align-9-btn"
+                                    onclick="bgEditorAlign(-1, 1)"
+                                >
+                                    Dưới-Trái
+                                </button>
+                                <button
+                                    type="button"
+                                    class="align-9-btn"
+                                    onclick="bgEditorAlign(0, 1)"
+                                >
+                                    Dưới-Giữa
+                                </button>
+                                <button
+                                    type="button"
+                                    class="align-9-btn"
+                                    onclick="bgEditorAlign(1, 1)"
+                                >
+                                    Dưới-Phải
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Thanh trượt Zoom & Rotate -->
+                        <div
+                            class="p-3 rounded-[12px] flex flex-col gap-2.5"
+                            style="
+                                background-color: var(--bg-subtle);
+                                border: 1px solid var(--border-hairline);
+                            "
+                        >
+                            <div class="flex flex-col gap-1">
+                                <div
+                                    class="flex items-center justify-between text-[11px] text-secondary"
+                                >
+                                    <span>Thu phóng (Zoom)</span>
+                                    <span id="bgZoomLabel" class="font-mono-num"
+                                        >100%</span
+                                    >
+                                </div>
+                                <input
+                                    type="range"
+                                    id="bgZoomSlider"
+                                    min="50"
+                                    max="300"
+                                    step="1"
+                                    value="100"
+                                    oninput="
+                                        setBgEditorZoom(
+                                            Number(this.value) / 100,
+                                        )
+                                    "
+                                    class="w-full cursor-pointer"
+                                    style="accent-color: var(--accent)"
+                                />
+                            </div>
+
+                            <div class="flex flex-col gap-1">
+                                <div
+                                    class="flex items-center justify-between text-[11px] text-secondary"
+                                >
+                                    <span>Xoay góc (Rotate)</span>
+                                    <span
+                                        id="bgRotateLabel"
+                                        class="font-mono-num"
+                                        >0°</span
+                                    >
+                                </div>
+                                <input
+                                    type="range"
+                                    id="bgRotateSlider"
+                                    min="-180"
+                                    max="180"
+                                    step="1"
+                                    value="0"
+                                    oninput="
+                                        setBgEditorRotation(Number(this.value))
+                                    "
+                                    class="w-full cursor-pointer"
+                                    style="accent-color: var(--accent)"
+                                />
+                            </div>
+
+                            <div class="flex flex-col gap-1">
+                                <div
+                                    class="flex items-center justify-between text-[11px] text-secondary"
+                                >
+                                    <span>Độ mờ ảnh nền (BG Blur)</span>
+                                    <span
+                                        id="bgWpBlurLabel"
+                                        class="font-mono-num"
+                                        >0px</span
+                                    >
+                                </div>
+                                <input
+                                    type="range"
+                                    id="bgWpBlurSlider"
+                                    min="0"
+                                    max="24"
+                                    step="1"
+                                    value="0"
+                                    oninput="
+                                        updateGlassSetting(
+                                            'wpBlur',
+                                            Number(this.value),
+                                        )
+                                    "
+                                    class="w-full cursor-pointer"
+                                    style="accent-color: var(--accent)"
+                                />
+                            </div>
+                        </div>
+
+                        <!-- Chọn nhanh kiểu kính khi áp nền -->
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[12px] text-secondary"
+                                >Kiểu kính:</span
+                            >
+                            <div class="ui-segment">
+                                <button
+                                    type="button"
+                                    id="bgModalGlassLightBtn"
+                                    onclick="
+                                        setThemeMode('glass-light');
+                                        syncBgModalGlassBtns();
+                                    "
+                                    class="ui-segment-btn"
+                                >
+                                    Kính sáng
+                                </button>
+                                <button
+                                    type="button"
+                                    id="bgModalGlassDarkBtn"
+                                    onclick="
+                                        setThemeMode('glass-dark');
+                                        syncBgModalGlassBtns();
+                                    "
+                                    class="ui-segment-btn"
+                                >
+                                    Kính tối
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Actions -->
+                <div
+                    class="flex flex-wrap items-center justify-between gap-2 pt-3"
+                    style="border-top: 1px solid var(--border-hairline)"
+                >
+                    <div class="flex items-center gap-2">
+                        <button
+                            type="button"
+                            onclick="resetBgEditorTransform()"
+                            class="ui-btn ui-btn-sm ui-btn-ghost"
+                        >
+                            Đặt lại khung
+                        </button>
+                        <button
+                            type="button"
+                            onclick="removeCustomWallpaper()"
+                            class="ui-btn ui-btn-sm ui-btn-danger"
+                        >
+                            Xóa hình nền
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button
+                            type="button"
+                            onclick="closeBgStudioModal()"
+                            class="ui-btn ui-btn-sm ui-btn-ghost"
+                        >
+                            Hủy
+                        </button>
+                        <button
+                            type="button"
+                            onclick="applyCroppedWallpaper()"
+                            class="ui-btn ui-btn-sm ui-btn-primary"
+                        >
+                            Cắt & Áp dụng nền
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
         <div
             id="toastContainer"
             class="fixed bottom-5 right-5 left-5 sm:left-auto z-[80] pointer-events-none translate-y-3 opacity-0 transition-[transform,opacity] duration-200 flex justify-center sm:justify-end"
@@ -2254,16 +3265,16 @@
 
             // Fresh, vivid editorial hues for distinguishing courses on the 14x7 grid
             const SUBJECT_CATS_RGB = [
-                "37, 99, 235",   // Royal Blue
-                "16, 185, 129",  // Fresh Emerald
-                "245, 158, 11",  // Sunny Amber
-                "139, 92, 246",  // Crisp Violet
-                "244, 63, 94",   // Bright Rose
-                "14, 165, 233",  // Fresh Sky
-                "20, 184, 166",  // Vibrant Teal
-                "249, 115, 22",  // Lively Orange
-                "99, 102, 241",  // Clear Indigo
-                "34, 197, 94",   // Fresh Leaf
+                "37, 99, 235", // Royal Blue
+                "16, 185, 129", // Fresh Emerald
+                "245, 158, 11", // Sunny Amber
+                "139, 92, 246", // Crisp Violet
+                "244, 63, 94", // Bright Rose
+                "14, 165, 233", // Fresh Sky
+                "20, 184, 166", // Vibrant Teal
+                "249, 115, 22", // Lively Orange
+                "99, 102, 241", // Clear Indigo
+                "34, 197, 94", // Fresh Leaf
             ];
 
             const APP_VERSION = "V1.4.0";
@@ -2288,8 +3299,10 @@
                 mapPin: '<svg class="ui-icon w-3.5 h-3.5" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
                 user: '<svg class="ui-icon w-3.5 h-3.5" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
                 tag: '<svg class="ui-icon w-3.5 h-3.5" viewBox="0 0 24 24"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>',
-                chevronLeft: '<svg class="ui-icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>',
-                chevronRight: '<svg class="ui-icon" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>',
+                chevronLeft:
+                    '<svg class="ui-icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>',
+                chevronRight:
+                    '<svg class="ui-icon" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>',
                 check: '<svg class="ui-icon w-3 h-3" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
                 x: '<svg class="ui-icon w-3.5 h-3.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>',
                 eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
@@ -2461,7 +3474,8 @@
                 );
 
                 const slider = document.getElementById("uiScaleSlider");
-                const statusBadge = document.getElementById("uiScaleStatusBadge");
+                const statusBadge =
+                    document.getElementById("uiScaleStatusBadge");
                 const headerBadge = document.getElementById("headerScaleBadge");
                 const autoBtn = document.getElementById("btnAutoUiScale");
 
@@ -2532,13 +3546,22 @@
                     if (!raw) return;
                     const p = JSON.parse(raw);
                     if (p && typeof p === "object") {
-                        if (p.activeTab === "timetable" || p.activeTab === "gpa") {
+                        if (
+                            p.activeTab === "timetable" ||
+                            p.activeTab === "gpa"
+                        ) {
                             appState.activeTab = p.activeTab;
                         }
-                        if (["light", "warm", "dark"].includes(p.theme)) {
+                        if (
+                            [
+                                "light",
+                                "warm",
+                                "dark",
+                                "glass-light",
+                                "glass-dark",
+                            ].includes(p.theme)
+                        ) {
                             appState.theme = p.theme;
-                        } else if (["midnight", "matcha"].includes(p.theme)) {
-                            appState.theme = "dark";
                         }
                         if (
                             p.presetId &&
@@ -2591,8 +3614,26 @@
                     metaColor: "#0f1219",
                     darkClass: true,
                 },
+                "glass-light": {
+                    icon: ICONS.sun,
+                    label: "Kính sáng",
+                    metaColor: "#dce8f5",
+                    darkClass: false,
+                },
+                "glass-dark": {
+                    icon: ICONS.moon,
+                    label: "Kính tối",
+                    metaColor: "#0b111c",
+                    darkClass: true,
+                },
             };
-            const THEME_MODE_ORDER = ["light", "warm", "dark"];
+            const THEME_MODE_ORDER = [
+                "light",
+                "warm",
+                "dark",
+                "glass-light",
+                "glass-dark",
+            ];
 
             function setThemeMode(mode) {
                 if (!THEME_MODE_META[mode]) return;
@@ -2622,18 +3663,20 @@
                 if (iconEl) iconEl.innerHTML = modeCfg.icon;
                 if (labelEl) labelEl.textContent = modeCfg.label;
 
-                document.querySelectorAll("[data-theme-mode]").forEach((btn) => {
-                    const active = btn.dataset.themeMode === modeKey;
-                    btn.style.borderColor = active
-                        ? "var(--accent)"
-                        : "var(--border-hairline)";
-                    btn.style.backgroundColor = active
-                        ? "rgba(var(--accent-rgb), 0.08)"
-                        : "var(--bg-surface)";
-                    btn.style.color = active
-                        ? "var(--accent)"
-                        : "var(--text-primary)";
-                });
+                document
+                    .querySelectorAll("[data-theme-mode]")
+                    .forEach((btn) => {
+                        const active = btn.dataset.themeMode === modeKey;
+                        btn.style.borderColor = active
+                            ? "var(--accent)"
+                            : "var(--border-hairline)";
+                        btn.style.backgroundColor = active
+                            ? "rgba(var(--accent-rgb), 0.08)"
+                            : "var(--bg-surface)";
+                        btn.style.color = active
+                            ? "var(--accent)"
+                            : "var(--text-primary)";
+                    });
 
                 const safeHex = sanitizeHexColor(
                     appState.customColor1,
@@ -2814,7 +3857,9 @@
                     return {
                         state: "upcoming",
                         label:
-                            h > 0 ? `Bắt đầu sau ${h}g ${m}p` : `Bắt đầu sau ${m} phút`,
+                            h > 0
+                                ? `Bắt đầu sau ${h}g ${m}p`
+                                : `Bắt đầu sau ${m} phút`,
                         progress: 0,
                     };
                 }
@@ -2980,7 +4025,9 @@
                                         ? s.weeks
                                         : []
                                     )
-                                        .filter((w) => w && typeof w === "object")
+                                        .filter(
+                                            (w) => w && typeof w === "object",
+                                        )
                                         .map((w, wIdx) =>
                                             normalizeSingleWeekObject(
                                                 w,
@@ -3072,7 +4119,10 @@
                 if (!cleaned || cleaned === PLACEHOLDER_API_URL) return "";
                 if (!/^https?:\/\//i.test(cleaned)) return "";
                 return cleaned
-                    .replace(/\/api\/(sync-start|sync-status|sync-stream)$/i, "")
+                    .replace(
+                        /\/api\/(sync-start|sync-status|sync-stream)$/i,
+                        "",
+                    )
                     .replace(/\/health$/i, "");
             }
 
@@ -3115,21 +4165,16 @@
                     serverConfigState.loadedUrl = queryApi;
                     serverConfigState.source = "query";
                     if (endpointInput) endpointInput.value = queryApi;
-                    updateConfigSourceLabel(
-                        "Đang dùng địa chỉ từ tham số URL",
-                    );
+                    updateConfigSourceLabel("Đang dùng địa chỉ từ tham số URL");
                     return queryApi;
                 }
 
                 for (const cfgPath of SERVER_CONFIG_PATHS) {
                     try {
-                        const res = await fetch(
-                            `${cfgPath}?_t=${Date.now()}`,
-                            {
-                                method: "GET",
-                                cache: "no-store",
-                            },
-                        );
+                        const res = await fetch(`${cfgPath}?_t=${Date.now()}`, {
+                            method: "GET",
+                            cache: "no-store",
+                        });
                         if (!res.ok) continue;
                         const cfg = await res.json();
                         const rawFromJson =
@@ -3607,7 +4652,9 @@
                     );
                 } else if (state === "online") {
                     const pingStr =
-                        typeof latencyMs === "number" ? ` · ${latencyMs}ms` : "";
+                        typeof latencyMs === "number"
+                            ? ` · ${latencyMs}ms`
+                            : "";
                     setStatus(
                         "var(--ok)",
                         `Server: Sẵn sàng${pingStr}`,
@@ -3661,9 +4708,7 @@
                         "Chưa cấu hình địa chỉ apiUrl trong tệp server_configs.json hoặc server đang tắt.",
                     );
                     if (!silent) {
-                        showToast(
-                            "Chưa có apiUrl trong tệp cấu hình máy chủ",
-                        );
+                        showToast("Chưa có apiUrl trong tệp cấu hình máy chủ");
                     }
                     return false;
                 }
@@ -3702,9 +4747,7 @@
                     renderServerStatusUI("offline");
                     setServerOfflineAlertVisible(true);
                     if (!silent) {
-                        showToast(
-                            "Server đang tắt hoặc không phản hồi",
-                        );
+                        showToast("Server đang tắt hoặc không phản hồi");
                     }
                     return false;
                 } finally {
@@ -4045,9 +5088,7 @@
                             ? semMatch[0].replace(/Học kỳ\s*/i, "HK")
                             : "HK";
                         const weekShort =
-                            String(item.week || "").match(
-                                /Tuần\s*\d+/i,
-                            )?.[0] ||
+                            String(item.week || "").match(/Tuần\s*\d+/i)?.[0] ||
                             String(item.week || `Tuần ${idx + 1}`).trim();
                         const paddedWeek = weekShort.padEnd(8, " ");
                         const sessionsText =
@@ -5185,10 +6226,7 @@
                         (appState.semesters[targetSemIdx] &&
                             appState.semesters[targetSemIdx].weeks) ||
                         [];
-                    if (
-                        todayIdx === 6 &&
-                        targetWeekIdx + 1 < semWeeks.length
-                    ) {
+                    if (todayIdx === 6 && targetWeekIdx + 1 < semWeeks.length) {
                         targetWeekIdx += 1;
                     }
                     if (
@@ -5962,24 +7000,115 @@
                 "8tier": {
                     label: "Thang 8 bậc (A, B+, B, C+, C, D+, D, F)",
                     tiers: [
-                        { min: 8.5, max: 10.0, letter: "A", gpa4: 4.0, rank: "Giỏi", cls: "gpa-grade-a" },
-                        { min: 8.0, max: 8.4, letter: "B+", gpa4: 3.5, rank: "Khá giỏi", cls: "gpa-grade-a" },
-                        { min: 7.0, max: 7.9, letter: "B", gpa4: 3.0, rank: "Khá", cls: "gpa-grade-b" },
-                        { min: 6.5, max: 6.9, letter: "C+", gpa4: 2.5, rank: "Trung bình khá", cls: "gpa-grade-c" },
-                        { min: 5.5, max: 6.4, letter: "C", gpa4: 2.0, rank: "Trung bình", cls: "gpa-grade-c" },
-                        { min: 5.0, max: 5.4, letter: "D+", gpa4: 1.5, rank: "Trung bình yếu", cls: "gpa-grade-d" },
-                        { min: 4.0, max: 4.9, letter: "D", gpa4: 1.0, rank: "Đạt tối thiểu", cls: "gpa-grade-d" },
-                        { min: 0.0, max: 3.9, letter: "F", gpa4: 0.0, rank: "Không đạt", cls: "gpa-grade-f" },
+                        {
+                            min: 8.5,
+                            max: 10.0,
+                            letter: "A",
+                            gpa4: 4.0,
+                            rank: "Giỏi",
+                            cls: "gpa-grade-a",
+                        },
+                        {
+                            min: 8.0,
+                            max: 8.4,
+                            letter: "B+",
+                            gpa4: 3.5,
+                            rank: "Khá giỏi",
+                            cls: "gpa-grade-a",
+                        },
+                        {
+                            min: 7.0,
+                            max: 7.9,
+                            letter: "B",
+                            gpa4: 3.0,
+                            rank: "Khá",
+                            cls: "gpa-grade-b",
+                        },
+                        {
+                            min: 6.5,
+                            max: 6.9,
+                            letter: "C+",
+                            gpa4: 2.5,
+                            rank: "Trung bình khá",
+                            cls: "gpa-grade-c",
+                        },
+                        {
+                            min: 5.5,
+                            max: 6.4,
+                            letter: "C",
+                            gpa4: 2.0,
+                            rank: "Trung bình",
+                            cls: "gpa-grade-c",
+                        },
+                        {
+                            min: 5.0,
+                            max: 5.4,
+                            letter: "D+",
+                            gpa4: 1.5,
+                            rank: "Trung bình yếu",
+                            cls: "gpa-grade-d",
+                        },
+                        {
+                            min: 4.0,
+                            max: 4.9,
+                            letter: "D",
+                            gpa4: 1.0,
+                            rank: "Đạt tối thiểu",
+                            cls: "gpa-grade-d",
+                        },
+                        {
+                            min: 0.0,
+                            max: 3.9,
+                            letter: "F",
+                            gpa4: 0.0,
+                            rank: "Không đạt",
+                            cls: "gpa-grade-f",
+                        },
                     ],
                 },
                 "5tier": {
                     label: "Thang 5 bậc (A, B, C, D, F)",
                     tiers: [
-                        { min: 8.5, max: 10.0, letter: "A", gpa4: 4.0, rank: "Giỏi", cls: "gpa-grade-a" },
-                        { min: 7.0, max: 8.4, letter: "B", gpa4: 3.0, rank: "Khá", cls: "gpa-grade-b" },
-                        { min: 5.5, max: 6.9, letter: "C", gpa4: 2.0, rank: "Trung bình", cls: "gpa-grade-c" },
-                        { min: 4.0, max: 5.4, letter: "D", gpa4: 1.0, rank: "Đạt tối thiểu", cls: "gpa-grade-d" },
-                        { min: 0.0, max: 3.9, letter: "F", gpa4: 0.0, rank: "Không đạt", cls: "gpa-grade-f" },
+                        {
+                            min: 8.5,
+                            max: 10.0,
+                            letter: "A",
+                            gpa4: 4.0,
+                            rank: "Giỏi",
+                            cls: "gpa-grade-a",
+                        },
+                        {
+                            min: 7.0,
+                            max: 8.4,
+                            letter: "B",
+                            gpa4: 3.0,
+                            rank: "Khá",
+                            cls: "gpa-grade-b",
+                        },
+                        {
+                            min: 5.5,
+                            max: 6.9,
+                            letter: "C",
+                            gpa4: 2.0,
+                            rank: "Trung bình",
+                            cls: "gpa-grade-c",
+                        },
+                        {
+                            min: 4.0,
+                            max: 5.4,
+                            letter: "D",
+                            gpa4: 1.0,
+                            rank: "Đạt tối thiểu",
+                            cls: "gpa-grade-d",
+                        },
+                        {
+                            min: 0.0,
+                            max: 3.9,
+                            letter: "F",
+                            gpa4: 0.0,
+                            rank: "Không đạt",
+                            cls: "gpa-grade-f",
+                        },
                     ],
                 },
             };
@@ -6040,12 +7169,19 @@
 
             function roundGpaDecimal(num, decimals = 2) {
                 const factor = Math.pow(10, decimals);
-                return Math.round((Number(num) + Number.EPSILON) * factor) / factor;
+                return (
+                    Math.round((Number(num) + Number.EPSILON) * factor) / factor
+                );
             }
 
-            function createDefaultGpaCourse(name = "", credits = 3, presetKey = "40-60") {
+            function createDefaultGpaCourse(
+                name = "",
+                credits = 3,
+                presetKey = "40-60",
+            ) {
                 const preset =
-                    GPA_WEIGHT_PRESETS[presetKey] || GPA_WEIGHT_PRESETS["40-60"];
+                    GPA_WEIGHT_PRESETS[presetKey] ||
+                    GPA_WEIGHT_PRESETS["40-60"];
                 return {
                     id: makeGpaId("c"),
                     name: String(name || "").trim(),
@@ -6062,7 +7198,8 @@
 
             function createDefaultGpaData() {
                 const nowYear = new Date().getFullYear();
-                const startYear = new Date().getMonth() >= 7 ? nowYear : nowYear - 1;
+                const startYear =
+                    new Date().getMonth() >= 7 ? nowYear : nowYear - 1;
                 return {
                     scaleMode: "8tier",
                     activeYearIdx: 0,
@@ -6076,7 +7213,11 @@
                                     id: makeGpaId("sem"),
                                     name: "Học kỳ 1",
                                     courses: [
-                                        createDefaultGpaCourse("Đại số tuyến tính", 3, "40-60"),
+                                        createDefaultGpaCourse(
+                                            "Đại số tuyến tính",
+                                            3,
+                                            "40-60",
+                                        ),
                                     ],
                                 },
                                 {
@@ -6091,36 +7232,78 @@
             }
 
             function normalizeGpaData(raw) {
-                if (!raw || typeof raw !== "object" || !Array.isArray(raw.years) || raw.years.length === 0) {
+                if (
+                    !raw ||
+                    typeof raw !== "object" ||
+                    !Array.isArray(raw.years) ||
+                    raw.years.length === 0
+                ) {
                     return createDefaultGpaData();
                 }
                 const scaleMode = raw.scaleMode === "5tier" ? "5tier" : "8tier";
                 const years = raw.years
                     .filter((y) => y && typeof y === "object")
                     .map((y, yIdx) => {
-                        const rawSems = Array.isArray(y.semesters) && y.semesters.length > 0
-                            ? y.semesters
-                            : [{ id: makeGpaId("sem"), name: "Học kỳ 1", courses: [] }];
+                        const rawSems =
+                            Array.isArray(y.semesters) && y.semesters.length > 0
+                                ? y.semesters
+                                : [
+                                      {
+                                          id: makeGpaId("sem"),
+                                          name: "Học kỳ 1",
+                                          courses: [],
+                                      },
+                                  ];
                         const semesters = rawSems
                             .filter((s) => s && typeof s === "object")
                             .map((s, sIdx) => {
-                                const courses = (Array.isArray(s.courses) ? s.courses : [])
+                                const courses = (
+                                    Array.isArray(s.courses) ? s.courses : []
+                                )
                                     .filter((c) => c && typeof c === "object")
                                     .map((c) => {
-                                        const comps = (Array.isArray(c.components) ? c.components : [])
-                                            .filter((g) => g && typeof g === "object")
+                                        const comps = (
+                                            Array.isArray(c.components)
+                                                ? c.components
+                                                : []
+                                        )
+                                            .filter(
+                                                (g) =>
+                                                    g && typeof g === "object",
+                                            )
                                             .map((g) => {
-                                                const parsedW = Number(g.weight);
-                                                const w = Number.isFinite(parsedW)
-                                                    ? Math.max(0, Math.min(1, roundGpaDecimal(parsedW, 3)))
+                                                const parsedW = Number(
+                                                    g.weight,
+                                                );
+                                                const w = Number.isFinite(
+                                                    parsedW,
+                                                )
+                                                    ? Math.max(
+                                                          0,
+                                                          Math.min(
+                                                              1,
+                                                              roundGpaDecimal(
+                                                                  parsedW,
+                                                                  3,
+                                                              ),
+                                                          ),
+                                                      )
                                                     : 0;
                                                 const sVal =
-                                                    g.score === "" || g.score === null || g.score === undefined
+                                                    g.score === "" ||
+                                                    g.score === null ||
+                                                    g.score === undefined
                                                         ? ""
-                                                        : String(g.score).trim();
+                                                        : String(
+                                                              g.score,
+                                                          ).trim();
                                                 return {
-                                                    id: String(g.id || makeGpaId("g")),
-                                                    label: String(g.label || "Cột điểm").trim(),
+                                                    id: String(
+                                                        g.id || makeGpaId("g"),
+                                                    ),
+                                                    label: String(
+                                                        g.label || "Cột điểm",
+                                                    ).trim(),
                                                     weight: w,
                                                     score: sVal,
                                                 };
@@ -6130,13 +7313,23 @@
                                             name: String(c.name || ""),
                                             credits: Math.max(
                                                 0,
-                                                Math.min(15, Number.isFinite(Number(c.credits)) ? Number(c.credits) : 3),
+                                                Math.min(
+                                                    15,
+                                                    Number.isFinite(
+                                                        Number(c.credits),
+                                                    )
+                                                        ? Number(c.credits)
+                                                        : 3,
+                                                ),
                                             ),
-                                            includeInGpa: c.includeInGpa !== false,
+                                            includeInGpa:
+                                                c.includeInGpa !== false,
                                             components:
                                                 comps.length > 0
                                                     ? comps
-                                                    : GPA_WEIGHT_PRESETS["40-60"].cols.map((col) => ({
+                                                    : GPA_WEIGHT_PRESETS[
+                                                          "40-60"
+                                                      ].cols.map((col) => ({
                                                           id: makeGpaId("g"),
                                                           label: col.label,
                                                           weight: col.weight,
@@ -6146,21 +7339,31 @@
                                     });
                                 return {
                                     id: String(s.id || makeGpaId("sem")),
-                                    name: String(s.name || `Học kỳ ${sIdx + 1}`).trim(),
+                                    name: String(
+                                        s.name || `Học kỳ ${sIdx + 1}`,
+                                    ).trim(),
                                     courses,
                                 };
                             });
                         return {
                             id: String(y.id || makeGpaId("yr")),
-                            name: String(y.name || `Năm học ${yIdx + 1}`).trim(),
+                            name: String(
+                                y.name || `Năm học ${yIdx + 1}`,
+                            ).trim(),
                             semesters,
                         };
                     });
 
-                const safeY = Math.max(0, Math.min(years.length - 1, Number(raw.activeYearIdx) || 0));
+                const safeY = Math.max(
+                    0,
+                    Math.min(years.length - 1, Number(raw.activeYearIdx) || 0),
+                );
                 const safeS = Math.max(
                     0,
-                    Math.min(years[safeY].semesters.length - 1, Number(raw.activeSemIdx) || 0),
+                    Math.min(
+                        years[safeY].semesters.length - 1,
+                        Number(raw.activeSemIdx) || 0,
+                    ),
                 );
                 return {
                     scaleMode,
@@ -6188,7 +7391,9 @@
             function loadGpaFromStorage() {
                 try {
                     const raw = localStorage.getItem(GPA_STORAGE_KEY);
-                    const normalized = normalizeGpaData(raw ? JSON.parse(raw) : null);
+                    const normalized = normalizeGpaData(
+                        raw ? JSON.parse(raw) : null,
+                    );
                     gpaState.scaleMode = normalized.scaleMode;
                     gpaState.years = normalized.years;
                     gpaState.activeYearIdx = normalized.activeYearIdx;
@@ -6202,8 +7407,14 @@
                 }
             }
 
-            function convertScore10To4(score10, scaleMode = gpaState.scaleMode) {
-                const rounded10 = Math.max(0, Math.min(10, roundGpaDecimal(score10, 1)));
+            function convertScore10To4(
+                score10,
+                scaleMode = gpaState.scaleMode,
+            ) {
+                const rounded10 = Math.max(
+                    0,
+                    Math.min(10, roundGpaDecimal(score10, 1)),
+                );
                 const scale = GPA_SCALES[scaleMode] || GPA_SCALES["8tier"];
                 for (const tier of scale.tiers) {
                     if (rounded10 >= tier.min) {
@@ -6226,7 +7437,8 @@
             }
 
             function getAcademicClassification(gpa4) {
-                if (gpa4 === null || gpa4 === undefined || Number.isNaN(gpa4)) return "Chưa có điểm";
+                if (gpa4 === null || gpa4 === undefined || Number.isNaN(gpa4))
+                    return "Chưa có điểm";
                 if (gpa4 >= 3.6) return "Xuất sắc";
                 if (gpa4 >= 3.2) return "Giỏi";
                 if (gpa4 >= 2.5) return "Khá";
@@ -6236,7 +7448,9 @@
             }
 
             function computeCourseMetrics(course) {
-                const comps = Array.isArray(course.components) ? course.components : [];
+                const comps = Array.isArray(course.components)
+                    ? course.components
+                    : [];
                 let totalWeight = 0;
                 let enteredWeight = 0;
                 let weightedSum = 0;
@@ -6247,8 +7461,10 @@
 
                 comps.forEach((g) => {
                     const wNum = Number(g.weight);
-                    const validW = Number.isFinite(wNum) && wNum >= 0 && wNum <= 1;
-                    if (!validW && String(g.weight).trim() !== "") hasInvalidWeight = true;
+                    const validW =
+                        Number.isFinite(wNum) && wNum >= 0 && wNum <= 1;
+                    if (!validW && String(g.weight).trim() !== "")
+                        hasInvalidWeight = true;
                     const w = validW ? wNum : 0;
                     totalWeight += w;
                     if (w > 0) weightedCount += 1;
@@ -6295,22 +7511,36 @@
 
                 // Target hint when weights sum to 1.00 and some columns remain blank
                 let goalHint = "";
-                const remainingWeight = roundGpaDecimal(totalWeight - enteredWeight, 3);
-                if (hasScore && !isComplete && isWeightBalanced && remainingWeight > 0.001) {
+                const remainingWeight = roundGpaDecimal(
+                    totalWeight - enteredWeight,
+                    3,
+                );
+                if (
+                    hasScore &&
+                    !isComplete &&
+                    isWeightBalanced &&
+                    remainingWeight > 0.001
+                ) {
                     const needForA = (8.45 - weightedSum) / remainingWeight;
                     const needForB = (6.95 - weightedSum) / remainingWeight;
                     const needForPass = (3.95 - weightedSum) / remainingWeight;
                     const parts = [];
                     if (needForA <= 10) {
-                        parts.push(`đạt A (8.5): >= ${Math.max(0, needForA).toFixed(2)}`);
+                        parts.push(
+                            `đạt A (8.5): >= ${Math.max(0, needForA).toFixed(2)}`,
+                        );
                     }
                     if (needForB <= 10 && needForA > 10) {
-                        parts.push(`đạt B (7.0): >= ${Math.max(0, needForB).toFixed(2)}`);
+                        parts.push(
+                            `đạt B (7.0): >= ${Math.max(0, needForB).toFixed(2)}`,
+                        );
                     } else if (needForB > 0 && needForB <= 10) {
                         parts.push(`đạt B (7.0): >= ${needForB.toFixed(2)}`);
                     }
                     if (needForPass > 0 && needForPass <= 10) {
-                        parts.push(`qua môn (4.0): >= ${needForPass.toFixed(2)}`);
+                        parts.push(
+                            `qua môn (4.0): >= ${needForPass.toFixed(2)}`,
+                        );
                     }
                     if (parts.length > 0) {
                         goalHint = `Đã tích lũy ${weightedSum.toFixed(2)}/10 · Còn hệ số ${remainingWeight.toFixed(2)} — cần ${parts.join(" · ")}`;
@@ -6369,7 +7599,8 @@
                 });
 
                 const gpa4 = gpaCredits > 0 ? sumWeighted4 / gpaCredits : null;
-                const avg10 = gpaCredits > 0 ? sumWeighted10 / gpaCredits : null;
+                const avg10 =
+                    gpaCredits > 0 ? sumWeighted10 / gpaCredits : null;
 
                 return {
                     totalCourses,
@@ -6412,7 +7643,10 @@
 
             function getActiveGpaYear() {
                 if (gpaState.years.length === 0) return null;
-                const idx = Math.max(0, Math.min(gpaState.years.length - 1, gpaState.activeYearIdx));
+                const idx = Math.max(
+                    0,
+                    Math.min(gpaState.years.length - 1, gpaState.activeYearIdx),
+                );
                 gpaState.activeYearIdx = idx;
                 return gpaState.years[idx];
             }
@@ -6420,7 +7654,10 @@
             function getActiveGpaSemester() {
                 const yr = getActiveGpaYear();
                 if (!yr || !yr.semesters.length) return null;
-                const idx = Math.max(0, Math.min(yr.semesters.length - 1, gpaState.activeSemIdx));
+                const idx = Math.max(
+                    0,
+                    Math.min(yr.semesters.length - 1, gpaState.activeSemIdx),
+                );
                 gpaState.activeSemIdx = idx;
                 return yr.semesters[idx];
             }
@@ -6433,8 +7670,12 @@
                 const gpaPanel = document.getElementById("gpaTabPanel");
                 const ttBtn = document.getElementById("tabBtnTimetable");
                 const gpaBtn = document.getElementById("tabBtnGpa");
-                const ttCounters = document.getElementById("timetableHeaderCounters");
-                const ttActions = document.getElementById("timetableHeaderActions");
+                const ttCounters = document.getElementById(
+                    "timetableHeaderCounters",
+                );
+                const ttActions = document.getElementById(
+                    "timetableHeaderActions",
+                );
                 const gpaActions = document.getElementById("gpaHeaderActions");
 
                 const isGpa = target === "gpa";
@@ -6521,7 +7762,9 @@
 
             function confirmAddGpaYear() {
                 const inp = document.getElementById("newGpaYearInput");
-                const name = String(inp ? inp.value : "").trim() || suggestNextAcademicYearName();
+                const name =
+                    String(inp ? inp.value : "").trim() ||
+                    suggestNextAcademicYearName();
                 gpaState.years.push({
                     id: makeGpaId("yr"),
                     name,
@@ -6579,7 +7822,9 @@
                 const yr = getActiveGpaYear();
                 if (!yr) return;
                 const inp = document.getElementById("newGpaSemInput");
-                const name = String(inp ? inp.value : "").trim() || suggestNextSemesterName();
+                const name =
+                    String(inp ? inp.value : "").trim() ||
+                    suggestNextSemesterName();
                 yr.semesters.push({
                     id: makeGpaId("sem"),
                     name,
@@ -6657,10 +7902,17 @@
                 const course = sem.courses.find((c) => c.id === courseId);
                 if (!course) return;
                 const curSum = course.components.reduce(
-                    (acc, g) => acc + (Number.isFinite(Number(g.weight)) ? Number(g.weight) : 0),
+                    (acc, g) =>
+                        acc +
+                        (Number.isFinite(Number(g.weight))
+                            ? Number(g.weight)
+                            : 0),
                     0,
                 );
-                const rem = Math.max(0, Math.min(1, roundGpaDecimal(1 - curSum, 2)));
+                const rem = Math.max(
+                    0,
+                    Math.min(1, roundGpaDecimal(1 - curSum, 2)),
+                );
                 course.components.push({
                     id: makeGpaId("g"),
                     label: `Cột ${course.components.length + 1}`,
@@ -6680,12 +7932,19 @@
                     showToast("Mỗi môn cần giữ lại ít nhất 1 cột điểm");
                     return;
                 }
-                course.components = course.components.filter((g) => g.id !== compId);
+                course.components = course.components.filter(
+                    (g) => g.id !== compId,
+                );
                 saveGpaToStorage();
                 renderGpaAll();
             }
 
-            function handleGpaFieldInput(courseId, field, value, compId = null) {
+            function handleGpaFieldInput(
+                courseId,
+                field,
+                value,
+                compId = null,
+            ) {
                 const sem = getActiveGpaSemester();
                 if (!sem) return;
                 const course = sem.courses.find((c) => c.id === courseId);
@@ -6695,7 +7954,9 @@
                     course.name = String(value || "");
                 } else if (field === "credits") {
                     const n = Number(value);
-                    course.credits = Number.isFinite(n) ? Math.max(0, Math.min(15, n)) : 0;
+                    course.credits = Number.isFinite(n)
+                        ? Math.max(0, Math.min(15, n))
+                        : 0;
                 } else if (field === "includeInGpa") {
                     course.includeInGpa = Boolean(value);
                 } else if (compId) {
@@ -6710,7 +7971,10 @@
                         } else {
                             const w = Number(raw);
                             comp.weight = Number.isFinite(w)
-                                ? Math.max(0, Math.min(1, roundGpaDecimal(w, 3)))
+                                ? Math.max(
+                                      0,
+                                      Math.min(1, roundGpaDecimal(w, 3)),
+                                  )
                                 : 0;
                         }
                     } else if (field === "compScore") {
@@ -6732,14 +7996,21 @@
 
                 // Update each component's percentage & weighted contribution
                 course.components.forEach((g) => {
-                    const w = Number.isFinite(Number(g.weight)) ? Number(g.weight) : 0;
+                    const w = Number.isFinite(Number(g.weight))
+                        ? Number(g.weight)
+                        : 0;
                     const sRaw = String(g.score ?? "").trim();
                     const s = sRaw !== "" ? Number(sRaw) : null;
                     const contribEl = document.querySelector(
                         `[data-comp-contrib="${CSS.escape(g.id)}"]`,
                     );
                     if (contribEl) {
-                        if (s !== null && Number.isFinite(s) && s >= 0 && s <= 10) {
+                        if (
+                            s !== null &&
+                            Number.isFinite(s) &&
+                            s >= 0 &&
+                            s <= 10
+                        ) {
                             contribEl.textContent = (s * w).toFixed(2);
                             contribEl.style.color = "var(--text-primary)";
                         } else {
@@ -6759,8 +8030,11 @@
                     `[data-course-summary="${CSS.escape(course.id)}"]`,
                 );
                 if (summaryEl) {
-                    const provTag = m.hasScore && !m.isComplete ? " (tạm tính)" : "";
-                    const excludedTag = !course.includeInGpa ? " · Không tính GPA" : "";
+                    const provTag =
+                        m.hasScore && !m.isComplete ? " (tạm tính)" : "";
+                    const excludedTag = !course.includeInGpa
+                        ? " · Không tính GPA"
+                        : "";
                     summaryEl.innerHTML = `
                         <div class="flex items-center gap-2">
                             <span class="font-mono-num text-[13px] font-semibold text-primary">
@@ -6807,7 +8081,8 @@
                 }
 
                 const activeYrStat = aggs.years[gpaState.activeYearIdx];
-                const activeSemStat = activeYrStat?.semesters[gpaState.activeSemIdx];
+                const activeSemStat =
+                    activeYrStat?.semesters[gpaState.activeSemIdx];
                 const semStatsEl = document.getElementById("gpaActiveSemStats");
                 if (semStatsEl && activeSemStat) {
                     const st = activeSemStat.stats;
@@ -6822,7 +8097,9 @@
                     );
                     if (yBadge) {
                         yBadge.textContent =
-                            yObj.stats.gpa4 !== null ? yObj.stats.gpa4.toFixed(2) : "--";
+                            yObj.stats.gpa4 !== null
+                                ? yObj.stats.gpa4.toFixed(2)
+                                : "--";
                     }
                     if (yIdx === gpaState.activeYearIdx) {
                         yObj.semesters.forEach((sObj, sIdx) => {
@@ -6849,13 +8126,29 @@
                 const activeSem = activeYr?.semesters[gpaState.activeSemIdx];
 
                 const cum4Str = cum.gpa4 !== null ? cum.gpa4.toFixed(2) : "--";
-                const cum10Str = cum.avg10 !== null ? cum.avg10.toFixed(2) : "--";
-                const cumBarPct = cum.gpa4 !== null ? Math.min(100, Math.round((cum.gpa4 / 4) * 100)) : 0;
+                const cum10Str =
+                    cum.avg10 !== null ? cum.avg10.toFixed(2) : "--";
+                const cumBarPct =
+                    cum.gpa4 !== null
+                        ? Math.min(100, Math.round((cum.gpa4 / 4) * 100))
+                        : 0;
 
-                const yr4Str = activeYr?.stats.gpa4 !== null && activeYr ? activeYr.stats.gpa4.toFixed(2) : "--";
-                const yr10Str = activeYr?.stats.avg10 !== null && activeYr ? activeYr.stats.avg10.toFixed(2) : "--";
-                const sem4Str = activeSem?.stats.gpa4 !== null && activeSem ? activeSem.stats.gpa4.toFixed(2) : "--";
-                const sem10Str = activeSem?.stats.avg10 !== null && activeSem ? activeSem.stats.avg10.toFixed(2) : "--";
+                const yr4Str =
+                    activeYr?.stats.gpa4 !== null && activeYr
+                        ? activeYr.stats.gpa4.toFixed(2)
+                        : "--";
+                const yr10Str =
+                    activeYr?.stats.avg10 !== null && activeYr
+                        ? activeYr.stats.avg10.toFixed(2)
+                        : "--";
+                const sem4Str =
+                    activeSem?.stats.gpa4 !== null && activeSem
+                        ? activeSem.stats.gpa4.toFixed(2)
+                        : "--";
+                const sem10Str =
+                    activeSem?.stats.avg10 !== null && activeSem
+                        ? activeSem.stats.avg10.toFixed(2)
+                        : "--";
 
                 container.innerHTML = `
                     <div class="gpa-stat-card">
@@ -6930,7 +8223,8 @@
                 box.classList.remove("hidden");
                 box.classList.add("flex");
 
-                const scale = GPA_SCALES[gpaState.scaleMode] || GPA_SCALES["8tier"];
+                const scale =
+                    GPA_SCALES[gpaState.scaleMode] || GPA_SCALES["8tier"];
                 const rowsHtml = scale.tiers
                     .map(
                         (t) => `
@@ -7141,11 +8435,18 @@
                 container.innerHTML = sem.courses
                     .map((course) => {
                         const m = computeCourseMetrics(course);
-                        const catRgb = getSubjectCategoryRgb(course.name || course.id);
-                        const provTag = m.hasScore && !m.isComplete ? " (tạm tính)" : "";
-                        const excludedTag = !course.includeInGpa ? " · Không tính GPA" : "";
+                        const catRgb = getSubjectCategoryRgb(
+                            course.name || course.id,
+                        );
+                        const provTag =
+                            m.hasScore && !m.isComplete ? " (tạm tính)" : "";
+                        const excludedTag = !course.includeInGpa
+                            ? " · Không tính GPA"
+                            : "";
 
-                        const presetBtnsHtml = Object.entries(GPA_WEIGHT_PRESETS)
+                        const presetBtnsHtml = Object.entries(
+                            GPA_WEIGHT_PRESETS,
+                        )
                             .map(
                                 ([key, preset]) => `
                                 <button
@@ -7160,7 +8461,9 @@
 
                         const compsHtml = course.components
                             .map((g) => {
-                                const w = Number.isFinite(Number(g.weight)) ? Number(g.weight) : 0;
+                                const w = Number.isFinite(Number(g.weight))
+                                    ? Number(g.weight)
+                                    : 0;
                                 const sRaw = String(g.score ?? "").trim();
                                 const sNum = sRaw !== "" ? Number(sRaw) : null;
                                 const hasValidS =
@@ -7452,8 +8755,14 @@
                 const btn8 = document.getElementById("btnGpaScale8");
                 const btn5 = document.getElementById("btnGpaScale5");
                 if (btn8 && btn5) {
-                    btn8.classList.toggle("is-active", gpaState.scaleMode === "8tier");
-                    btn5.classList.toggle("is-active", gpaState.scaleMode === "5tier");
+                    btn8.classList.toggle(
+                        "is-active",
+                        gpaState.scaleMode === "8tier",
+                    );
+                    btn5.classList.toggle(
+                        "is-active",
+                        gpaState.scaleMode === "5tier",
+                    );
                 }
 
                 const aggs = computeAllGpaAggregates();
@@ -7483,8 +8792,13 @@
             }
 
             function openGpaImportFromTkbModal() {
-                if (!Array.isArray(appState.semesters) || appState.semesters.length === 0) {
-                    showToast("Chưa có dữ liệu thời khóa biểu — hãy đồng bộ SGU trước");
+                if (
+                    !Array.isArray(appState.semesters) ||
+                    appState.semesters.length === 0
+                ) {
+                    showToast(
+                        "Chưa có dữ liệu thời khóa biểu — hãy đồng bộ SGU trước",
+                    );
                     return;
                 }
                 const select = document.getElementById("gpaImportTkbSemSelect");
@@ -7517,7 +8831,9 @@
                 const subjects = getUniqueSubjectsFromTimetableSemester(tkbSem);
                 const gpaSem = getActiveGpaSemester();
                 const existingKeys = new Set(
-                    (gpaSem?.courses || []).map((c) => normalizeCompareField(c.name)),
+                    (gpaSem?.courses || []).map((c) =>
+                        normalizeCompareField(c.name),
+                    ),
                 );
 
                 if (subjects.length === 0) {
@@ -7528,7 +8844,9 @@
 
                 preview.innerHTML = subjects
                     .map((name) => {
-                        const exists = existingKeys.has(normalizeCompareField(name));
+                        const exists = existingKeys.has(
+                            normalizeCompareField(name),
+                        );
                         return `
                             <div class="flex items-center justify-between gap-2">
                                 <span class="${exists ? "text-muted" : "text-primary font-medium"} truncate">${escapeHtml(name)}</span>
@@ -7545,10 +8863,17 @@
                 const select = document.getElementById("gpaImportTkbSemSelect");
                 const defCredits = Math.max(
                     1,
-                    Math.min(15, Number(document.getElementById("gpaImportDefaultCredits")?.value) || 3),
+                    Math.min(
+                        15,
+                        Number(
+                            document.getElementById("gpaImportDefaultCredits")
+                                ?.value,
+                        ) || 3,
+                    ),
                 );
                 const defPreset =
-                    document.getElementById("gpaImportDefaultPreset")?.value || "40-60";
+                    document.getElementById("gpaImportDefaultPreset")?.value ||
+                    "40-60";
                 const tkbSem = appState.semesters[Number(select?.value) || 0];
                 const gpaSem = getActiveGpaSemester();
                 if (!tkbSem || !gpaSem) return;
@@ -7703,6 +9028,1010 @@
             window.addEventListener("pagehide", () => {
                 LifecycleManager.cleanupAll();
             });
+            // =========================================================================
+            // 13. LIQUID GLASS & BACKGROUND CROPPER STUDIO ENGINE
+            // =========================================================================
+            const BG_STORAGE_KEY = "sgu_liquid_wallpaper_v1";
+            const GLASS_PREFS_KEY = "sgu_liquid_glass_prefs_v1";
+
+            const glassPrefs = {
+                glassBlur: 22,
+                glassOpacity: 0.42,
+                wpDim: 0.14,
+                wpBlur: 0,
+                presetKey: "iris",
+                hasCustomImage: false,
+            };
+
+            const BG_PRESETS = [
+                {
+                    key: "iris",
+                    name: "Hoa Iris Xanh",
+                    recommendedTheme: "glass-light",
+                    cssThumb:
+                        "radial-gradient(circle at 52% 48%, #38bdf8 0%, #7dd3fc 34%, #bae6fd 65%, #e0f2fe 100%)",
+                },
+                {
+                    key: "cliff",
+                    name: "Đồi Xanh Biển Ngọc",
+                    recommendedTheme: "glass-dark",
+                    cssThumb:
+                        "linear-gradient(125deg, #0ea5a4 0%, #14532d 46%, #4d7c0f 78%, #a3e635 100%)",
+                },
+                {
+                    key: "silk",
+                    name: "Sóng Lụa Trắng",
+                    recommendedTheme: "glass-light",
+                    cssThumb:
+                        "linear-gradient(115deg, #e2e8f0 0%, #f8fafc 32%, #cbd5e1 62%, #f1f5f9 100%)",
+                },
+                {
+                    key: "aurora",
+                    name: "Cực Quang Đêm",
+                    recommendedTheme: "glass-dark",
+                    cssThumb:
+                        "radial-gradient(circle at 22% 30%, #2563eb 0%, #0f172a 48%, #047857 100%)",
+                },
+            ];
+
+            const bgEditor = {
+                img: null,
+                aspectKey: "viewport",
+                zoom: 1,
+                rotation: 0,
+                offsetX: 0,
+                offsetY: 0,
+                flipH: false,
+                flipV: false,
+                baseScale: 1,
+                cropRect: { x: 0, y: 0, w: 300, h: 180 },
+                isDragging: false,
+                dragStartX: 0,
+                dragStartY: 0,
+                startOffsetX: 0,
+                startOffsetY: 0,
+                selectedPresetKey: "iris",
+                isUploadedFile: false,
+                eventsBound: false,
+            };
+
+            function loadGlassPrefs() {
+                try {
+                    const raw = localStorage.getItem(GLASS_PREFS_KEY);
+                    if (raw) {
+                        const p = JSON.parse(raw);
+                        if (typeof p.glassBlur === "number")
+                            glassPrefs.glassBlur = Math.max(
+                                4,
+                                Math.min(40, p.glassBlur),
+                            );
+                        if (typeof p.glassOpacity === "number")
+                            glassPrefs.glassOpacity = Math.max(
+                                0.16,
+                                Math.min(0.82, p.glassOpacity),
+                            );
+                        if (typeof p.wpDim === "number")
+                            glassPrefs.wpDim = Math.max(
+                                0,
+                                Math.min(0.7, p.wpDim),
+                            );
+                        if (typeof p.wpBlur === "number")
+                            glassPrefs.wpBlur = Math.max(
+                                0,
+                                Math.min(24, p.wpBlur),
+                            );
+                        if (typeof p.presetKey === "string")
+                            glassPrefs.presetKey = p.presetKey;
+                        if (typeof p.hasCustomImage === "boolean")
+                            glassPrefs.hasCustomImage = p.hasCustomImage;
+                    }
+                } catch (e) {}
+            }
+
+            function saveGlassPrefs() {
+                try {
+                    localStorage.setItem(
+                        GLASS_PREFS_KEY,
+                        JSON.stringify(glassPrefs),
+                    );
+                } catch (e) {}
+            }
+
+            function applyGlassVarsToDocument() {
+                const root = document.documentElement.style;
+                root.setProperty("--glass-blur", `${glassPrefs.glassBlur}px`);
+                root.setProperty(
+                    "--glass-opacity",
+                    String(glassPrefs.glassOpacity),
+                );
+                root.setProperty("--wp-dim", String(glassPrefs.wpDim));
+                root.setProperty("--wp-blur", `${glassPrefs.wpBlur}px`);
+
+                const blurSlider =
+                    document.getElementById("popGlassBlurSlider");
+                const blurVal = document.getElementById("popGlassBlurVal");
+                if (blurSlider) blurSlider.value = String(glassPrefs.glassBlur);
+                if (blurVal) blurVal.textContent = `${glassPrefs.glassBlur}px`;
+
+                const opSlider = document.getElementById(
+                    "popGlassOpacitySlider",
+                );
+                const opVal = document.getElementById("popGlassOpacityVal");
+                const opPct = Math.round(glassPrefs.glassOpacity * 100);
+                if (opSlider) opSlider.value = String(opPct);
+                if (opVal) opVal.textContent = `${opPct}%`;
+
+                const dimSlider = document.getElementById("popWpDimSlider");
+                const dimVal = document.getElementById("popWpDimVal");
+                const dimPct = Math.round(glassPrefs.wpDim * 100);
+                if (dimSlider) dimSlider.value = String(dimPct);
+                if (dimVal) dimVal.textContent = `${dimPct}%`;
+
+                const wpBlurSlider = document.getElementById("bgWpBlurSlider");
+                const wpBlurLabel = document.getElementById("bgWpBlurLabel");
+                if (wpBlurSlider)
+                    wpBlurSlider.value = String(glassPrefs.wpBlur);
+                if (wpBlurLabel)
+                    wpBlurLabel.textContent = `${glassPrefs.wpBlur}px`;
+            }
+
+            function updateGlassSetting(key, val) {
+                glassPrefs[key] = val;
+                applyGlassVarsToDocument();
+                saveGlassPrefs();
+            }
+
+            // Vẽ 4 hình nền mẫu độ phân giải cao trên Canvas (không phụ thuộc link ảnh ngoài)
+            function generatePresetWallpaperDataUrl(
+                presetKey,
+                width = 1600,
+                height = 1000,
+            ) {
+                const c = document.createElement("canvas");
+                c.width = width;
+                c.height = height;
+                const ctx = c.getContext("2d");
+
+                if (presetKey === "iris") {
+                    const bg = ctx.createLinearGradient(0, 0, width, height);
+                    bg.addColorStop(0, "#d7eef7");
+                    bg.addColorStop(0.5, "#cbe7f5");
+                    bg.addColorStop(1, "#e2f2f8");
+                    ctx.fillStyle = bg;
+                    ctx.fillRect(0, 0, width, height);
+
+                    const petals = [
+                        {
+                            x: 0.56,
+                            y: 0.28,
+                            rx: 0.24,
+                            ry: 0.18,
+                            rot: -0.35,
+                            c1: "#93d5fa",
+                            c2: "#3898dc",
+                        },
+                        {
+                            x: 0.42,
+                            y: 0.46,
+                            rx: 0.26,
+                            ry: 0.2,
+                            rot: 0.4,
+                            c1: "#7ec8f8",
+                            c2: "#2579c4",
+                        },
+                        {
+                            x: 0.65,
+                            y: 0.54,
+                            rx: 0.25,
+                            ry: 0.21,
+                            rot: -0.5,
+                            c1: "#60b9f6",
+                            c2: "#1d6cb5",
+                        },
+                        {
+                            x: 0.46,
+                            y: 0.68,
+                            rx: 0.24,
+                            ry: 0.19,
+                            rot: 0.25,
+                            c1: "#4ea8ec",
+                            c2: "#1a5ea3",
+                        },
+                    ];
+                    petals.forEach((p) => {
+                        ctx.save();
+                        ctx.translate(width * p.x, height * p.y);
+                        ctx.rotate(p.rot);
+                        const g = ctx.createRadialGradient(
+                            0,
+                            -height * 0.04,
+                            10,
+                            0,
+                            0,
+                            width * p.rx,
+                        );
+                        g.addColorStop(0, p.c1);
+                        g.addColorStop(1, p.c2);
+                        ctx.fillStyle = g;
+                        ctx.globalAlpha = 0.88;
+                        ctx.beginPath();
+                        ctx.ellipse(
+                            0,
+                            0,
+                            width * p.rx,
+                            height * p.ry,
+                            0,
+                            0,
+                            Math.PI * 2,
+                        );
+                        ctx.fill();
+                        ctx.restore();
+                    });
+
+                    // Điểm sáng nhụy vàng nhạt ở tâm
+                    const glow = ctx.createRadialGradient(
+                        width * 0.48,
+                        height * 0.52,
+                        12,
+                        width * 0.48,
+                        height * 0.52,
+                        width * 0.15,
+                    );
+                    glow.addColorStop(0, "rgba(254, 240, 138, 0.85)");
+                    glow.addColorStop(0.45, "rgba(255, 255, 255, 0.45)");
+                    glow.addColorStop(1, "rgba(255, 255, 255, 0)");
+                    ctx.fillStyle = glow;
+                    ctx.fillRect(0, 0, width, height);
+                } else if (presetKey === "cliff") {
+                    // Biển xanh ngọc bên trái
+                    const sea = ctx.createLinearGradient(
+                        0,
+                        0,
+                        width * 0.45,
+                        height,
+                    );
+                    sea.addColorStop(0, "#2dd4bf");
+                    sea.addColorStop(0.5, "#0d9488");
+                    sea.addColorStop(1, "#0f4c5c");
+                    ctx.fillStyle = sea;
+                    ctx.fillRect(0, 0, width, height);
+
+                    // Vách đá tối ở giữa-trên
+                    ctx.fillStyle = "#1f3229";
+                    ctx.beginPath();
+                    ctx.moveTo(width * 0.28, 0);
+                    ctx.lineTo(width, 0);
+                    ctx.lineTo(width, height * 0.55);
+                    ctx.lineTo(width * 0.2, height * 0.65);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Triền cỏ xanh rực nắng chéo từ phải xuống trái
+                    const hill = ctx.createLinearGradient(
+                        width * 0.15,
+                        height,
+                        width,
+                        height * 0.15,
+                    );
+                    hill.addColorStop(0, "#365314");
+                    hill.addColorStop(0.45, "#65a30d");
+                    hill.addColorStop(0.8, "#84cc16");
+                    hill.addColorStop(1, "#d9f99d");
+                    ctx.fillStyle = hill;
+                    ctx.beginPath();
+                    ctx.moveTo(0, height * 0.82);
+                    ctx.quadraticCurveTo(
+                        width * 0.45,
+                        height * 0.48,
+                        width,
+                        height * 0.24,
+                    );
+                    ctx.lineTo(width, height);
+                    ctx.lineTo(0, height);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Vệt nắng mềm
+                    const sun = ctx.createRadialGradient(
+                        width * 0.82,
+                        height * 0.35,
+                        20,
+                        width * 0.72,
+                        height * 0.55,
+                        width * 0.5,
+                    );
+                    sun.addColorStop(0, "rgba(254, 249, 195, 0.48)");
+                    sun.addColorStop(1, "rgba(254, 249, 195, 0)");
+                    ctx.fillStyle = sun;
+                    ctx.fillRect(0, 0, width, height);
+                } else if (presetKey === "silk") {
+                    ctx.fillStyle = "#e6eaef";
+                    ctx.fillRect(0, 0, width, height);
+                    for (let i = -2; i < 9; i++) {
+                        const x0 = (width / 7) * i;
+                        const g = ctx.createLinearGradient(
+                            x0,
+                            0,
+                            x0 + width * 0.22,
+                            height * 0.3,
+                        );
+                        g.addColorStop(0, "#cfd6df");
+                        g.addColorStop(0.35, "#f8fafc");
+                        g.addColorStop(0.68, "#e2e8f0");
+                        g.addColorStop(1, "#bcc6d4");
+                        ctx.fillStyle = g;
+                        ctx.beginPath();
+                        ctx.moveTo(x0, 0);
+                        ctx.bezierCurveTo(
+                            x0 + width * 0.12,
+                            height * 0.33,
+                            x0 - width * 0.06,
+                            height * 0.66,
+                            x0 + width * 0.08,
+                            height,
+                        );
+                        ctx.lineTo(x0 + width * 0.26, height);
+                        ctx.bezierCurveTo(
+                            x0 + width * 0.12,
+                            height * 0.66,
+                            x0 + width * 0.28,
+                            height * 0.33,
+                            x0 + width * 0.18,
+                            0,
+                        );
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                } else {
+                    const night = ctx.createLinearGradient(0, 0, width, height);
+                    night.addColorStop(0, "#090f1d");
+                    night.addColorStop(0.55, "#0f172a");
+                    night.addColorStop(1, "#061a23");
+                    ctx.fillStyle = night;
+                    ctx.fillRect(0, 0, width, height);
+
+                    const blobs = [
+                        {
+                            x: 0.22,
+                            y: 0.25,
+                            r: 0.42,
+                            c: "rgba(37, 99, 235, 0.55)",
+                        },
+                        {
+                            x: 0.78,
+                            y: 0.32,
+                            r: 0.4,
+                            c: "rgba(16, 185, 129, 0.42)",
+                        },
+                        {
+                            x: 0.52,
+                            y: 0.78,
+                            r: 0.44,
+                            c: "rgba(14, 165, 233, 0.45)",
+                        },
+                    ];
+                    blobs.forEach((b) => {
+                        const g = ctx.createRadialGradient(
+                            width * b.x,
+                            height * b.y,
+                            10,
+                            width * b.x,
+                            height * b.y,
+                            width * b.r,
+                        );
+                        g.addColorStop(0, b.c);
+                        g.addColorStop(1, "rgba(0,0,0,0)");
+                        ctx.fillStyle = g;
+                        ctx.fillRect(0, 0, width, height);
+                    });
+                }
+                return c.toDataURL("image/jpeg", 0.9);
+            }
+
+            function setDocumentWallpaperSrc(dataUrl, markActive = true) {
+                const imgEl = document.getElementById("appWallpaperImg");
+                if (!imgEl) return;
+                if (dataUrl && markActive) {
+                    imgEl.src = dataUrl;
+                    document.documentElement.classList.add("has-wallpaper");
+                } else {
+                    imgEl.removeAttribute("src");
+                    document.documentElement.classList.remove("has-wallpaper");
+                }
+            }
+
+            function ensureWallpaperForCurrentTheme() {
+                const isGlass =
+                    appState.theme === "glass-light" ||
+                    appState.theme === "glass-dark";
+                const savedImg = localStorage.getItem(BG_STORAGE_KEY);
+                if (savedImg) {
+                    setDocumentWallpaperSrc(savedImg, true);
+                    return;
+                }
+                if (isGlass) {
+                    const fallbackKey =
+                        appState.theme === "glass-dark" ? "cliff" : "iris";
+                    const key = BG_PRESETS.some(
+                        (p) => p.key === glassPrefs.presetKey,
+                    )
+                        ? glassPrefs.presetKey
+                        : fallbackKey;
+                    setDocumentWallpaperSrc(
+                        generatePresetWallpaperDataUrl(key, 1280, 800),
+                        true,
+                    );
+                } else {
+                    setDocumentWallpaperSrc("", false);
+                }
+            }
+
+            // Bọc lại hàm applyThemeAndPalette có sẵn để tự nạp hình nền khi chuyển sang Liquid Glass
+            const _origApplyThemeAndPalette = applyThemeAndPalette;
+            applyThemeAndPalette = function (shouldSave = true) {
+                _origApplyThemeAndPalette(shouldSave);
+                ensureWallpaperForCurrentTheme();
+                syncBgModalGlassBtns();
+            };
+
+            function syncBgModalGlassBtns() {
+                const bL = document.getElementById("bgModalGlassLightBtn");
+                const bD = document.getElementById("bgModalGlassDarkBtn");
+                if (bL)
+                    bL.classList.toggle(
+                        "is-active",
+                        appState.theme === "glass-light",
+                    );
+                if (bD)
+                    bD.classList.toggle(
+                        "is-active",
+                        appState.theme === "glass-dark",
+                    );
+            }
+
+            function renderBgPresetCards() {
+                const grid = document.getElementById("bgPresetGrid");
+                if (!grid) return;
+                grid.innerHTML = BG_PRESETS.map((p) => {
+                    const active =
+                        !bgEditor.isUploadedFile &&
+                        bgEditor.selectedPresetKey === p.key;
+                    return `
+                                    <button
+                                        type="button"
+                                        onclick="selectBgPreset('${p.key}')"
+                                        class="wp-preset-card ${active ? "is-selected" : ""}"
+                                        style="background: ${p.cssThumb};"
+                                    >
+                                        <span
+                                            class="absolute inset-x-0 bottom-0 px-2 py-1 text-[11px] font-medium text-white text-left truncate"
+                                            style="background: linear-gradient(transparent, rgba(0,0,0,0.62));"
+                                        >${p.name}</span>
+                                    </button>
+                                `;
+                }).join("");
+            }
+
+            function updateBgAspectButtonsUI() {
+                document.querySelectorAll("[data-bg-ratio]").forEach((btn) => {
+                    const active = btn.dataset.bgRatio === bgEditor.aspectKey;
+                    btn.style.borderColor = active
+                        ? "var(--accent)"
+                        : "var(--border-hairline)";
+                    btn.style.backgroundColor = active
+                        ? "rgba(var(--accent-rgb), 0.12)"
+                        : "var(--bg-surface)";
+                    btn.style.color = active
+                        ? "var(--accent)"
+                        : "var(--text-primary)";
+                });
+            }
+
+            function getAspectRatioValue(key) {
+                if (key === "16:9") return 16 / 9;
+                if (key === "4:3") return 4 / 3;
+                if (key === "1:1") return 1;
+                if (key === "9:16") return 9 / 16;
+                return Math.max(
+                    0.45,
+                    Math.min(
+                        2.5,
+                        (window.innerWidth || 16) / (window.innerHeight || 9),
+                    ),
+                );
+            }
+
+            function loadImageIntoBgEditor(
+                src,
+                isUpload = false,
+                presetKey = "",
+            ) {
+                const img = new Image();
+                img.onload = () => {
+                    bgEditor.img = img;
+                    bgEditor.isUploadedFile = isUpload;
+                    if (!isUpload && presetKey)
+                        bgEditor.selectedPresetKey = presetKey;
+                    resetBgEditorTransform();
+                    renderBgPresetCards();
+                };
+                img.src = src;
+            }
+
+            function selectBgPreset(key) {
+                const found = BG_PRESETS.find((p) => p.key === key);
+                if (!found) return;
+                bgEditor.selectedPresetKey = key;
+                bgEditor.isUploadedFile = false;
+                loadImageIntoBgEditor(
+                    generatePresetWallpaperDataUrl(key, 1600, 1000),
+                    false,
+                    key,
+                );
+            }
+
+            function openBgStudioModal() {
+                closeColorPopover();
+                const modal = document.getElementById("bgStudioModal");
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+
+                bindBgCanvasInteractions();
+                renderBgPresetCards();
+                updateBgAspectButtonsUI();
+                syncBgModalGlassBtns();
+                applyGlassVarsToDocument();
+
+                const saved = localStorage.getItem(BG_STORAGE_KEY);
+                if (saved) {
+                    loadImageIntoBgEditor(
+                        saved,
+                        glassPrefs.hasCustomImage,
+                        glassPrefs.presetKey,
+                    );
+                } else {
+                    const key =
+                        appState.theme === "glass-dark"
+                            ? "cliff"
+                            : glassPrefs.presetKey || "iris";
+                    selectBgPreset(key);
+                }
+            }
+
+            function closeBgStudioModal() {
+                const modal = document.getElementById("bgStudioModal");
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+
+            function triggerBgFileUpload() {
+                const inp = document.getElementById("bgUploadFileInput");
+                if (inp) {
+                    inp.value = "";
+                    inp.click();
+                }
+            }
+
+            function handleBgFileSelected(event) {
+                const file = event?.target?.files?.[0];
+                if (!file) return;
+                if (!file.type.startsWith("image/")) {
+                    showToast("Vui lòng chọn tệp hình ảnh hợp lệ");
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = () => {
+                    loadImageIntoBgEditor(
+                        String(reader.result || ""),
+                        true,
+                        "",
+                    );
+                    showToast("Đã tải ảnh — kéo và phóng to để canh khung cắt");
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function toggleBgMiniPreview(show) {
+                const el = document.getElementById("bgGlassMiniPreview");
+                if (el) el.classList.toggle("hidden", !show);
+            }
+
+            function syncBgTransformSliders() {
+                const zS = document.getElementById("bgZoomSlider");
+                const zL = document.getElementById("bgZoomLabel");
+                const rS = document.getElementById("bgRotateSlider");
+                const rL = document.getElementById("bgRotateLabel");
+                const zPct = Math.round(bgEditor.zoom * 100);
+                if (zS) zS.value = String(Math.max(50, Math.min(300, zPct)));
+                if (zL) zL.textContent = `${zPct}%`;
+                if (rS) rS.value = String(Math.round(bgEditor.rotation));
+                if (rL) rL.textContent = `${Math.round(bgEditor.rotation)}°`;
+            }
+
+            function resetBgEditorTransform() {
+                bgEditor.zoom = 1;
+                bgEditor.rotation = 0;
+                bgEditor.offsetX = 0;
+                bgEditor.offsetY = 0;
+                bgEditor.flipH = false;
+                bgEditor.flipV = false;
+                syncBgTransformSliders();
+                drawBgCropCanvas();
+            }
+
+            function setBgCropAspect(ratioKey) {
+                bgEditor.aspectKey = ratioKey;
+                updateBgAspectButtonsUI();
+                drawBgCropCanvas();
+            }
+
+            function setBgEditorZoom(val) {
+                bgEditor.zoom = Math.max(0.5, Math.min(3.0, val));
+                syncBgTransformSliders();
+                drawBgCropCanvas();
+            }
+
+            function setBgEditorRotation(deg) {
+                let d = Number(deg) || 0;
+                while (d > 180) d -= 360;
+                while (d < -180) d += 360;
+                bgEditor.rotation = d;
+                syncBgTransformSliders();
+                drawBgCropCanvas();
+            }
+
+            function bgEditorRotateStep(delta) {
+                setBgEditorRotation(bgEditor.rotation + delta);
+            }
+
+            function bgEditorToggleFlip(axis) {
+                if (axis === "h") bgEditor.flipH = !bgEditor.flipH;
+                else bgEditor.flipV = !bgEditor.flipV;
+                drawBgCropCanvas();
+            }
+
+            function bgEditorFitMode(mode) {
+                if (!bgEditor.img) return;
+                const { w, h } = bgEditor.cropRect;
+                const coverScale = Math.max(
+                    w / bgEditor.img.naturalWidth,
+                    h / bgEditor.img.naturalHeight,
+                );
+                const containScale = Math.min(
+                    w / bgEditor.img.naturalWidth,
+                    h / bgEditor.img.naturalHeight,
+                );
+                bgEditor.offsetX = 0;
+                bgEditor.offsetY = 0;
+                bgEditor.zoom =
+                    mode === "fit"
+                        ? Math.max(0.5, containScale / coverScale)
+                        : 1;
+                syncBgTransformSliders();
+                drawBgCropCanvas();
+            }
+
+            function bgEditorAlign(alignX, alignY) {
+                if (!bgEditor.img) return;
+                const { w, h } = bgEditor.cropRect;
+                const rad = (bgEditor.rotation * Math.PI) / 180;
+                const drawW =
+                    bgEditor.img.naturalWidth *
+                    bgEditor.baseScale *
+                    bgEditor.zoom;
+                const drawH =
+                    bgEditor.img.naturalHeight *
+                    bgEditor.baseScale *
+                    bgEditor.zoom;
+                const boundW =
+                    Math.abs(drawW * Math.cos(rad)) +
+                    Math.abs(drawH * Math.sin(rad));
+                const boundH =
+                    Math.abs(drawW * Math.sin(rad)) +
+                    Math.abs(drawH * Math.cos(rad));
+                bgEditor.offsetX = -alignX * ((boundW - w) / 2);
+                bgEditor.offsetY = -alignY * ((boundH - h) / 2);
+                drawBgCropCanvas();
+            }
+
+            function drawBgCropCanvas() {
+                const stage = document.getElementById("bgCropStage");
+                const canvas = document.getElementById("bgCropCanvas");
+                if (!stage || !canvas) return;
+
+                const cw = Math.max(240, stage.clientWidth);
+                const ch = Math.max(220, stage.clientHeight);
+                const dpr = Math.min(2, window.devicePixelRatio || 1);
+                if (
+                    canvas.width !== Math.round(cw * dpr) ||
+                    canvas.height !== Math.round(ch * dpr)
+                ) {
+                    canvas.width = Math.round(cw * dpr);
+                    canvas.height = Math.round(ch * dpr);
+                }
+
+                const ctx = canvas.getContext("2d");
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, cw, ch);
+
+                // Tính khung cắt căn giữa theo tỷ lệ đang chọn
+                const pad = 22;
+                const maxW = cw - pad * 2;
+                const maxH = ch - pad * 2;
+                const ratio = getAspectRatioValue(bgEditor.aspectKey);
+                let cropW = maxW;
+                let cropH = cropW / ratio;
+                if (cropH > maxH) {
+                    cropH = maxH;
+                    cropW = cropH * ratio;
+                }
+                const cropX = (cw - cropW) / 2;
+                const cropY = (ch - cropH) / 2;
+                bgEditor.cropRect = { x: cropX, y: cropY, w: cropW, h: cropH };
+
+                if (bgEditor.img) {
+                    bgEditor.baseScale = Math.max(
+                        cropW / bgEditor.img.naturalWidth,
+                        cropH / bgEditor.img.naturalHeight,
+                    );
+                    const drawW =
+                        bgEditor.img.naturalWidth *
+                        bgEditor.baseScale *
+                        bgEditor.zoom;
+                    const drawH =
+                        bgEditor.img.naturalHeight *
+                        bgEditor.baseScale *
+                        bgEditor.zoom;
+
+                    ctx.save();
+                    ctx.translate(
+                        cropX + cropW / 2 + bgEditor.offsetX,
+                        cropY + cropH / 2 + bgEditor.offsetY,
+                    );
+                    ctx.rotate((bgEditor.rotation * Math.PI) / 180);
+                    ctx.scale(bgEditor.flipH ? -1 : 1, bgEditor.flipV ? -1 : 1);
+                    ctx.drawImage(
+                        bgEditor.img,
+                        -drawW / 2,
+                        -drawH / 2,
+                        drawW,
+                        drawH,
+                    );
+                    ctx.restore();
+                }
+
+                // Lớp phủ làm tối vùng ngoài khung cắt
+                ctx.save();
+                ctx.fillStyle = "rgba(10, 15, 28, 0.56)";
+                ctx.beginPath();
+                ctx.rect(0, 0, cw, ch);
+                ctx.rect(cropX, cropY, cropW, cropH);
+                ctx.fill("evenodd");
+                ctx.restore();
+
+                // Lưới chia 1/3 (Rule of Thirds)
+                ctx.save();
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+                ctx.lineWidth = 1;
+                ctx.setLineDash([4, 4]);
+                for (let i = 1; i <= 2; i++) {
+                    const lx = cropX + (cropW * i) / 3;
+                    const ly = cropY + (cropH * i) / 3;
+                    ctx.beginPath();
+                    ctx.moveTo(lx, cropY);
+                    ctx.lineTo(lx, cropY + cropH);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(cropX, ly);
+                    ctx.lineTo(cropX + cropW, ly);
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                // Viền sáng khung cắt & 4 góc định vị
+                ctx.save();
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(cropX, cropY, cropW, cropH);
+
+                const corner = 16;
+                ctx.lineWidth = 3;
+                const drawCorner = (x, y, dx, dy) => {
+                    ctx.beginPath();
+                    ctx.moveTo(x + dx * corner, y);
+                    ctx.lineTo(x, y);
+                    ctx.lineTo(x, y + dy * corner);
+                    ctx.stroke();
+                };
+                drawCorner(cropX, cropY, 1, 1);
+                drawCorner(cropX + cropW, cropY, -1, 1);
+                drawCorner(cropX, cropY + cropH, 1, -1);
+                drawCorner(cropX + cropW, cropY + cropH, -1, -1);
+                ctx.restore();
+            }
+
+            function bindBgCanvasInteractions() {
+                if (bgEditor.eventsBound) return;
+                const stage = document.getElementById("bgCropStage");
+                if (!stage) return;
+                bgEditor.eventsBound = true;
+
+                stage.addEventListener("pointerdown", (e) => {
+                    bgEditor.isDragging = true;
+                    bgEditor.dragStartX = e.clientX;
+                    bgEditor.dragStartY = e.clientY;
+                    bgEditor.startOffsetX = bgEditor.offsetX;
+                    bgEditor.startOffsetY = bgEditor.offsetY;
+                    stage.setPointerCapture(e.pointerId);
+                });
+
+                stage.addEventListener("pointermove", (e) => {
+                    if (!bgEditor.isDragging) return;
+                    bgEditor.offsetX =
+                        bgEditor.startOffsetX +
+                        (e.clientX - bgEditor.dragStartX);
+                    bgEditor.offsetY =
+                        bgEditor.startOffsetY +
+                        (e.clientY - bgEditor.dragStartY);
+                    drawBgCropCanvas();
+                });
+
+                const endDrag = () => {
+                    bgEditor.isDragging = false;
+                };
+                stage.addEventListener("pointerup", endDrag);
+                stage.addEventListener("pointercancel", endDrag);
+
+                stage.addEventListener(
+                    "wheel",
+                    (e) => {
+                        e.preventDefault();
+                        const step = e.deltaY < 0 ? 0.08 : -0.08;
+                        setBgEditorZoom(bgEditor.zoom + step);
+                    },
+                    { passive: false },
+                );
+
+                window.addEventListener("resize", () => {
+                    const modal = document.getElementById("bgStudioModal");
+                    if (modal && !modal.classList.contains("hidden")) {
+                        drawBgCropCanvas();
+                    }
+                });
+
+                document.addEventListener("keydown", (e) => {
+                    if (e.key !== "Escape") return;
+                    const modal = document.getElementById("bgStudioModal");
+                    if (modal && !modal.classList.contains("hidden")) {
+                        closeBgStudioModal();
+                    }
+                });
+            }
+
+            function exportCroppedBgDataUrl(maxSide = 1600, quality = 0.85) {
+                if (!bgEditor.img) return "";
+                const { w: cropW, h: cropH } = bgEditor.cropRect;
+                const aspect = cropW / Math.max(1, cropH);
+                let outW = maxSide;
+                let outH = Math.round(maxSide / aspect);
+                if (outH > maxSide) {
+                    outH = maxSide;
+                    outW = Math.round(maxSide * aspect);
+                }
+
+                const outCanvas = document.createElement("canvas");
+                outCanvas.width = outW;
+                outCanvas.height = outH;
+                const ctx = outCanvas.getContext("2d");
+
+                const ratio = outW / cropW;
+                ctx.fillStyle =
+                    appState.theme === "glass-dark" ? "#0b111c" : "#dce8f5";
+                ctx.fillRect(0, 0, outW, outH);
+
+                ctx.save();
+                ctx.translate(
+                    outW / 2 + bgEditor.offsetX * ratio,
+                    outH / 2 + bgEditor.offsetY * ratio,
+                );
+                ctx.rotate((bgEditor.rotation * Math.PI) / 180);
+                ctx.scale(bgEditor.flipH ? -1 : 1, bgEditor.flipV ? -1 : 1);
+                const outDrawW =
+                    bgEditor.img.naturalWidth *
+                    bgEditor.baseScale *
+                    bgEditor.zoom *
+                    ratio;
+                const outDrawH =
+                    bgEditor.img.naturalHeight *
+                    bgEditor.baseScale *
+                    bgEditor.zoom *
+                    ratio;
+                ctx.drawImage(
+                    bgEditor.img,
+                    -outDrawW / 2,
+                    -outDrawH / 2,
+                    outDrawW,
+                    outDrawH,
+                );
+                ctx.restore();
+
+                return outCanvas.toDataURL("image/jpeg", quality);
+            }
+
+            function applyCroppedWallpaper() {
+                if (!bgEditor.img) {
+                    showToast("Chưa có ảnh nền để áp dụng");
+                    return;
+                }
+
+                let dataUrl = exportCroppedBgDataUrl(1600, 0.85);
+                let savedOk = false;
+                try {
+                    localStorage.setItem(BG_STORAGE_KEY, dataUrl);
+                    savedOk = true;
+                } catch (e) {
+                    try {
+                        dataUrl = exportCroppedBgDataUrl(1152, 0.72);
+                        localStorage.setItem(BG_STORAGE_KEY, dataUrl);
+                        savedOk = true;
+                    } catch (e2) {}
+                }
+
+                glassPrefs.hasCustomImage = bgEditor.isUploadedFile;
+                if (!bgEditor.isUploadedFile) {
+                    glassPrefs.presetKey = bgEditor.selectedPresetKey;
+                }
+                saveGlassPrefs();
+
+                // Nếu đang ở chế độ nền đặc, tự chuyển sang Liquid Glass tương ứng
+                if (
+                    appState.theme !== "glass-light" &&
+                    appState.theme !== "glass-dark"
+                ) {
+                    const preset = BG_PRESETS.find(
+                        (p) => p.key === bgEditor.selectedPresetKey,
+                    );
+                    const nextGlass =
+                        appState.theme === "dark"
+                            ? "glass-dark"
+                            : !bgEditor.isUploadedFile && preset
+                              ? preset.recommendedTheme
+                              : "glass-light";
+                    appState.theme = nextGlass;
+                    applyThemeAndPalette(true);
+                }
+
+                setDocumentWallpaperSrc(dataUrl, true);
+                closeBgStudioModal();
+                showToast(
+                    savedOk
+                        ? "Đã cắt và áp dụng hình nền Liquid Glass"
+                        : "Đã áp dụng hình nền (ảnh quá lớn để lưu lâu dài)",
+                );
+            }
+
+            function removeCustomWallpaper() {
+                localStorage.removeItem(BG_STORAGE_KEY);
+                glassPrefs.hasCustomImage = false;
+                saveGlassPrefs();
+                if (
+                    appState.theme === "glass-light" ||
+                    appState.theme === "glass-dark"
+                ) {
+                    appState.theme =
+                        appState.theme === "glass-dark" ? "dark" : "light";
+                    applyThemeAndPalette(true);
+                } else {
+                    setDocumentWallpaperSrc("", false);
+                }
+                closeBgStudioModal();
+                showToast("Đã gỡ bỏ hình nền tùy chỉnh");
+            }
+
+            // Khởi chạy Liquid Glass ngay khi tải trang
+            loadGlassPrefs();
+            applyGlassVarsToDocument();
+            ensureWallpaperForCurrentTheme();
         </script>
     </body>
 </html>
