@@ -698,6 +698,160 @@
                 scrollbar-color: rgba(161, 161, 170, 0.3) transparent;
             }
 
+            /* =========================================================================
+               6. GPA TRACKER & GRADEBOOK STYLES
+               ========================================================================= */
+            .gpa-stat-card {
+                background-color: var(--bg-surface);
+                border: 1px solid var(--border-hairline);
+                border-radius: 12px;
+                padding: 16px;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                box-shadow: var(--shadow-soft);
+            }
+
+            .gpa-course-card {
+                background-color: var(--bg-surface);
+                border: 1px solid var(--border-hairline);
+                border-left: 3px solid rgb(var(--cat-rgb, var(--accent-rgb)));
+                border-radius: 12px;
+                padding: 16px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                transition: border-color 150ms var(--ease-std);
+            }
+
+            .gpa-course-card:hover {
+                border-color: var(--border-strong);
+                border-left-color: rgb(var(--cat-rgb, var(--accent-rgb)));
+            }
+
+            .gpa-comp-grid {
+                display: grid;
+                grid-template-columns: minmax(140px, 1fr) 128px 116px 88px 32px;
+                gap: 8px;
+                align-items: center;
+            }
+
+            @media (max-width: 639px) {
+                .gpa-comp-grid {
+                    grid-template-columns: 1fr 1fr;
+                    gap: 8px;
+                }
+                .gpa-comp-head {
+                    display: none;
+                }
+                .gpa-comp-label-cell {
+                    grid-column: 1 / -1;
+                }
+                .gpa-comp-contrib-cell {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    grid-column: 1 / -1;
+                    padding-top: 4px;
+                    border-top: 1px dashed var(--border-hairline);
+                }
+            }
+
+            .gpa-grade-badge {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 36px;
+                height: 28px;
+                padding: 0 8px;
+                border-radius: 6px;
+                font-size: 13px;
+                font-weight: 600;
+                border: 1px solid transparent;
+            }
+
+            .gpa-grade-a {
+                background-color: rgba(var(--ok-rgb), 0.14);
+                color: var(--ok);
+                border-color: rgba(var(--ok-rgb), 0.3);
+            }
+
+            .gpa-grade-b {
+                background-color: rgba(var(--accent-rgb), 0.14);
+                color: var(--accent);
+                border-color: rgba(var(--accent-rgb), 0.3);
+            }
+
+            .gpa-grade-c {
+                background-color: rgba(var(--tomorrow-rgb), 0.14);
+                color: var(--tomorrow-ink);
+                border-color: rgba(var(--tomorrow-rgb), 0.3);
+            }
+
+            .gpa-grade-d {
+                background-color: rgba(var(--warn-rgb), 0.14);
+                color: var(--warn);
+                border-color: rgba(var(--warn-rgb), 0.3);
+            }
+
+            .gpa-grade-f {
+                background-color: rgba(var(--err-rgb), 0.14);
+                color: var(--err);
+                border-color: rgba(var(--err-rgb), 0.3);
+            }
+
+            .gpa-grade-none {
+                background-color: var(--bg-subtle);
+                color: var(--text-muted);
+                border-color: var(--border-hairline);
+            }
+
+            .gpa-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 13px;
+            }
+
+            .gpa-table th {
+                text-align: left;
+                font-weight: 500;
+                font-size: 12px;
+                color: var(--text-secondary);
+                background-color: var(--bg-subtle);
+                padding: 10px 12px;
+                border-bottom: 1px solid var(--border-strong);
+                white-space: nowrap;
+            }
+
+            .gpa-table td {
+                padding: 10px 12px;
+                border-bottom: 1px solid var(--border-hairline);
+                color: var(--text-primary);
+                white-space: nowrap;
+            }
+
+            .gpa-table tbody tr.is-clickable:hover {
+                background-color: var(--bg-subtle);
+                cursor: pointer;
+            }
+
+            .gpa-table tbody tr.is-active-row {
+                background-color: rgba(var(--accent-rgb), 0.08);
+            }
+
+            .gpa-table tr.is-year-total td {
+                background-color: var(--bg-subtle);
+                font-weight: 600;
+                border-top: 1px solid var(--border-strong);
+                border-bottom: 1px solid var(--border-strong);
+            }
+
+            .gpa-table tfoot td {
+                background-color: rgba(var(--accent-rgb), 0.08);
+                font-weight: 600;
+                border-top: 2px solid var(--accent);
+            }
+
             /* Quiet entrance once on load */
             @keyframes pageFadeIn {
                 from {
@@ -773,7 +927,7 @@
                                     "
                                     title="Phiên bản ứng dụng"
                                 >
-                                    V1.3.1
+                                    V1.4.0
                                 </span>
                                 <span
                                     id="semesterBadge"
@@ -892,35 +1046,79 @@
                     </div>
                 </div>
 
-                <!-- Selection & Data Action Strip -->
+                <!-- Main Navigation Tabs & Contextual Toolbar -->
                 <div
-                    class="pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+                    class="pt-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3"
                     style="border-top: 1px solid var(--border-hairline)"
                 >
-                    <div
-                        class="flex flex-wrap items-center gap-4 text-[12px] text-secondary"
-                    >
-                        <div class="inline-flex items-center gap-2">
-                            <span>Môn đã chọn</span>
-                            <span
-                                id="selectedCoursesCount"
-                                class="font-mono-num font-semibold text-primary"
+                    <!-- Primary App Tabs -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="ui-segment" role="tablist" aria-label="Chuyển đổi chức năng">
+                            <button
+                                type="button"
+                                role="tab"
+                                id="tabBtnTimetable"
+                                aria-selected="true"
+                                onclick="switchMainTab('timetable')"
+                                class="ui-segment-btn is-active inline-flex items-center gap-2"
                             >
-                                0/0
-                            </span>
+                                <svg class="ui-icon w-3.5 h-3.5" viewBox="0 0 24 24">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                                    <path d="M16 2v4M8 2v4M3 10h18" />
+                                </svg>
+                                <span>Thời khóa biểu</span>
+                            </button>
+                            <button
+                                type="button"
+                                role="tab"
+                                id="tabBtnGpa"
+                                aria-selected="false"
+                                onclick="switchMainTab('gpa')"
+                                class="ui-segment-btn inline-flex items-center gap-2"
+                            >
+                                <svg class="ui-icon w-3.5 h-3.5" viewBox="0 0 24 24">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                                    <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
+                                </svg>
+                                <span>Ghi điểm và GPA</span>
+                                <span
+                                    id="tabGpaMiniBadge"
+                                    class="font-mono-num text-[11px] text-muted"
+                                ></span>
+                            </button>
                         </div>
-                        <div class="inline-flex items-center gap-2">
-                            <span>Tổng số tiết</span>
-                            <span
-                                id="totalSelectedPeriods"
-                                class="font-mono-num font-semibold text-primary"
-                            >
-                                0
-                            </span>
+
+                        <!-- Timetable Quick Counters -->
+                        <div
+                            id="timetableHeaderCounters"
+                            class="flex flex-wrap items-center gap-4 text-[12px] text-secondary"
+                        >
+                            <div class="inline-flex items-center gap-2">
+                                <span>Môn đã chọn</span>
+                                <span
+                                    id="selectedCoursesCount"
+                                    class="font-mono-num font-semibold text-primary"
+                                >
+                                    0/0
+                                </span>
+                            </div>
+                            <div class="inline-flex items-center gap-2">
+                                <span>Tổng số tiết</span>
+                                <span
+                                    id="totalSelectedPeriods"
+                                    class="font-mono-num font-semibold text-primary"
+                                >
+                                    0
+                                </span>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2">
+                    <!-- Timetable Tab Actions -->
+                    <div
+                        id="timetableHeaderActions"
+                        class="flex flex-wrap items-center gap-2"
+                    >
                         <button
                             type="button"
                             onclick="selectAllCourses()"
@@ -957,9 +1155,85 @@
                             <span id="btnClearAllWeeksLabel">Xóa dữ liệu</span>
                         </button>
                     </div>
+
+                    <!-- GPA Tab Actions -->
+                    <div
+                        id="gpaHeaderActions"
+                        class="hidden flex-wrap items-center gap-2"
+                    >
+                        <div class="ui-segment" title="Chọn hệ quy đổi từ thang 10 sang thang 4">
+                            <button
+                                type="button"
+                                id="btnGpaScale8"
+                                onclick="setGpaScaleMode('8tier')"
+                                class="ui-segment-btn is-active"
+                            >
+                                Thang 8 bậc (B+, C+)
+                            </button>
+                            <button
+                                type="button"
+                                id="btnGpaScale5"
+                                onclick="setGpaScaleMode('5tier')"
+                                class="ui-segment-btn"
+                            >
+                                Thang 5 bậc (A–F)
+                            </button>
+                        </div>
+
+                        <button
+                            type="button"
+                            onclick="toggleGpaScaleTable()"
+                            class="ui-btn ui-btn-sm"
+                        >
+                            <svg class="ui-icon text-secondary" viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <path d="M3 9h18M3 15h18M9 3v18" />
+                            </svg>
+                            <span>Bảng quy đổi</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="exportGpaJson()"
+                            class="ui-btn ui-btn-sm"
+                            title="Sao lưu bảng điểm ra tệp JSON"
+                        >
+                            <svg class="ui-icon text-secondary" viewBox="0 0 24 24">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            <span>Xuất JSON</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="triggerGpaJsonImport()"
+                            class="ui-btn ui-btn-sm"
+                            title="Khôi phục bảng điểm từ tệp JSON"
+                        >
+                            <svg class="ui-icon text-secondary" viewBox="0 0 24 24">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" y1="3" x2="12" y2="15" />
+                            </svg>
+                            <span>Nhập JSON</span>
+                        </button>
+                        <input
+                            type="file"
+                            id="gpaImportFileInput"
+                            accept=".json,application/json"
+                            onchange="handleGpaJsonFileSelected(event)"
+                            class="hidden"
+                        />
+                    </div>
                 </div>
             </header>
 
+            <!-- =======================================================================
+                 TAB 1: TIMETABLE WORKSPACE
+                 ======================================================================= -->
+            <div id="timetableTabPanel" class="flex flex-col gap-4">
             <!-- =======================================================================
                  2. SEMESTER & WEEK NAVIGATOR
                  ======================================================================= -->
@@ -1030,6 +1304,91 @@
                     <div id="timetableGrid" class="sgu-grid text-[12px]"></div>
                 </div>
             </section>
+            </div>
+
+            <!-- =======================================================================
+                 TAB 2: GPA & GRADEBOOK WORKSPACE (THANG 4 <-> THANG 10, HE SO 0..1)
+                 ======================================================================= -->
+            <div id="gpaTabPanel" class="hidden flex-col gap-4">
+                <!-- 1. Overview KPI Stat Cards -->
+                <section
+                    id="gpaOverviewCards"
+                    class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
+                ></section>
+
+                <!-- 2. Collapsible 10 <-> 4 Scale Conversion Reference Table -->
+                <section
+                    id="gpaScaleRefBox"
+                    class="hidden ui-panel p-4 sm:p-5 flex-col gap-3"
+                ></section>
+
+                <!-- 3. Academic Year & Semester Navigator -->
+                <section
+                    id="gpaPeriodNavigator"
+                    class="ui-panel px-4 sm:px-5 py-4"
+                ></section>
+
+                <!-- 4. Active Semester Courses & Custom Weighted Grade Columns -->
+                <section class="ui-panel p-4 sm:p-5 flex flex-col gap-4">
+                    <div
+                        class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-3"
+                        style="border-bottom: 1px solid var(--border-hairline)"
+                    >
+                        <div class="flex flex-col gap-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h2
+                                    id="gpaActiveSemTitle"
+                                    class="text-[16px] font-semibold text-primary"
+                                >
+                                    Bảng điểm học kỳ
+                                </h2>
+                                <span
+                                    id="gpaActiveSemStats"
+                                    class="font-mono-num text-[12px] text-secondary"
+                                ></span>
+                            </div>
+                            <p class="text-[12px] text-secondary">
+                                Tùy chỉnh cột điểm và hệ số từ 0 đến 1 cho từng
+                                học phần (ví dụ 0.4 và 0.6 hoặc 0.5 và 0.5).
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button
+                                type="button"
+                                onclick="openGpaImportFromTkbModal()"
+                                class="ui-btn ui-btn-sm"
+                                title="Lấy danh sách môn học từ thời khóa biểu đã đồng bộ"
+                            >
+                                <svg class="ui-icon text-secondary" viewBox="0 0 24 24">
+                                    <path d="M12 3v12m0 0-4-4m4 4 4-4" />
+                                    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+                                </svg>
+                                <span>Nhập môn từ TKB</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                onclick="addGpaCourse()"
+                                class="ui-btn ui-btn-sm ui-btn-primary"
+                            >
+                                <svg class="ui-icon" viewBox="0 0 24 24">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg>
+                                <span>Thêm môn học</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="gpaCourseList" class="flex flex-col gap-3"></div>
+                </section>
+
+                <!-- 5. Yearly & Semester Breakdown Table -->
+                <section
+                    id="gpaBreakdownPanel"
+                    class="ui-panel overflow-hidden"
+                ></section>
+            </div>
 
             <footer
                 class="flex flex-wrap items-center justify-between gap-2 px-1 text-[12px] text-muted"
@@ -1038,7 +1397,7 @@
                     Chọn thẻ môn học để đánh dấu · Phím Esc để đóng hộp thoại
                 </span>
                 <span id="footerAppVersionText" class="font-mono-num">
-                    Thời Khóa Biểu SGU · V1.3.1
+                    Thời Khóa Biểu SGU · V1.4.0
                 </span>
             </footer>
         </main>
@@ -1722,6 +2081,120 @@
             </div>
         </div>
 
+        <!-- Modal: Nhập môn học từ Thời khóa biểu sang Bảng điểm GPA -->
+        <div
+            id="gpaImportTkbModal"
+            class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+            style="background-color: rgba(17, 18, 20, 0.56)"
+            onclick="if (event.target === this) closeGpaImportTkbModal();"
+        >
+            <div class="ui-modal max-w-lg w-full p-5 flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex flex-col gap-0.5">
+                        <h2 class="text-[16px] font-semibold text-primary">
+                            Nhập môn từ Thời khóa biểu
+                        </h2>
+                        <p class="text-[12px] text-secondary">
+                            Chọn học kỳ đã đồng bộ để thêm các môn chưa có vào
+                            học kỳ GPA hiện tại.
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="closeGpaImportTkbModal()"
+                        class="ui-btn ui-btn-icon-sm ui-btn-ghost"
+                        aria-label="Đóng cửa sổ nhập môn"
+                    >
+                        <svg class="ui-icon" viewBox="0 0 24 24">
+                            <path d="M18 6 6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                    <div class="flex flex-col gap-1.5">
+                        <label
+                            for="gpaImportTkbSemSelect"
+                            class="text-[12px] font-medium text-secondary"
+                        >
+                            Học kỳ nguồn trong Thời khóa biểu
+                        </label>
+                        <select
+                            id="gpaImportTkbSemSelect"
+                            onchange="renderGpaImportTkbPreview()"
+                            class="ui-input w-full"
+                        ></select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="flex flex-col gap-1.5">
+                            <label
+                                for="gpaImportDefaultCredits"
+                                class="text-[12px] font-medium text-secondary"
+                            >
+                                Tín chỉ mặc định
+                            </label>
+                            <input
+                                type="number"
+                                id="gpaImportDefaultCredits"
+                                min="1"
+                                max="15"
+                                value="3"
+                                class="ui-input w-full font-mono-num"
+                            />
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <label
+                                for="gpaImportDefaultPreset"
+                                class="text-[12px] font-medium text-secondary"
+                            >
+                                Mẫu hệ số mặc định
+                            </label>
+                            <select
+                                id="gpaImportDefaultPreset"
+                                class="ui-input w-full"
+                            >
+                                <option value="40-60">0.4 Quá trình · 0.6 Cuối kỳ</option>
+                                <option value="50-50">0.5 Quá trình · 0.5 Cuối kỳ</option>
+                                <option value="30-70">0.3 Quá trình · 0.7 Cuối kỳ</option>
+                                <option value="20-30-50">0.2 CC · 0.3 GK · 0.5 CK</option>
+                                <option value="10-30-60">0.1 CC · 0.3 GK · 0.6 CK</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div
+                        id="gpaImportTkbPreview"
+                        class="p-3 rounded-[10px] max-h-[200px] overflow-y-auto flex flex-col gap-1.5 text-[12px]"
+                        style="
+                            background-color: var(--bg-subtle);
+                            border: 1px solid var(--border-hairline);
+                        "
+                    ></div>
+                </div>
+
+                <div
+                    class="flex items-center justify-end gap-2 pt-3"
+                    style="border-top: 1px solid var(--border-hairline)"
+                >
+                    <button
+                        type="button"
+                        onclick="closeGpaImportTkbModal()"
+                        class="ui-btn ui-btn-sm ui-btn-ghost"
+                    >
+                        Hủy
+                    </button>
+                    <button
+                        type="button"
+                        onclick="confirmGpaImportFromTkb()"
+                        class="ui-btn ui-btn-sm ui-btn-primary"
+                    >
+                        Thêm môn vào bảng điểm
+                    </button>
+                </div>
+            </div>
+        </div>
+
         <!-- Toast Notification (quiet surface, named property transition) -->
         <div
             id="toastContainer"
@@ -1793,7 +2266,7 @@
                 "34, 197, 94",   // Fresh Leaf
             ];
 
-            const APP_VERSION = "V1.3.1";
+            const APP_VERSION = "V1.4.0";
             const STORAGE_KEY = "sgu_liquid_timetable_v4";
             const LEGACY_STORAGE_KEY_V3 = "sgu_liquid_timetable_v3";
             const CREDS_STORAGE_KEY = "sgu_colab_creds_v1";
@@ -1863,6 +2336,7 @@
                 lastWeekNavHtml: "",
                 lastHeroHtml: "",
                 lastGridHtml: "",
+                activeTab: "timetable",
                 theme: "light",
                 presetId: "sgu-ink",
                 customColor1: "#2563eb",
@@ -2041,6 +2515,7 @@
                     localStorage.setItem(
                         UI_PREFS_KEY,
                         JSON.stringify({
+                            activeTab: appState.activeTab,
                             theme: appState.theme,
                             presetId: appState.presetId,
                             customColor1: appState.customColor1,
@@ -2057,6 +2532,9 @@
                     if (!raw) return;
                     const p = JSON.parse(raw);
                     if (p && typeof p === "object") {
+                        if (p.activeTab === "timetable" || p.activeTab === "gpa") {
+                            appState.activeTab = p.activeTab;
+                        }
                         if (["light", "warm", "dark"].includes(p.theme)) {
                             appState.theme = p.theme;
                         } else if (["midnight", "matcha"].includes(p.theme)) {
@@ -4094,6 +4572,9 @@
             }
 
             function goToToday() {
+                if (appState.activeTab !== "timetable") {
+                    switchMainTab("timetable");
+                }
                 const todayIdx = getTodayDayIndex();
                 if (appState.semesters.length > 0) {
                     const targetPos = findCurrentSemesterAndWeekIndex(
@@ -5415,6 +5896,15 @@
                         closeColorPopover();
                         return;
                     }
+                    const gpaImportModal =
+                        document.getElementById("gpaImportTkbModal");
+                    if (
+                        gpaImportModal &&
+                        !gpaImportModal.classList.contains("hidden")
+                    ) {
+                        closeGpaImportTkbModal();
+                        return;
+                    }
                     const summaryModal =
                         document.getElementById("summaryModal");
                     if (
@@ -5464,17 +5954,1700 @@
             }
 
             // =========================================================================
-            // 11. BOOTSTRAP & VISIBILITY LIFECYCLE
+            // 11. TAB NAVIGATION & GPA GRADEBOOK ENGINE (THANG 4 <-> THANG 10)
             // =========================================================================
+            const GPA_STORAGE_KEY = "sgu_gpa_gradebook_v1";
+
+            const GPA_SCALES = {
+                "8tier": {
+                    label: "Thang 8 bậc (A, B+, B, C+, C, D+, D, F)",
+                    tiers: [
+                        { min: 8.5, max: 10.0, letter: "A", gpa4: 4.0, rank: "Giỏi", cls: "gpa-grade-a" },
+                        { min: 8.0, max: 8.4, letter: "B+", gpa4: 3.5, rank: "Khá giỏi", cls: "gpa-grade-a" },
+                        { min: 7.0, max: 7.9, letter: "B", gpa4: 3.0, rank: "Khá", cls: "gpa-grade-b" },
+                        { min: 6.5, max: 6.9, letter: "C+", gpa4: 2.5, rank: "Trung bình khá", cls: "gpa-grade-c" },
+                        { min: 5.5, max: 6.4, letter: "C", gpa4: 2.0, rank: "Trung bình", cls: "gpa-grade-c" },
+                        { min: 5.0, max: 5.4, letter: "D+", gpa4: 1.5, rank: "Trung bình yếu", cls: "gpa-grade-d" },
+                        { min: 4.0, max: 4.9, letter: "D", gpa4: 1.0, rank: "Đạt tối thiểu", cls: "gpa-grade-d" },
+                        { min: 0.0, max: 3.9, letter: "F", gpa4: 0.0, rank: "Không đạt", cls: "gpa-grade-f" },
+                    ],
+                },
+                "5tier": {
+                    label: "Thang 5 bậc (A, B, C, D, F)",
+                    tiers: [
+                        { min: 8.5, max: 10.0, letter: "A", gpa4: 4.0, rank: "Giỏi", cls: "gpa-grade-a" },
+                        { min: 7.0, max: 8.4, letter: "B", gpa4: 3.0, rank: "Khá", cls: "gpa-grade-b" },
+                        { min: 5.5, max: 6.9, letter: "C", gpa4: 2.0, rank: "Trung bình", cls: "gpa-grade-c" },
+                        { min: 4.0, max: 5.4, letter: "D", gpa4: 1.0, rank: "Đạt tối thiểu", cls: "gpa-grade-d" },
+                        { min: 0.0, max: 3.9, letter: "F", gpa4: 0.0, rank: "Không đạt", cls: "gpa-grade-f" },
+                    ],
+                },
+            };
+
+            const GPA_WEIGHT_PRESETS = {
+                "40-60": {
+                    label: "0.4 / 0.6",
+                    cols: [
+                        { label: "Quá trình", weight: 0.4 },
+                        { label: "Cuối kỳ", weight: 0.6 },
+                    ],
+                },
+                "50-50": {
+                    label: "0.5 / 0.5",
+                    cols: [
+                        { label: "Quá trình", weight: 0.5 },
+                        { label: "Cuối kỳ", weight: 0.5 },
+                    ],
+                },
+                "30-70": {
+                    label: "0.3 / 0.7",
+                    cols: [
+                        { label: "Quá trình", weight: 0.3 },
+                        { label: "Cuối kỳ", weight: 0.7 },
+                    ],
+                },
+                "20-30-50": {
+                    label: "0.2 / 0.3 / 0.5",
+                    cols: [
+                        { label: "Chuyên cần", weight: 0.2 },
+                        { label: "Giữa kỳ", weight: 0.3 },
+                        { label: "Cuối kỳ", weight: 0.5 },
+                    ],
+                },
+                "10-30-60": {
+                    label: "0.1 / 0.3 / 0.6",
+                    cols: [
+                        { label: "Chuyên cần", weight: 0.1 },
+                        { label: "Giữa kỳ", weight: 0.3 },
+                        { label: "Cuối kỳ", weight: 0.6 },
+                    ],
+                },
+            };
+
+            const gpaState = {
+                scaleMode: "8tier", // '8tier' | '5tier'
+                showScaleTable: false,
+                years: [],
+                activeYearIdx: 0,
+                activeSemIdx: 0,
+                addingYearOpen: false,
+                addingSemOpen: false,
+            };
+
+            function makeGpaId(prefix) {
+                return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+            }
+
+            function roundGpaDecimal(num, decimals = 2) {
+                const factor = Math.pow(10, decimals);
+                return Math.round((Number(num) + Number.EPSILON) * factor) / factor;
+            }
+
+            function createDefaultGpaCourse(name = "", credits = 3, presetKey = "40-60") {
+                const preset =
+                    GPA_WEIGHT_PRESETS[presetKey] || GPA_WEIGHT_PRESETS["40-60"];
+                return {
+                    id: makeGpaId("c"),
+                    name: String(name || "").trim(),
+                    credits: Math.max(0, Math.min(15, Number(credits) || 3)),
+                    includeInGpa: true,
+                    components: preset.cols.map((col) => ({
+                        id: makeGpaId("g"),
+                        label: col.label,
+                        weight: col.weight,
+                        score: "",
+                    })),
+                };
+            }
+
+            function createDefaultGpaData() {
+                const nowYear = new Date().getFullYear();
+                const startYear = new Date().getMonth() >= 7 ? nowYear : nowYear - 1;
+                return {
+                    scaleMode: "8tier",
+                    activeYearIdx: 0,
+                    activeSemIdx: 0,
+                    years: [
+                        {
+                            id: makeGpaId("yr"),
+                            name: `${startYear}–${startYear + 1}`,
+                            semesters: [
+                                {
+                                    id: makeGpaId("sem"),
+                                    name: "Học kỳ 1",
+                                    courses: [
+                                        createDefaultGpaCourse("Đại số tuyến tính", 3, "40-60"),
+                                    ],
+                                },
+                                {
+                                    id: makeGpaId("sem"),
+                                    name: "Học kỳ 2",
+                                    courses: [],
+                                },
+                            ],
+                        },
+                    ],
+                };
+            }
+
+            function normalizeGpaData(raw) {
+                if (!raw || typeof raw !== "object" || !Array.isArray(raw.years) || raw.years.length === 0) {
+                    return createDefaultGpaData();
+                }
+                const scaleMode = raw.scaleMode === "5tier" ? "5tier" : "8tier";
+                const years = raw.years
+                    .filter((y) => y && typeof y === "object")
+                    .map((y, yIdx) => {
+                        const rawSems = Array.isArray(y.semesters) && y.semesters.length > 0
+                            ? y.semesters
+                            : [{ id: makeGpaId("sem"), name: "Học kỳ 1", courses: [] }];
+                        const semesters = rawSems
+                            .filter((s) => s && typeof s === "object")
+                            .map((s, sIdx) => {
+                                const courses = (Array.isArray(s.courses) ? s.courses : [])
+                                    .filter((c) => c && typeof c === "object")
+                                    .map((c) => {
+                                        const comps = (Array.isArray(c.components) ? c.components : [])
+                                            .filter((g) => g && typeof g === "object")
+                                            .map((g) => {
+                                                const parsedW = Number(g.weight);
+                                                const w = Number.isFinite(parsedW)
+                                                    ? Math.max(0, Math.min(1, roundGpaDecimal(parsedW, 3)))
+                                                    : 0;
+                                                const sVal =
+                                                    g.score === "" || g.score === null || g.score === undefined
+                                                        ? ""
+                                                        : String(g.score).trim();
+                                                return {
+                                                    id: String(g.id || makeGpaId("g")),
+                                                    label: String(g.label || "Cột điểm").trim(),
+                                                    weight: w,
+                                                    score: sVal,
+                                                };
+                                            });
+                                        return {
+                                            id: String(c.id || makeGpaId("c")),
+                                            name: String(c.name || ""),
+                                            credits: Math.max(
+                                                0,
+                                                Math.min(15, Number.isFinite(Number(c.credits)) ? Number(c.credits) : 3),
+                                            ),
+                                            includeInGpa: c.includeInGpa !== false,
+                                            components:
+                                                comps.length > 0
+                                                    ? comps
+                                                    : GPA_WEIGHT_PRESETS["40-60"].cols.map((col) => ({
+                                                          id: makeGpaId("g"),
+                                                          label: col.label,
+                                                          weight: col.weight,
+                                                          score: "",
+                                                      })),
+                                        };
+                                    });
+                                return {
+                                    id: String(s.id || makeGpaId("sem")),
+                                    name: String(s.name || `Học kỳ ${sIdx + 1}`).trim(),
+                                    courses,
+                                };
+                            });
+                        return {
+                            id: String(y.id || makeGpaId("yr")),
+                            name: String(y.name || `Năm học ${yIdx + 1}`).trim(),
+                            semesters,
+                        };
+                    });
+
+                const safeY = Math.max(0, Math.min(years.length - 1, Number(raw.activeYearIdx) || 0));
+                const safeS = Math.max(
+                    0,
+                    Math.min(years[safeY].semesters.length - 1, Number(raw.activeSemIdx) || 0),
+                );
+                return {
+                    scaleMode,
+                    years,
+                    activeYearIdx: safeY,
+                    activeSemIdx: safeS,
+                };
+            }
+
+            function saveGpaToStorage() {
+                try {
+                    localStorage.setItem(
+                        GPA_STORAGE_KEY,
+                        JSON.stringify({
+                            v: 1,
+                            scaleMode: gpaState.scaleMode,
+                            activeYearIdx: gpaState.activeYearIdx,
+                            activeSemIdx: gpaState.activeSemIdx,
+                            years: gpaState.years,
+                        }),
+                    );
+                } catch (e) {}
+            }
+
+            function loadGpaFromStorage() {
+                try {
+                    const raw = localStorage.getItem(GPA_STORAGE_KEY);
+                    const normalized = normalizeGpaData(raw ? JSON.parse(raw) : null);
+                    gpaState.scaleMode = normalized.scaleMode;
+                    gpaState.years = normalized.years;
+                    gpaState.activeYearIdx = normalized.activeYearIdx;
+                    gpaState.activeSemIdx = normalized.activeSemIdx;
+                } catch (e) {
+                    const def = createDefaultGpaData();
+                    gpaState.scaleMode = def.scaleMode;
+                    gpaState.years = def.years;
+                    gpaState.activeYearIdx = 0;
+                    gpaState.activeSemIdx = 0;
+                }
+            }
+
+            function convertScore10To4(score10, scaleMode = gpaState.scaleMode) {
+                const rounded10 = Math.max(0, Math.min(10, roundGpaDecimal(score10, 1)));
+                const scale = GPA_SCALES[scaleMode] || GPA_SCALES["8tier"];
+                for (const tier of scale.tiers) {
+                    if (rounded10 >= tier.min) {
+                        return {
+                            score10Rounded: rounded10,
+                            letter: tier.letter,
+                            gpa4: tier.gpa4,
+                            cls: tier.cls,
+                            passed: rounded10 >= 4.0,
+                        };
+                    }
+                }
+                return {
+                    score10Rounded: rounded10,
+                    letter: "F",
+                    gpa4: 0.0,
+                    cls: "gpa-grade-f",
+                    passed: false,
+                };
+            }
+
+            function getAcademicClassification(gpa4) {
+                if (gpa4 === null || gpa4 === undefined || Number.isNaN(gpa4)) return "Chưa có điểm";
+                if (gpa4 >= 3.6) return "Xuất sắc";
+                if (gpa4 >= 3.2) return "Giỏi";
+                if (gpa4 >= 2.5) return "Khá";
+                if (gpa4 >= 2.0) return "Trung bình";
+                if (gpa4 >= 1.0) return "Yếu";
+                return "Kém";
+            }
+
+            function computeCourseMetrics(course) {
+                const comps = Array.isArray(course.components) ? course.components : [];
+                let totalWeight = 0;
+                let enteredWeight = 0;
+                let weightedSum = 0;
+                let enteredCount = 0;
+                let weightedCount = 0;
+                let hasInvalidWeight = false;
+                let hasInvalidScore = false;
+
+                comps.forEach((g) => {
+                    const wNum = Number(g.weight);
+                    const validW = Number.isFinite(wNum) && wNum >= 0 && wNum <= 1;
+                    if (!validW && String(g.weight).trim() !== "") hasInvalidWeight = true;
+                    const w = validW ? wNum : 0;
+                    totalWeight += w;
+                    if (w > 0) weightedCount += 1;
+
+                    const rawS = String(g.score ?? "").trim();
+                    if (rawS !== "") {
+                        const sNum = Number(rawS);
+                        if (Number.isFinite(sNum) && sNum >= 0 && sNum <= 10) {
+                            enteredCount += 1;
+                            if (w > 0) {
+                                enteredWeight += w;
+                                weightedSum += sNum * w;
+                            }
+                        } else {
+                            hasInvalidScore = true;
+                        }
+                    }
+                });
+
+                totalWeight = roundGpaDecimal(totalWeight, 3);
+                enteredWeight = roundGpaDecimal(enteredWeight, 3);
+                weightedSum = roundGpaDecimal(weightedSum, 4);
+
+                const isWeightBalanced = Math.abs(totalWeight - 1) < 0.001;
+                const hasScore = enteredWeight > 0;
+                const isComplete =
+                    hasScore &&
+                    weightedCount > 0 &&
+                    Math.abs(enteredWeight - totalWeight) < 0.001;
+
+                let raw10 = null;
+                let converted = null;
+                if (hasScore) {
+                    if (isComplete && isWeightBalanced) {
+                        raw10 = weightedSum;
+                    } else if (isComplete && totalWeight > 0) {
+                        raw10 = weightedSum / totalWeight;
+                    } else {
+                        raw10 = weightedSum / enteredWeight;
+                    }
+                    raw10 = Math.max(0, Math.min(10, raw10));
+                    converted = convertScore10To4(raw10);
+                }
+
+                // Target hint when weights sum to 1.00 and some columns remain blank
+                let goalHint = "";
+                const remainingWeight = roundGpaDecimal(totalWeight - enteredWeight, 3);
+                if (hasScore && !isComplete && isWeightBalanced && remainingWeight > 0.001) {
+                    const needForA = (8.45 - weightedSum) / remainingWeight;
+                    const needForB = (6.95 - weightedSum) / remainingWeight;
+                    const needForPass = (3.95 - weightedSum) / remainingWeight;
+                    const parts = [];
+                    if (needForA <= 10) {
+                        parts.push(`đạt A (8.5): >= ${Math.max(0, needForA).toFixed(2)}`);
+                    }
+                    if (needForB <= 10 && needForA > 10) {
+                        parts.push(`đạt B (7.0): >= ${Math.max(0, needForB).toFixed(2)}`);
+                    } else if (needForB > 0 && needForB <= 10) {
+                        parts.push(`đạt B (7.0): >= ${needForB.toFixed(2)}`);
+                    }
+                    if (needForPass > 0 && needForPass <= 10) {
+                        parts.push(`qua môn (4.0): >= ${needForPass.toFixed(2)}`);
+                    }
+                    if (parts.length > 0) {
+                        goalHint = `Đã tích lũy ${weightedSum.toFixed(2)}/10 · Còn hệ số ${remainingWeight.toFixed(2)} — cần ${parts.join(" · ")}`;
+                    } else {
+                        goalHint = `Đã tích lũy ${weightedSum.toFixed(2)}/10 · Còn hệ số ${remainingWeight.toFixed(2)}`;
+                    }
+                }
+
+                return {
+                    totalWeight,
+                    enteredWeight,
+                    weightedSum,
+                    isWeightBalanced,
+                    hasScore,
+                    isComplete,
+                    hasInvalidWeight,
+                    hasInvalidScore,
+                    raw10,
+                    score10: converted ? converted.score10Rounded : null,
+                    letter: converted ? converted.letter : "--",
+                    gpa4: converted ? converted.gpa4 : null,
+                    badgeCls: converted ? converted.cls : "gpa-grade-none",
+                    passed: converted ? converted.passed : false,
+                    goalHint,
+                };
+            }
+
+            function aggregateCoursesGpa(coursesList) {
+                let totalCourses = 0;
+                let scoredCourses = 0;
+                let registeredCredits = 0;
+                let gpaCredits = 0;
+                let passedCredits = 0;
+                let excludedCredits = 0;
+                let sumWeighted4 = 0;
+                let sumWeighted10 = 0;
+                let hasProvisional = false;
+
+                (coursesList || []).forEach((c) => {
+                    totalCourses += 1;
+                    const cr = Math.max(0, Number(c.credits) || 0);
+                    const m = computeCourseMetrics(c);
+                    if (!c.includeInGpa) {
+                        excludedCredits += cr;
+                        return;
+                    }
+                    registeredCredits += cr;
+                    if (m.hasScore && cr > 0) {
+                        scoredCourses += 1;
+                        gpaCredits += cr;
+                        sumWeighted4 += m.gpa4 * cr;
+                        sumWeighted10 += m.score10 * cr;
+                        if (m.passed) passedCredits += cr;
+                        if (!m.isComplete) hasProvisional = true;
+                    }
+                });
+
+                const gpa4 = gpaCredits > 0 ? sumWeighted4 / gpaCredits : null;
+                const avg10 = gpaCredits > 0 ? sumWeighted10 / gpaCredits : null;
+
+                return {
+                    totalCourses,
+                    scoredCourses,
+                    registeredCredits,
+                    gpaCredits,
+                    passedCredits,
+                    excludedCredits,
+                    gpa4,
+                    avg10,
+                    hasProvisional,
+                    classification: getAcademicClassification(gpa4),
+                };
+            }
+
+            function computeAllGpaAggregates() {
+                const allCourses = [];
+                const yearStats = gpaState.years.map((yr) => {
+                    const yrCourses = [];
+                    const semStats = (yr.semesters || []).map((sem) => {
+                        const sCourses = sem.courses || [];
+                        yrCourses.push(...sCourses);
+                        allCourses.push(...sCourses);
+                        return {
+                            sem,
+                            stats: aggregateCoursesGpa(sCourses),
+                        };
+                    });
+                    return {
+                        year: yr,
+                        stats: aggregateCoursesGpa(yrCourses),
+                        semesters: semStats,
+                    };
+                });
+                return {
+                    cumulative: aggregateCoursesGpa(allCourses),
+                    years: yearStats,
+                };
+            }
+
+            function getActiveGpaYear() {
+                if (gpaState.years.length === 0) return null;
+                const idx = Math.max(0, Math.min(gpaState.years.length - 1, gpaState.activeYearIdx));
+                gpaState.activeYearIdx = idx;
+                return gpaState.years[idx];
+            }
+
+            function getActiveGpaSemester() {
+                const yr = getActiveGpaYear();
+                if (!yr || !yr.semesters.length) return null;
+                const idx = Math.max(0, Math.min(yr.semesters.length - 1, gpaState.activeSemIdx));
+                gpaState.activeSemIdx = idx;
+                return yr.semesters[idx];
+            }
+
+            function switchMainTab(tabName) {
+                const target = tabName === "gpa" ? "gpa" : "timetable";
+                appState.activeTab = target;
+
+                const ttPanel = document.getElementById("timetableTabPanel");
+                const gpaPanel = document.getElementById("gpaTabPanel");
+                const ttBtn = document.getElementById("tabBtnTimetable");
+                const gpaBtn = document.getElementById("tabBtnGpa");
+                const ttCounters = document.getElementById("timetableHeaderCounters");
+                const ttActions = document.getElementById("timetableHeaderActions");
+                const gpaActions = document.getElementById("gpaHeaderActions");
+
+                const isGpa = target === "gpa";
+                if (ttPanel) ttPanel.classList.toggle("hidden", isGpa);
+                if (gpaPanel) {
+                    gpaPanel.classList.toggle("hidden", !isGpa);
+                    gpaPanel.classList.toggle("flex", isGpa);
+                }
+                if (ttBtn) {
+                    ttBtn.classList.toggle("is-active", !isGpa);
+                    ttBtn.setAttribute("aria-selected", String(!isGpa));
+                }
+                if (gpaBtn) {
+                    gpaBtn.classList.toggle("is-active", isGpa);
+                    gpaBtn.setAttribute("aria-selected", String(isGpa));
+                }
+                if (ttCounters) ttCounters.classList.toggle("hidden", isGpa);
+                if (ttActions) ttActions.classList.toggle("hidden", isGpa);
+                if (gpaActions) {
+                    gpaActions.classList.toggle("hidden", !isGpa);
+                    gpaActions.classList.toggle("flex", isGpa);
+                }
+
+                if (isGpa) {
+                    renderGpaAll();
+                }
+                saveUiPreferences();
+            }
+
+            function setGpaScaleMode(mode) {
+                gpaState.scaleMode = mode === "5tier" ? "5tier" : "8tier";
+                saveGpaToStorage();
+                renderGpaAll();
+            }
+
+            function toggleGpaScaleTable() {
+                gpaState.showScaleTable = !gpaState.showScaleTable;
+                renderGpaScaleRefBox();
+            }
+
+            function selectGpaYear(yearIdx) {
+                if (yearIdx < 0 || yearIdx >= gpaState.years.length) return;
+                gpaState.activeYearIdx = yearIdx;
+                gpaState.activeSemIdx = 0;
+                gpaState.addingSemOpen = false;
+                saveGpaToStorage();
+                renderGpaAll();
+            }
+
+            function selectGpaSemester(yearIdx, semIdx) {
+                if (yearIdx < 0 || yearIdx >= gpaState.years.length) return;
+                const yr = gpaState.years[yearIdx];
+                if (semIdx < 0 || semIdx >= yr.semesters.length) return;
+                gpaState.activeYearIdx = yearIdx;
+                gpaState.activeSemIdx = semIdx;
+                saveGpaToStorage();
+                renderGpaAll();
+            }
+
+            function toggleAddGpaYearForm(open) {
+                gpaState.addingYearOpen = Boolean(open);
+                renderGpaPeriodNavigator();
+                if (gpaState.addingYearOpen) {
+                    setTimeout(() => {
+                        const inp = document.getElementById("newGpaYearInput");
+                        if (inp) inp.focus();
+                    }, 30);
+                }
+            }
+
+            function suggestNextAcademicYearName() {
+                if (gpaState.years.length === 0) {
+                    const y = new Date().getFullYear();
+                    return `${y}–${y + 1}`;
+                }
+                const last = gpaState.years[gpaState.years.length - 1].name;
+                const m = last.match(/(\d{4})\s*[–-]\s*(\d{4})/);
+                if (m) {
+                    const nextStart = Number(m[2]);
+                    return `${nextStart}–${nextStart + 1}`;
+                }
+                return `Năm học ${gpaState.years.length + 1}`;
+            }
+
+            function confirmAddGpaYear() {
+                const inp = document.getElementById("newGpaYearInput");
+                const name = String(inp ? inp.value : "").trim() || suggestNextAcademicYearName();
+                gpaState.years.push({
+                    id: makeGpaId("yr"),
+                    name,
+                    semesters: [
+                        { id: makeGpaId("sem"), name: "Học kỳ 1", courses: [] },
+                        { id: makeGpaId("sem"), name: "Học kỳ 2", courses: [] },
+                    ],
+                });
+                gpaState.activeYearIdx = gpaState.years.length - 1;
+                gpaState.activeSemIdx = 0;
+                gpaState.addingYearOpen = false;
+                saveGpaToStorage();
+                renderGpaAll();
+                showToast(`Đã thêm năm học ${name}`);
+            }
+
+            function deleteGpaYear(yearIdx, event) {
+                if (event) event.stopPropagation();
+                if (gpaState.years.length <= 1) {
+                    showToast("Cần giữ lại ít nhất 1 năm học");
+                    return;
+                }
+                const removed = gpaState.years[yearIdx]?.name || "";
+                gpaState.years.splice(yearIdx, 1);
+                if (gpaState.activeYearIdx >= gpaState.years.length) {
+                    gpaState.activeYearIdx = gpaState.years.length - 1;
+                }
+                gpaState.activeSemIdx = 0;
+                saveGpaToStorage();
+                renderGpaAll();
+                showToast(`Đã xóa năm học ${removed}`);
+            }
+
+            function toggleAddGpaSemForm(open) {
+                gpaState.addingSemOpen = Boolean(open);
+                renderGpaPeriodNavigator();
+                if (gpaState.addingSemOpen) {
+                    setTimeout(() => {
+                        const inp = document.getElementById("newGpaSemInput");
+                        if (inp) inp.focus();
+                    }, 30);
+                }
+            }
+
+            function suggestNextSemesterName() {
+                const yr = getActiveGpaYear();
+                const count = yr ? yr.semesters.length : 0;
+                if (count === 0) return "Học kỳ 1";
+                if (count === 1) return "Học kỳ 2";
+                if (count === 2) return "Học kỳ hè";
+                return `Học kỳ ${count + 1}`;
+            }
+
+            function confirmAddGpaSem() {
+                const yr = getActiveGpaYear();
+                if (!yr) return;
+                const inp = document.getElementById("newGpaSemInput");
+                const name = String(inp ? inp.value : "").trim() || suggestNextSemesterName();
+                yr.semesters.push({
+                    id: makeGpaId("sem"),
+                    name,
+                    courses: [],
+                });
+                gpaState.activeSemIdx = yr.semesters.length - 1;
+                gpaState.addingSemOpen = false;
+                saveGpaToStorage();
+                renderGpaAll();
+                showToast(`Đã thêm ${name}`);
+            }
+
+            function deleteGpaSemester(semIdx, event) {
+                if (event) event.stopPropagation();
+                const yr = getActiveGpaYear();
+                if (!yr) return;
+                if (yr.semesters.length <= 1) {
+                    showToast("Mỗi năm học cần giữ ít nhất 1 học kỳ");
+                    return;
+                }
+                const removed = yr.semesters[semIdx]?.name || "";
+                yr.semesters.splice(semIdx, 1);
+                if (gpaState.activeSemIdx >= yr.semesters.length) {
+                    gpaState.activeSemIdx = yr.semesters.length - 1;
+                }
+                saveGpaToStorage();
+                renderGpaAll();
+                showToast(`Đã xóa ${removed}`);
+            }
+
+            function addGpaCourse() {
+                const sem = getActiveGpaSemester();
+                if (!sem) return;
+                const newCourse = createDefaultGpaCourse("", 3, "40-60");
+                sem.courses.push(newCourse);
+                saveGpaToStorage();
+                renderGpaAll();
+                setTimeout(() => {
+                    const inp = document.querySelector(
+                        `[data-gpa-course-name="${CSS.escape(newCourse.id)}"]`,
+                    );
+                    if (inp) inp.focus();
+                }, 30);
+            }
+
+            function deleteGpaCourse(courseId) {
+                const sem = getActiveGpaSemester();
+                if (!sem) return;
+                sem.courses = sem.courses.filter((c) => c.id !== courseId);
+                saveGpaToStorage();
+                renderGpaAll();
+                showToast("Đã xóa môn học khỏi bảng điểm");
+            }
+
+            function applyGpaCourseWeightPreset(courseId, presetKey) {
+                const sem = getActiveGpaSemester();
+                const preset = GPA_WEIGHT_PRESETS[presetKey];
+                if (!sem || !preset) return;
+                const course = sem.courses.find((c) => c.id === courseId);
+                if (!course) return;
+                const prevScores = course.components.map((g) => g.score);
+                course.components = preset.cols.map((col, idx) => ({
+                    id: makeGpaId("g"),
+                    label: col.label,
+                    weight: col.weight,
+                    score: idx < prevScores.length ? prevScores[idx] : "",
+                }));
+                saveGpaToStorage();
+                renderGpaAll();
+            }
+
+            function addGpaComponent(courseId) {
+                const sem = getActiveGpaSemester();
+                if (!sem) return;
+                const course = sem.courses.find((c) => c.id === courseId);
+                if (!course) return;
+                const curSum = course.components.reduce(
+                    (acc, g) => acc + (Number.isFinite(Number(g.weight)) ? Number(g.weight) : 0),
+                    0,
+                );
+                const rem = Math.max(0, Math.min(1, roundGpaDecimal(1 - curSum, 2)));
+                course.components.push({
+                    id: makeGpaId("g"),
+                    label: `Cột ${course.components.length + 1}`,
+                    weight: rem,
+                    score: "",
+                });
+                saveGpaToStorage();
+                renderGpaAll();
+            }
+
+            function deleteGpaComponent(courseId, compId) {
+                const sem = getActiveGpaSemester();
+                if (!sem) return;
+                const course = sem.courses.find((c) => c.id === courseId);
+                if (!course) return;
+                if (course.components.length <= 1) {
+                    showToast("Mỗi môn cần giữ lại ít nhất 1 cột điểm");
+                    return;
+                }
+                course.components = course.components.filter((g) => g.id !== compId);
+                saveGpaToStorage();
+                renderGpaAll();
+            }
+
+            function handleGpaFieldInput(courseId, field, value, compId = null) {
+                const sem = getActiveGpaSemester();
+                if (!sem) return;
+                const course = sem.courses.find((c) => c.id === courseId);
+                if (!course) return;
+
+                if (field === "name") {
+                    course.name = String(value || "");
+                } else if (field === "credits") {
+                    const n = Number(value);
+                    course.credits = Number.isFinite(n) ? Math.max(0, Math.min(15, n)) : 0;
+                } else if (field === "includeInGpa") {
+                    course.includeInGpa = Boolean(value);
+                } else if (compId) {
+                    const comp = course.components.find((g) => g.id === compId);
+                    if (!comp) return;
+                    if (field === "compLabel") {
+                        comp.label = String(value || "");
+                    } else if (field === "compWeight") {
+                        const raw = String(value ?? "").trim();
+                        if (raw === "") {
+                            comp.weight = 0;
+                        } else {
+                            const w = Number(raw);
+                            comp.weight = Number.isFinite(w)
+                                ? Math.max(0, Math.min(1, roundGpaDecimal(w, 3)))
+                                : 0;
+                        }
+                    } else if (field === "compScore") {
+                        comp.score = String(value ?? "").trim();
+                    }
+                }
+
+                saveGpaToStorage();
+                // Surgical live DOM update so text/number inputs NEVER lose cursor focus
+                updateGpaCourseMetricsDom(course);
+                const aggs = computeAllGpaAggregates();
+                renderGpaOverviewCards(aggs);
+                renderGpaBreakdownTable(aggs);
+                updateGpaHeaderAndNavNumbers(aggs);
+            }
+
+            function updateGpaCourseMetricsDom(course) {
+                const m = computeCourseMetrics(course);
+
+                // Update each component's percentage & weighted contribution
+                course.components.forEach((g) => {
+                    const w = Number.isFinite(Number(g.weight)) ? Number(g.weight) : 0;
+                    const sRaw = String(g.score ?? "").trim();
+                    const s = sRaw !== "" ? Number(sRaw) : null;
+                    const contribEl = document.querySelector(
+                        `[data-comp-contrib="${CSS.escape(g.id)}"]`,
+                    );
+                    if (contribEl) {
+                        if (s !== null && Number.isFinite(s) && s >= 0 && s <= 10) {
+                            contribEl.textContent = (s * w).toFixed(2);
+                            contribEl.style.color = "var(--text-primary)";
+                        } else {
+                            contribEl.textContent = "--";
+                            contribEl.style.color = "var(--text-muted)";
+                        }
+                    }
+                    const pctEl = document.querySelector(
+                        `[data-comp-pct="${CSS.escape(g.id)}"]`,
+                    );
+                    if (pctEl) {
+                        pctEl.textContent = `${Math.round(w * 100)}%`;
+                    }
+                });
+
+                const summaryEl = document.querySelector(
+                    `[data-course-summary="${CSS.escape(course.id)}"]`,
+                );
+                if (summaryEl) {
+                    const provTag = m.hasScore && !m.isComplete ? " (tạm tính)" : "";
+                    const excludedTag = !course.includeInGpa ? " · Không tính GPA" : "";
+                    summaryEl.innerHTML = `
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono-num text-[13px] font-semibold text-primary">
+                                ${m.hasScore ? m.score10.toFixed(1) : "--"}<span class="text-[11px] font-normal text-muted">/10</span>
+                            </span>
+                            <span class="gpa-grade-badge font-mono-num ${m.badgeCls}">${m.letter}</span>
+                            <span class="font-mono-num text-[13px] font-semibold text-primary">
+                                ${m.hasScore ? m.gpa4.toFixed(2) : "--"}<span class="text-[11px] font-normal text-muted">/4</span>
+                            </span>
+                        </div>
+                        <div class="text-[11px] font-mono-num text-muted text-right">
+                            ${m.hasScore ? `Chính xác: ${m.raw10.toFixed(2)}${provTag}` : "Chưa nhập điểm"}${excludedTag}
+                        </div>
+                    `;
+                }
+
+                const weightEl = document.querySelector(
+                    `[data-course-weight-status="${CSS.escape(course.id)}"]`,
+                );
+                if (weightEl) {
+                    const ok = m.isWeightBalanced;
+                    weightEl.textContent = ok
+                        ? `Tổng hệ số: ${m.totalWeight.toFixed(2)} (hợp lệ)`
+                        : `Tổng hệ số: ${m.totalWeight.toFixed(2)} (nên bằng 1.00)`;
+                    weightEl.style.color = ok ? "var(--ok)" : "var(--warn)";
+                }
+
+                const goalEl = document.querySelector(
+                    `[data-course-goal="${CSS.escape(course.id)}"]`,
+                );
+                if (goalEl) {
+                    goalEl.textContent = m.goalHint || "";
+                    goalEl.classList.toggle("hidden", !m.goalHint);
+                }
+            }
+
+            function updateGpaHeaderAndNavNumbers(aggs) {
+                const miniBadge = document.getElementById("tabGpaMiniBadge");
+                if (miniBadge) {
+                    miniBadge.textContent =
+                        aggs.cumulative.gpa4 !== null
+                            ? aggs.cumulative.gpa4.toFixed(2)
+                            : "";
+                }
+
+                const activeYrStat = aggs.years[gpaState.activeYearIdx];
+                const activeSemStat = activeYrStat?.semesters[gpaState.activeSemIdx];
+                const semStatsEl = document.getElementById("gpaActiveSemStats");
+                if (semStatsEl && activeSemStat) {
+                    const st = activeSemStat.stats;
+                    const g4 = st.gpa4 !== null ? st.gpa4.toFixed(2) : "--";
+                    const g10 = st.avg10 !== null ? st.avg10.toFixed(2) : "--";
+                    semStatsEl.textContent = `GPA ${g4}/4 · TB ${g10}/10 · ${st.passedCredits}/${st.registeredCredits} TC`;
+                }
+
+                aggs.years.forEach((yObj, yIdx) => {
+                    const yBadge = document.querySelector(
+                        `[data-gpa-year-badge="${yIdx}"]`,
+                    );
+                    if (yBadge) {
+                        yBadge.textContent =
+                            yObj.stats.gpa4 !== null ? yObj.stats.gpa4.toFixed(2) : "--";
+                    }
+                    if (yIdx === gpaState.activeYearIdx) {
+                        yObj.semesters.forEach((sObj, sIdx) => {
+                            const sBadge = document.querySelector(
+                                `[data-gpa-sem-badge="${sIdx}"]`,
+                            );
+                            if (sBadge) {
+                                sBadge.textContent =
+                                    sObj.stats.gpa4 !== null
+                                        ? sObj.stats.gpa4.toFixed(2)
+                                        : "--";
+                            }
+                        });
+                    }
+                });
+            }
+
+            function renderGpaOverviewCards(aggs) {
+                const container = document.getElementById("gpaOverviewCards");
+                if (!container) return;
+
+                const cum = aggs.cumulative;
+                const activeYr = aggs.years[gpaState.activeYearIdx];
+                const activeSem = activeYr?.semesters[gpaState.activeSemIdx];
+
+                const cum4Str = cum.gpa4 !== null ? cum.gpa4.toFixed(2) : "--";
+                const cum10Str = cum.avg10 !== null ? cum.avg10.toFixed(2) : "--";
+                const cumBarPct = cum.gpa4 !== null ? Math.min(100, Math.round((cum.gpa4 / 4) * 100)) : 0;
+
+                const yr4Str = activeYr?.stats.gpa4 !== null && activeYr ? activeYr.stats.gpa4.toFixed(2) : "--";
+                const yr10Str = activeYr?.stats.avg10 !== null && activeYr ? activeYr.stats.avg10.toFixed(2) : "--";
+                const sem4Str = activeSem?.stats.gpa4 !== null && activeSem ? activeSem.stats.gpa4.toFixed(2) : "--";
+                const sem10Str = activeSem?.stats.avg10 !== null && activeSem ? activeSem.stats.avg10.toFixed(2) : "--";
+
+                container.innerHTML = `
+                    <div class="gpa-stat-card">
+                        <span class="text-[12px] text-secondary">GPA tích lũy (Thang 4)</span>
+                        <div class="flex items-baseline justify-between gap-2">
+                            <span class="font-mono-num text-[26px] font-semibold leading-none" style="color: var(--accent);">
+                                ${cum4Str}
+                            </span>
+                            <span class="font-mono-num text-[12px] text-muted">/ 4.00</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-[4px] overflow-hidden mt-1" style="background-color: var(--bg-subtle);">
+                            <div class="h-full" style="width: ${cumBarPct}%; background-color: var(--accent);"></div>
+                        </div>
+                        <span class="text-[12px] text-secondary">
+                            Xếp loại: <strong class="font-medium text-primary">${cum.classification}</strong>${cum.hasProvisional ? " · Tạm tính" : ""}
+                        </span>
+                    </div>
+
+                    <div class="gpa-stat-card">
+                        <span class="text-[12px] text-secondary">Điểm TB tích lũy (Thang 10)</span>
+                        <div class="flex items-baseline justify-between gap-2">
+                            <span class="font-mono-num text-[26px] font-semibold text-primary leading-none">
+                                ${cum10Str}
+                            </span>
+                            <span class="font-mono-num text-[12px] text-muted">/ 10.00</span>
+                        </div>
+                        <span class="text-[12px] text-secondary mt-auto">
+                            Đã chấm ${cum.scoredCourses}/${cum.totalCourses} học phần
+                        </span>
+                    </div>
+
+                    <div class="gpa-stat-card">
+                        <span class="text-[12px] text-secondary">Tín chỉ tích lũy</span>
+                        <div class="flex items-baseline justify-between gap-2">
+                            <span class="font-mono-num text-[26px] font-semibold text-primary leading-none">
+                                ${cum.passedCredits}
+                            </span>
+                            <span class="font-mono-num text-[12px] text-muted">/ ${cum.registeredCredits} TC</span>
+                        </div>
+                        <span class="text-[12px] text-secondary mt-auto">
+                            ${cum.excludedCredits > 0 ? `Ngoài GPA: ${cum.excludedCredits} TC` : "Tính trên các học phần đạt >= 4.0"}
+                        </span>
+                    </div>
+
+                    <div class="gpa-stat-card">
+                        <span class="text-[12px] text-secondary truncate">
+                            Năm ${escapeHtml(activeYr ? activeYr.year.name : "--")}
+                        </span>
+                        <div class="flex items-baseline justify-between gap-2">
+                            <span class="font-mono-num text-[22px] font-semibold text-primary leading-none">
+                                ${yr4Str}<span class="text-[12px] font-normal text-muted">/4</span>
+                            </span>
+                            <span class="font-mono-num text-[13px] font-medium text-secondary">
+                                ${yr10Str}/10
+                            </span>
+                        </div>
+                        <span class="text-[12px] text-secondary mt-auto truncate">
+                            ${escapeHtml(activeSem ? activeSem.sem.name : "--")}: <span class="font-mono-num text-primary font-medium">${sem4Str}/4</span> · <span class="font-mono-num">${sem10Str}/10</span>
+                        </span>
+                    </div>
+                `;
+            }
+
+            function renderGpaScaleRefBox() {
+                const box = document.getElementById("gpaScaleRefBox");
+                if (!box) return;
+                if (!gpaState.showScaleTable) {
+                    box.classList.add("hidden");
+                    box.classList.remove("flex");
+                    return;
+                }
+                box.classList.remove("hidden");
+                box.classList.add("flex");
+
+                const scale = GPA_SCALES[gpaState.scaleMode] || GPA_SCALES["8tier"];
+                const rowsHtml = scale.tiers
+                    .map(
+                        (t) => `
+                        <tr>
+                            <td class="font-mono-num">${t.min.toFixed(1)} – ${t.max.toFixed(1)}</td>
+                            <td><span class="gpa-grade-badge font-mono-num ${t.cls}">${t.letter}</span></td>
+                            <td class="font-mono-num font-medium">${t.gpa4.toFixed(1)}</td>
+                            <td class="text-secondary">${t.rank}</td>
+                        </tr>
+                    `,
+                    )
+                    .join("");
+
+                box.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex flex-col gap-0.5">
+                            <h3 class="text-[14px] font-semibold text-primary">
+                                Bảng quy đổi Thang 10 sang Thang 4
+                            </h3>
+                            <span class="text-[12px] text-secondary">${scale.label} · Làm tròn điểm môn đến 1 chữ số thập phân trước khi quy đổi</span>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="toggleGpaScaleTable()"
+                            class="ui-btn ui-btn-icon-sm ui-btn-ghost"
+                            aria-label="Đóng bảng quy đổi"
+                        >${ICONS.x}</button>
+                    </div>
+                    <div class="timetable-viewport">
+                        <table class="gpa-table">
+                            <thead>
+                                <tr>
+                                    <th>Thang điểm 10</th>
+                                    <th>Điểm chữ</th>
+                                    <th>Thang điểm 4</th>
+                                    <th>Mức đánh giá</th>
+                                </tr>
+                            </thead>
+                            <tbody>${rowsHtml}</tbody>
+                        </table>
+                    </div>
+                `;
+            }
+
+            function renderGpaPeriodNavigator(aggs) {
+                const nav = document.getElementById("gpaPeriodNavigator");
+                if (!nav) return;
+                const dataAggs = aggs || computeAllGpaAggregates();
+
+                const yearsHtml = dataAggs.years
+                    .map((yObj, yIdx) => {
+                        const isActive = yIdx === gpaState.activeYearIdx;
+                        const g4 =
+                            yObj.stats.gpa4 !== null
+                                ? yObj.stats.gpa4.toFixed(2)
+                                : "--";
+                        return `
+                            <div
+                                onclick="selectGpaYear(${yIdx})"
+                                class="ui-btn ui-btn-sm shrink-0"
+                                style="${
+                                    isActive
+                                        ? "border-color: var(--accent); background-color: rgba(var(--accent-rgb), 0.08); color: var(--accent);"
+                                        : ""
+                                }"
+                            >
+                                <span>Năm ${escapeHtml(yObj.year.name)}</span>
+                                <span
+                                    data-gpa-year-badge="${yIdx}"
+                                    class="font-mono-num text-[11px] text-muted"
+                                >${g4}</span>
+                                ${
+                                    gpaState.years.length > 1
+                                        ? `<button type="button" onclick="deleteGpaYear(${yIdx}, event)" class="inline-flex items-center justify-center text-muted hover:text-primary pl-0.5 cursor-pointer" title="Xóa năm học">${ICONS.x}</button>`
+                                        : ""
+                                }
+                            </div>
+                        `;
+                    })
+                    .join("");
+
+                const activeYrObj = dataAggs.years[gpaState.activeYearIdx];
+                const semsHtml = activeYrObj
+                    ? activeYrObj.semesters
+                          .map((sObj, sIdx) => {
+                              const isActive = sIdx === gpaState.activeSemIdx;
+                              const g4 =
+                                  sObj.stats.gpa4 !== null
+                                      ? sObj.stats.gpa4.toFixed(2)
+                                      : "--";
+                              return `
+                                <div
+                                    onclick="selectGpaSemester(${gpaState.activeYearIdx}, ${sIdx})"
+                                    class="ui-btn ui-btn-sm shrink-0"
+                                    style="${
+                                        isActive
+                                            ? "border-color: var(--accent); background-color: rgba(var(--accent-rgb), 0.08); color: var(--accent);"
+                                            : ""
+                                    }"
+                                >
+                                    <span>${escapeHtml(sObj.sem.name)}</span>
+                                    <span
+                                        data-gpa-sem-badge="${sIdx}"
+                                        class="font-mono-num text-[11px] text-muted"
+                                    >${g4}</span>
+                                    ${
+                                        activeYrObj.semesters.length > 1
+                                            ? `<button type="button" onclick="deleteGpaSemester(${sIdx}, event)" class="inline-flex items-center justify-center text-muted hover:text-primary pl-0.5 cursor-pointer" title="Xóa học kỳ">${ICONS.x}</button>`
+                                            : ""
+                                    }
+                                </div>
+                            `;
+                          })
+                          .join("")
+                    : "";
+
+                const addYearInline = gpaState.addingYearOpen
+                    ? `
+                        <div class="inline-flex items-center gap-1.5 shrink-0">
+                            <input
+                                type="text"
+                                id="newGpaYearInput"
+                                value="${escapeHtml(suggestNextAcademicYearName())}"
+                                placeholder="2027–2028"
+                                onkeydown="if (event.key === 'Enter') confirmAddGpaYear(); if (event.key === 'Escape') toggleAddGpaYearForm(false);"
+                                class="ui-input h-8 w-32 font-mono-num text-[12px]"
+                            />
+                            <button type="button" onclick="confirmAddGpaYear()" class="ui-btn ui-btn-sm ui-btn-primary">Lưu</button>
+                            <button type="button" onclick="toggleAddGpaYearForm(false)" class="ui-btn ui-btn-sm ui-btn-ghost">Hủy</button>
+                        </div>
+                    `
+                    : `<button type="button" onclick="toggleAddGpaYearForm(true)" class="ui-btn ui-btn-sm ui-btn-ghost shrink-0">+ Thêm năm học</button>`;
+
+                const addSemInline = gpaState.addingSemOpen
+                    ? `
+                        <div class="inline-flex items-center gap-1.5 shrink-0">
+                            <input
+                                type="text"
+                                id="newGpaSemInput"
+                                value="${escapeHtml(suggestNextSemesterName())}"
+                                placeholder="Học kỳ hè"
+                                onkeydown="if (event.key === 'Enter') confirmAddGpaSem(); if (event.key === 'Escape') toggleAddGpaSemForm(false);"
+                                class="ui-input h-8 w-32 text-[12px]"
+                            />
+                            <button type="button" onclick="confirmAddGpaSem()" class="ui-btn ui-btn-sm ui-btn-primary">Lưu</button>
+                            <button type="button" onclick="toggleAddGpaSemForm(false)" class="ui-btn ui-btn-sm ui-btn-ghost">Hủy</button>
+                        </div>
+                    `
+                    : `<button type="button" onclick="toggleAddGpaSemForm(true)" class="ui-btn ui-btn-sm ui-btn-ghost shrink-0">+ Thêm học kỳ</button>`;
+
+                nav.innerHTML = `
+                    <div class="flex flex-col gap-3">
+                        <div class="flex flex-wrap items-center gap-2 pb-3" style="border-bottom: 1px solid var(--border-hairline);">
+                            <span class="text-[12px] font-medium text-secondary w-20 shrink-0">Năm học</span>
+                            <div class="scroll-strip flex items-center gap-2 flex-1 min-w-0">
+                                ${yearsHtml}
+                                ${addYearInline}
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-[12px] font-medium text-secondary w-20 shrink-0">Học kỳ</span>
+                            <div class="scroll-strip flex items-center gap-2 flex-1 min-w-0">
+                                ${semsHtml}
+                                ${addSemInline}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderGpaCourseList() {
+                const container = document.getElementById("gpaCourseList");
+                const titleEl = document.getElementById("gpaActiveSemTitle");
+                const yr = getActiveGpaYear();
+                const sem = getActiveGpaSemester();
+                if (!container || !yr || !sem) return;
+
+                if (titleEl) {
+                    titleEl.textContent = `${sem.name} · Năm học ${yr.name}`;
+                }
+
+                if (!sem.courses || sem.courses.length === 0) {
+                    container.innerHTML = `
+                        <div
+                            class="py-10 px-4 rounded-[12px] flex flex-col items-center justify-center text-center gap-3"
+                            style="background-color: var(--bg-subtle); border: 1px solid var(--border-hairline);"
+                        >
+                            <span class="text-[14px] font-medium text-primary">
+                                Chưa có môn học nào trong ${escapeHtml(sem.name)}
+                            </span>
+                            <p class="text-[12px] text-secondary max-w-md">
+                                Thêm môn học thủ công hoặc nhập trực tiếp danh sách môn từ Thời khóa biểu đã đồng bộ.
+                            </p>
+                            <div class="flex flex-wrap items-center justify-center gap-2">
+                                <button type="button" onclick="openGpaImportFromTkbModal()" class="ui-btn ui-btn-sm">
+                                    Nhập môn từ TKB
+                                </button>
+                                <button type="button" onclick="addGpaCourse()" class="ui-btn ui-btn-sm ui-btn-primary">
+                                    Thêm môn học đầu tiên
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = sem.courses
+                    .map((course) => {
+                        const m = computeCourseMetrics(course);
+                        const catRgb = getSubjectCategoryRgb(course.name || course.id);
+                        const provTag = m.hasScore && !m.isComplete ? " (tạm tính)" : "";
+                        const excludedTag = !course.includeInGpa ? " · Không tính GPA" : "";
+
+                        const presetBtnsHtml = Object.entries(GPA_WEIGHT_PRESETS)
+                            .map(
+                                ([key, preset]) => `
+                                <button
+                                    type="button"
+                                    onclick="applyGpaCourseWeightPreset('${escapeHtml(course.id)}', '${key}')"
+                                    class="ui-btn ui-btn-sm h-7 px-2 font-mono-num text-[11px]"
+                                    title="Đặt mẫu hệ số ${preset.label}"
+                                >${preset.label}</button>
+                            `,
+                            )
+                            .join("");
+
+                        const compsHtml = course.components
+                            .map((g) => {
+                                const w = Number.isFinite(Number(g.weight)) ? Number(g.weight) : 0;
+                                const sRaw = String(g.score ?? "").trim();
+                                const sNum = sRaw !== "" ? Number(sRaw) : null;
+                                const hasValidS =
+                                    sNum !== null &&
+                                    Number.isFinite(sNum) &&
+                                    sNum >= 0 &&
+                                    sNum <= 10;
+                                const contribText = hasValidS
+                                    ? (sNum * w).toFixed(2)
+                                    : "--";
+                                return `
+                                    <div class="gpa-comp-grid">
+                                        <div class="gpa-comp-label-cell">
+                                            <input
+                                                type="text"
+                                                value="${escapeHtml(g.label)}"
+                                                placeholder="Tên cột điểm"
+                                                oninput="handleGpaFieldInput('${escapeHtml(course.id)}', 'compLabel', this.value, '${escapeHtml(g.id)}')"
+                                                class="ui-input w-full h-8 text-[12px]"
+                                            />
+                                        </div>
+
+                                        <div class="flex items-center gap-1.5">
+                                            <input
+                                                type="number"
+                                                min="0"
+                                                max="1"
+                                                step="0.05"
+                                                value="${g.weight}"
+                                                placeholder="0.4"
+                                                aria-label="Hệ số từ 0 đến 1"
+                                                oninput="handleGpaFieldInput('${escapeHtml(course.id)}', 'compWeight', this.value, '${escapeHtml(g.id)}')"
+                                                class="ui-input w-full h-8 font-mono-num text-[12px]"
+                                            />
+                                            <span
+                                                data-comp-pct="${escapeHtml(g.id)}"
+                                                class="font-mono-num text-[11px] text-muted w-9 text-right shrink-0"
+                                            >${Math.round(w * 100)}%</span>
+                                        </div>
+
+                                        <div>
+                                            <input
+                                                type="number"
+                                                min="0"
+                                                max="10"
+                                                step="0.1"
+                                                value="${escapeHtml(g.score)}"
+                                                placeholder="0 – 10"
+                                                aria-label="Điểm thang 10"
+                                                oninput="handleGpaFieldInput('${escapeHtml(course.id)}', 'compScore', this.value, '${escapeHtml(g.id)}')"
+                                                class="ui-input w-full h-8 font-mono-num text-[12px]"
+                                            />
+                                        </div>
+
+                                        <div class="gpa-comp-contrib-cell text-right">
+                                            <span class="sm:hidden text-[11px] text-muted">Đóng góp</span>
+                                            <span
+                                                data-comp-contrib="${escapeHtml(g.id)}"
+                                                class="font-mono-num text-[12px] font-medium"
+                                                style="color: ${hasValidS ? "var(--text-primary)" : "var(--text-muted)"};"
+                                            >${contribText}</span>
+                                        </div>
+
+                                        <div class="flex justify-end">
+                                            <button
+                                                type="button"
+                                                onclick="deleteGpaComponent('${escapeHtml(course.id)}', '${escapeHtml(g.id)}')"
+                                                class="ui-btn ui-btn-icon-sm ui-btn-ghost"
+                                                title="Xóa cột điểm"
+                                                aria-label="Xóa cột điểm"
+                                            >${ICONS.x}</button>
+                                        </div>
+                                    </div>
+                                `;
+                            })
+                            .join("");
+
+                        return `
+                            <article class="gpa-course-card" style="--cat-rgb: ${catRgb};">
+                                <!-- Course Top Row -->
+                                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 flex-1 min-w-0">
+                                        <input
+                                            type="text"
+                                            data-gpa-course-name="${escapeHtml(course.id)}"
+                                            value="${escapeHtml(course.name)}"
+                                            placeholder="Tên học phần (VD: Giải tích 1, Đại số tuyến tính)"
+                                            oninput="handleGpaFieldInput('${escapeHtml(course.id)}', 'name', this.value)"
+                                            class="ui-input flex-1 min-w-[200px] font-medium"
+                                        />
+
+                                        <div class="inline-flex items-center gap-1.5 shrink-0">
+                                            <input
+                                                type="number"
+                                                min="0"
+                                                max="15"
+                                                step="1"
+                                                value="${course.credits}"
+                                                aria-label="Số tín chỉ"
+                                                oninput="handleGpaFieldInput('${escapeHtml(course.id)}', 'credits', this.value)"
+                                                class="ui-input w-16 font-mono-num text-center"
+                                            />
+                                            <span class="text-[12px] text-secondary">TC</span>
+                                        </div>
+
+                                        <label class="inline-flex items-center gap-1.5 text-[12px] text-secondary cursor-pointer shrink-0 pl-1">
+                                            <input
+                                                type="checkbox"
+                                                ${course.includeInGpa ? "checked" : ""}
+                                                onchange="handleGpaFieldInput('${escapeHtml(course.id)}', 'includeInGpa', this.checked)"
+                                                style="accent-color: var(--accent)"
+                                            />
+                                            <span>Tính GPA</span>
+                                        </label>
+                                    </div>
+
+                                    <!-- Live Grade Result -->
+                                    <div class="flex items-center justify-between lg:justify-end gap-3 shrink-0">
+                                        <div
+                                            data-course-summary="${escapeHtml(course.id)}"
+                                            class="flex flex-col items-start lg:items-end gap-0.5"
+                                        >
+                                            <div class="flex items-center gap-2">
+                                                <span class="font-mono-num text-[13px] font-semibold text-primary">
+                                                    ${m.hasScore ? m.score10.toFixed(1) : "--"}<span class="text-[11px] font-normal text-muted">/10</span>
+                                                </span>
+                                                <span class="gpa-grade-badge font-mono-num ${m.badgeCls}">${m.letter}</span>
+                                                <span class="font-mono-num text-[13px] font-semibold text-primary">
+                                                    ${m.hasScore ? m.gpa4.toFixed(2) : "--"}<span class="text-[11px] font-normal text-muted">/4</span>
+                                                </span>
+                                            </div>
+                                            <div class="text-[11px] font-mono-num text-muted">
+                                                ${m.hasScore ? `Chính xác: ${m.raw10.toFixed(2)}${provTag}` : "Chưa nhập điểm"}${excludedTag}
+                                            </div>
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            onclick="deleteGpaCourse('${escapeHtml(course.id)}')"
+                                            class="ui-btn ui-btn-icon-sm ui-btn-danger"
+                                            title="Xóa môn học này"
+                                            aria-label="Xóa môn học"
+                                        >
+                                            <svg class="ui-icon" viewBox="0 0 24 24">
+                                                <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Quick Weight Presets & Weight Sum Indicator -->
+                                <div
+                                    class="flex flex-wrap items-center justify-between gap-2 pt-2"
+                                    style="border-top: 1px solid var(--border-hairline);"
+                                >
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span class="text-[11px] text-muted mr-1">Mẫu hệ số:</span>
+                                        ${presetBtnsHtml}
+                                    </div>
+                                    <span
+                                        data-course-weight-status="${escapeHtml(course.id)}"
+                                        class="font-mono-num text-[11px] font-medium"
+                                        style="color: ${m.isWeightBalanced ? "var(--ok)" : "var(--warn)"};"
+                                    >
+                                        ${m.isWeightBalanced ? `Tổng hệ số: ${m.totalWeight.toFixed(2)} (hợp lệ)` : `Tổng hệ số: ${m.totalWeight.toFixed(2)} (nên bằng 1.00)`}
+                                    </span>
+                                </div>
+
+                                <!-- Component Rows -->
+                                <div class="flex flex-col gap-2">
+                                    <div class="gpa-comp-grid gpa-comp-head text-[11px] font-medium text-muted px-0.5">
+                                        <span>Tên cột điểm</span>
+                                        <span>Hệ số (0 – 1)</span>
+                                        <span>Điểm (0 – 10)</span>
+                                        <span class="text-right">Đóng góp</span>
+                                        <span></span>
+                                    </div>
+                                    ${compsHtml}
+                                </div>
+
+                                <!-- Course Footer: Add Column + Smart Goal Hint -->
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                    <button
+                                        type="button"
+                                        onclick="addGpaComponent('${escapeHtml(course.id)}')"
+                                        class="ui-btn ui-btn-sm ui-btn-ghost"
+                                    >
+                                        + Thêm cột điểm
+                                    </button>
+                                    <span
+                                        data-course-goal="${escapeHtml(course.id)}"
+                                        class="font-mono-num text-[11px] text-secondary ${m.goalHint ? "" : "hidden"}"
+                                    >${escapeHtml(m.goalHint)}</span>
+                                </div>
+                            </article>
+                        `;
+                    })
+                    .join("");
+            }
+
+            function renderGpaBreakdownTable(aggs) {
+                const panel = document.getElementById("gpaBreakdownPanel");
+                if (!panel) return;
+                const dataAggs = aggs || computeAllGpaAggregates();
+
+                let bodyRows = "";
+                dataAggs.years.forEach((yObj, yIdx) => {
+                    yObj.semesters.forEach((sObj, sIdx) => {
+                        const st = sObj.stats;
+                        const isActive =
+                            yIdx === gpaState.activeYearIdx &&
+                            sIdx === gpaState.activeSemIdx;
+                        bodyRows += `
+                            <tr
+                                onclick="selectGpaSemester(${yIdx}, ${sIdx})"
+                                class="is-clickable ${isActive ? "is-active-row" : ""}"
+                            >
+                                <td>
+                                    <span class="text-secondary">Năm ${escapeHtml(yObj.year.name)} · </span>
+                                    <span class="font-medium text-primary">${escapeHtml(sObj.sem.name)}</span>
+                                </td>
+                                <td class="font-mono-num">${st.scoredCourses}/${st.totalCourses}</td>
+                                <td class="font-mono-num">${st.passedCredits}/${st.registeredCredits} TC</td>
+                                <td class="font-mono-num">${st.avg10 !== null ? st.avg10.toFixed(2) : "--"}</td>
+                                <td class="font-mono-num font-semibold" style="color: var(--accent);">
+                                    ${st.gpa4 !== null ? st.gpa4.toFixed(2) : "--"}
+                                </td>
+                                <td class="text-secondary">${st.classification}</td>
+                            </tr>
+                        `;
+                    });
+
+                    const yst = yObj.stats;
+                    bodyRows += `
+                        <tr class="is-year-total">
+                            <td>Tổng kết năm học ${escapeHtml(yObj.year.name)}</td>
+                            <td class="font-mono-num">${yst.scoredCourses}/${yst.totalCourses}</td>
+                            <td class="font-mono-num">${yst.passedCredits}/${yst.registeredCredits} TC</td>
+                            <td class="font-mono-num">${yst.avg10 !== null ? yst.avg10.toFixed(2) : "--"}</td>
+                            <td class="font-mono-num" style="color: var(--accent);">
+                                ${yst.gpa4 !== null ? yst.gpa4.toFixed(2) : "--"}
+                            </td>
+                            <td>${yst.classification}</td>
+                        </tr>
+                    `;
+                });
+
+                const cum = dataAggs.cumulative;
+                panel.innerHTML = `
+                    <div class="px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2" style="border-bottom: 1px solid var(--border-hairline);">
+                        <h3 class="text-[14px] font-semibold text-primary">
+                            Tổng hợp GPA theo từng học kỳ và từng năm học
+                        </h3>
+                        <span class="text-[12px] text-secondary">
+                            Chọn một học kỳ trong bảng để mở nhanh danh sách môn
+                        </span>
+                    </div>
+                    <div class="timetable-viewport">
+                        <table class="gpa-table">
+                            <thead>
+                                <tr>
+                                    <th>Năm học / Học kỳ</th>
+                                    <th>Môn đã chấm</th>
+                                    <th>Tín chỉ (Đạt/ĐK)</th>
+                                    <th>TB Thang 10</th>
+                                    <th>GPA Thang 4</th>
+                                    <th>Xếp loại</th>
+                                </tr>
+                            </thead>
+                            <tbody>${bodyRows}</tbody>
+                            <tfoot>
+                                <tr>
+                                    <td>Tích lũy toàn khóa</td>
+                                    <td class="font-mono-num">${cum.scoredCourses}/${cum.totalCourses}</td>
+                                    <td class="font-mono-num">${cum.passedCredits}/${cum.registeredCredits} TC</td>
+                                    <td class="font-mono-num">${cum.avg10 !== null ? cum.avg10.toFixed(2) : "--"}</td>
+                                    <td class="font-mono-num" style="color: var(--accent);">
+                                        ${cum.gpa4 !== null ? cum.gpa4.toFixed(2) : "--"}
+                                    </td>
+                                    <td>${cum.classification}</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                `;
+            }
+
+            function renderGpaAll() {
+                const btn8 = document.getElementById("btnGpaScale8");
+                const btn5 = document.getElementById("btnGpaScale5");
+                if (btn8 && btn5) {
+                    btn8.classList.toggle("is-active", gpaState.scaleMode === "8tier");
+                    btn5.classList.toggle("is-active", gpaState.scaleMode === "5tier");
+                }
+
+                const aggs = computeAllGpaAggregates();
+                renderGpaOverviewCards(aggs);
+                renderGpaScaleRefBox();
+                renderGpaPeriodNavigator(aggs);
+                renderGpaCourseList();
+                renderGpaBreakdownTable(aggs);
+                updateGpaHeaderAndNavNumbers(aggs);
+            }
+
+            // ---- Import subjects from synced Timetable ----
+            function getUniqueSubjectsFromTimetableSemester(semObj) {
+                if (!semObj || !Array.isArray(semObj.weeks)) return [];
+                const seen = new Map();
+                semObj.weeks.forEach((w) => {
+                    (w.courses || []).forEach((c) => {
+                        const cleanName = String(c.name || "").trim();
+                        if (!cleanName) return;
+                        const key = normalizeCompareField(cleanName);
+                        if (!seen.has(key)) {
+                            seen.set(key, cleanName);
+                        }
+                    });
+                });
+                return Array.from(seen.values());
+            }
+
+            function openGpaImportFromTkbModal() {
+                if (!Array.isArray(appState.semesters) || appState.semesters.length === 0) {
+                    showToast("Chưa có dữ liệu thời khóa biểu — hãy đồng bộ SGU trước");
+                    return;
+                }
+                const select = document.getElementById("gpaImportTkbSemSelect");
+                if (!select) return;
+                select.innerHTML = appState.semesters
+                    .map(
+                        (s, idx) =>
+                            `<option value="${idx}" ${idx === appState.currentSemesterIndex ? "selected" : ""}>${escapeHtml(s.semester)}</option>`,
+                    )
+                    .join("");
+                renderGpaImportTkbPreview();
+
+                const modal = document.getElementById("gpaImportTkbModal");
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            }
+
+            function closeGpaImportTkbModal() {
+                const modal = document.getElementById("gpaImportTkbModal");
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+
+            function renderGpaImportTkbPreview() {
+                const select = document.getElementById("gpaImportTkbSemSelect");
+                const preview = document.getElementById("gpaImportTkbPreview");
+                if (!select || !preview) return;
+                const sIdx = Number(select.value) || 0;
+                const tkbSem = appState.semesters[sIdx];
+                const subjects = getUniqueSubjectsFromTimetableSemester(tkbSem);
+                const gpaSem = getActiveGpaSemester();
+                const existingKeys = new Set(
+                    (gpaSem?.courses || []).map((c) => normalizeCompareField(c.name)),
+                );
+
+                if (subjects.length === 0) {
+                    preview.innerHTML =
+                        '<span class="text-muted">Không tìm thấy môn học nào trong học kỳ này</span>';
+                    return;
+                }
+
+                preview.innerHTML = subjects
+                    .map((name) => {
+                        const exists = existingKeys.has(normalizeCompareField(name));
+                        return `
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="${exists ? "text-muted" : "text-primary font-medium"} truncate">${escapeHtml(name)}</span>
+                                <span class="font-mono-num text-[11px] shrink-0" style="color: ${exists ? "var(--text-muted)" : "var(--ok)"};">
+                                    ${exists ? "Đã có" : "Sẽ thêm"}
+                                </span>
+                            </div>
+                        `;
+                    })
+                    .join("");
+            }
+
+            function confirmGpaImportFromTkb() {
+                const select = document.getElementById("gpaImportTkbSemSelect");
+                const defCredits = Math.max(
+                    1,
+                    Math.min(15, Number(document.getElementById("gpaImportDefaultCredits")?.value) || 3),
+                );
+                const defPreset =
+                    document.getElementById("gpaImportDefaultPreset")?.value || "40-60";
+                const tkbSem = appState.semesters[Number(select?.value) || 0];
+                const gpaSem = getActiveGpaSemester();
+                if (!tkbSem || !gpaSem) return;
+
+                const subjects = getUniqueSubjectsFromTimetableSemester(tkbSem);
+                const existingKeys = new Set(
+                    gpaSem.courses.map((c) => normalizeCompareField(c.name)),
+                );
+                let addedCount = 0;
+                subjects.forEach((name) => {
+                    const key = normalizeCompareField(name);
+                    if (!existingKeys.has(key)) {
+                        gpaSem.courses.push(
+                            createDefaultGpaCourse(name, defCredits, defPreset),
+                        );
+                        existingKeys.add(key);
+                        addedCount += 1;
+                    }
+                });
+
+                closeGpaImportTkbModal();
+                saveGpaToStorage();
+                renderGpaAll();
+                showToast(
+                    addedCount > 0
+                        ? `Đã nhập ${addedCount} môn học từ thời khóa biểu`
+                        : "Tất cả môn trong học kỳ này đã có sẵn trong bảng điểm",
+                );
+            }
+
+            // ---- Export / Import GPA JSON Backup ----
+            function exportGpaJson() {
+                const payload = {
+                    app: "SGU-GPA-Gradebook",
+                    version: APP_VERSION,
+                    exportedAt: new Date().toISOString(),
+                    scaleMode: gpaState.scaleMode,
+                    years: gpaState.years,
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], {
+                    type: "application/json",
+                });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `sgu_gpa_${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast("Đã xuất tệp sao lưu bảng điểm JSON");
+            }
+
+            function triggerGpaJsonImport() {
+                const inp = document.getElementById("gpaImportFileInput");
+                if (inp) {
+                    inp.value = "";
+                    inp.click();
+                }
+            }
+
+            function handleGpaJsonFileSelected(event) {
+                const file = event?.target?.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    try {
+                        const parsed = JSON.parse(String(reader.result || ""));
+                        const normalized = normalizeGpaData(parsed);
+                        gpaState.scaleMode = normalized.scaleMode;
+                        gpaState.years = normalized.years;
+                        gpaState.activeYearIdx = normalized.activeYearIdx;
+                        gpaState.activeSemIdx = normalized.activeSemIdx;
+                        saveGpaToStorage();
+                        renderGpaAll();
+                        showToast("Đã khôi phục bảng điểm từ tệp JSON");
+                    } catch (err) {
+                        showToast("Tệp JSON bảng điểm không hợp lệ");
+                    }
+                };
+                reader.readAsText(file, "utf-8");
+            }
+
+            // =========================================================================
+            // 12. BOOTSTRAP & VISIBILITY LIFECYCLE
+            // =========================================================================
+
             loadUiPreferences();
             applyUiScaleToDocument(false);
             applyThemeAndPalette(false);
             loadSavedSyncSettings();
             checkServerHealth(true);
             loadTimetableFromStorage();
+            loadGpaFromStorage();
             initOptimizedEventDelegation();
             updateLiveClock();
             renderAll();
+            renderGpaAll();
+            switchMainTab(appState.activeTab);
 
             LifecycleManager.registerInterval(
                 setInterval(() => {
