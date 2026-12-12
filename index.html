@@ -1057,7 +1057,31 @@
                 --glass-sticky-bg: rgba(15, 23, 36, 0.72);
             }
 
-            /* High-Performance Liquid Glass: strict GPU compositor budget */
+            /* Universal High-Performance Liquid Glass: single-pass blur across all glass surfaces */
+            html[data-theme^="glass-"] {
+                --glass-blur-eff: var(--glass-blur, 14px);
+            }
+
+            @media (hover: none), (pointer: coarse), (max-width: 1023px) {
+                html[data-theme^="glass-"] {
+                    --glass-blur-eff: calc(var(--glass-blur, 14px) * 0.78);
+                }
+            }
+
+            html[data-theme^="glass-"] .ui-panel,
+            html[data-theme^="glass-"] .ui-modal,
+            html[data-theme^="glass-"] .explorer-sidebar,
+            html[data-theme^="glass-"] .gpa-stat-card,
+            html[data-theme^="glass-"] .gpa-course-card,
+            html[data-theme^="glass-"] .brief-card,
+            html[data-theme^="glass-"] .tomorrow-mini-card,
+            html[data-theme^="glass-"] .grid-sticky-col,
+            html[data-theme^="glass-"] .ui-segment,
+            html[data-theme^="glass-"] .ui-btn:not(.ui-btn-primary):not(.ui-btn-ghost) {
+                backdrop-filter: blur(var(--glass-blur-eff, 14px));
+                -webkit-backdrop-filter: blur(var(--glass-blur-eff, 14px));
+            }
+
             html[data-theme^="glass-"] .ui-panel,
             html[data-theme^="glass-"] .ui-modal,
             html[data-theme^="glass-"] .gpa-stat-card,
@@ -1066,32 +1090,6 @@
                 box-shadow: var(--shadow-soft), var(--glass-specular-shadow);
                 border-radius: 18px;
                 isolation: isolate;
-            }
-
-            /* Real-time single-pass blur ONLY on desktop top-level shells & modals */
-            @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
-                html[data-theme^="glass-"] .ui-panel,
-                html[data-theme^="glass-"] .ui-modal,
-                html[data-theme^="glass-"] .explorer-sidebar {
-                    backdrop-filter: blur(min(var(--glass-blur, 14px), 16px));
-                    -webkit-backdrop-filter: blur(min(var(--glass-blur, 14px), 16px));
-                }
-            }
-
-            /* Mobile / touch: zero per-card scroll blur, frosted translucent surface + modal blur only */
-            @media (hover: none), (pointer: coarse), (max-width: 1023px) {
-                html[data-theme="glass-light"] {
-                    --bg-surface: rgba(255, 255, 255, min(0.84, calc(var(--glass-opacity, 0.42) + 0.22)));
-                    --bg-subtle: rgba(255, 255, 255, min(0.76, calc(var(--glass-opacity, 0.42) + 0.14)));
-                }
-                html[data-theme="glass-dark"] {
-                    --bg-surface: rgba(15, 23, 36, min(0.84, calc(var(--glass-opacity, 0.44) + 0.22)));
-                    --bg-subtle: rgba(15, 23, 36, min(0.76, calc(var(--glass-opacity, 0.44) + 0.14)));
-                }
-                html[data-theme^="glass-"] .ui-modal {
-                    backdrop-filter: blur(10px);
-                    -webkit-backdrop-filter: blur(10px);
-                }
             }
 
             html[data-theme^="glass-"] .ui-modal {
@@ -2308,6 +2306,18 @@
                                 id="explorerTimetableBadge"
                                 class="exp-item-badge exp-hide-collapsed font-mono-num"
                             ></span>
+                            <span
+                                role="button"
+                                tabindex="0"
+                                onclick="toggleExplorerTreeGroup('tt', event)"
+                                class="exp-hide-collapsed inline-flex items-center justify-center w-5 h-5 rounded-[4px] hover:bg-black/5 dark:hover:bg-white/10"
+                                title="Xổ ra / thu gọn danh sách học kỳ"
+                                aria-label="Xổ ra hoặc thu gọn danh sách học kỳ"
+                            >
+                                <svg id="expChevronTt" class="exp-chevron is-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg>
+                            </span>
                         </button>
 
                         <!-- Explorer Tree: Semesters & Weeks -->
@@ -2337,6 +2347,18 @@
                                 id="tabGpaMiniBadge"
                                 class="exp-item-badge exp-hide-collapsed font-mono-num"
                             ></span>
+                            <span
+                                role="button"
+                                tabindex="0"
+                                onclick="toggleExplorerTreeGroup('gpa', event)"
+                                class="exp-hide-collapsed inline-flex items-center justify-center w-5 h-5 rounded-[4px] hover:bg-black/5 dark:hover:bg-white/10"
+                                title="Xổ ra / thu gọn danh sách năm học"
+                                aria-label="Xổ ra hoặc thu gọn danh sách năm học"
+                            >
+                                <svg id="expChevronGpa" class="exp-chevron is-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg>
+                            </span>
                         </button>
 
                         <!-- Explorer Tree: Academic Years & Semesters -->
@@ -3233,7 +3255,7 @@
              ========================================================================= -->
         <div
             id="liveSyncModal"
-            class="fixed inset-0 z-50 hidden items-center justify-center p-4 overflow-y-auto"
+            class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-5 overflow-y-auto"
             style="background-color: rgba(17, 18, 20, 0.56)"
             onclick="
                 if (event.target === this && !liveSyncState.isRunning)
@@ -3241,7 +3263,8 @@
             "
         >
             <div
-                class="ui-modal max-w-2xl w-full p-5 sm:p-6 flex flex-col gap-4 my-auto"
+                class="ui-modal w-full p-4 sm:p-6 flex flex-col gap-4 my-auto"
+                style="width: min(940px, calc(100vw - 20px)); max-width: 940px;"
             >
                 <div
                     class="flex items-start justify-between gap-4 pb-4"
@@ -4375,6 +4398,16 @@
             ];
 
             const APP_VERSION = "V1.4.0";
+            const EXPLORER_PREFS_KEY = "sgu_explorer_prefs_v1";
+            const explorerState = {
+                collapsed: false,
+                ttTreeOpen: true,
+                gpaTreeOpen: true,
+                width: 264,
+                expandedSems: {},
+                expandedGpaYears: {},
+            };
+
             const STORAGE_KEY = "sgu_liquid_timetable_v4";
             const LEGACY_STORAGE_KEY_V3 = "sgu_liquid_timetable_v3";
             const CREDS_STORAGE_KEY = "sgu_colab_creds_v1";
@@ -7385,9 +7418,6 @@
                         : null;
 
                 const dayTabsHtml = BASE_DAYS.map((d) => {
-                    const count = allMergedWeekCourses.filter(
-                        (c) => c.dayIndex === d.index,
-                    ).length;
                     const isD = d.index === focusIdx;
                     const isT = d.index === todayIdx;
                     const isTm = d.index === tomorrowIdx;
@@ -7404,7 +7434,6 @@
                         >
                             ${isT ? '<span class="status-dot" style="background-color: var(--accent);"></span>' : ""}
                             <span>${tabTitle}</span>
-                            <span class="font-mono-num text-[11px] text-muted">${count}</span>
                         </button>
                     `;
                 }).join("");
@@ -7435,6 +7464,8 @@
                                         c.name,
                                     );
                                     const isLive = liveInfo?.state === "live";
+                                    const smartIdx = getSmartWeekIndex(allMergedWeekCourses);
+                                    const isConflict = smartIdx.conflictIds.has(c.id);
                                     const startT =
                                         PERIODS[c.startPeriod - 1].startTime;
                                     const endT =
@@ -8709,6 +8740,68 @@
                 };
             }
 
+            // Smart Auto-Balance Weights (Largest-Remainder Method -> exact 1.00 sum)
+            function autoBalanceCourseWeights(courseId) {
+                const sem = getActiveGpaSemester();
+                if (!sem) return;
+                const course = sem.courses.find((c) => c.id === courseId);
+                if (!course || !Array.isArray(course.components) || course.components.length === 0) return;
+                const comps = course.components;
+                const raw = comps.map((g) => Math.max(0, Number(g.weight) || 0));
+                const sum = raw.reduce((a, b) => a + b, 0);
+                const exact = sum > 0 ? raw.map((w) => (w / sum) * 100) : comps.map(() => 100 / comps.length);
+                const floors = exact.map((v) => Math.floor(v));
+                let rem = 100 - floors.reduce((a, b) => a + b, 0);
+                const order = exact
+                    .map((v, i) => ({ i, frac: v - floors[i] }))
+                    .sort((a, b) => b.frac - a.frac);
+                for (let k = 0; k < rem; k++) {
+                    floors[order[k % order.length].i] += 1;
+                }
+                comps.forEach((g, i) => {
+                    g.weight = Number((floors[i] / 100).toFixed(2));
+                });
+                saveGpaToStorage();
+                renderGpaAll();
+                showToast("Đã tự động cân tổng hệ số về 1.00");
+            }
+
+            // O(N log N) Sweep-Line Schedule Conflict Detector + O(1) Day Index Cache
+            const _weekIndexCache = new WeakMap();
+            function getSmartWeekIndex(courses) {
+                if (!Array.isArray(courses)) {
+                    return { byDay: Array.from({ length: 7 }, () => []), conflictIds: new Set() };
+                }
+                if (_weekIndexCache.has(courses)) return _weekIndexCache.get(courses);
+                const byDay = Array.from({ length: 7 }, () => []);
+                const conflictIds = new Set();
+                for (let i = 0; i < courses.length; i++) {
+                    const c = courses[i];
+                    if (c.dayIndex >= 0 && c.dayIndex < 7) byDay[c.dayIndex].push(c);
+                }
+                for (let d = 0; d < 7; d++) {
+                    const list = byDay[d];
+                    if (list.length < 2) continue;
+                    list.sort((a, b) => a.startPeriod - b.startPeriod || a.endPeriod - b.endPeriod);
+                    let activeEnd = list[0].endPeriod;
+                    let activePrev = list[0];
+                    for (let i = 1; i < list.length; i++) {
+                        const cur = list[i];
+                        if (cur.startPeriod <= activeEnd) {
+                            conflictIds.add(cur.id);
+                            conflictIds.add(activePrev.id);
+                        }
+                        if (cur.endPeriod > activeEnd) {
+                            activeEnd = cur.endPeriod;
+                            activePrev = cur;
+                        }
+                    }
+                }
+                const result = { byDay, conflictIds };
+                _weekIndexCache.set(courses, result);
+                return result;
+            }
+
             function computeAllGpaAggregates() {
                 const allCourses = [];
                 const yearStats = gpaState.years.map((yr) => {
@@ -9704,7 +9797,7 @@
                                     </div>
                                 </div>
 
-                                <!-- Weight Sum Indicator -->
+                                <!-- Weight Sum Indicator + Smart Auto-Balance -->
                                 <div
                                     class="flex flex-wrap items-center justify-end gap-2 pt-2"
                                     style="border-top: 1px solid var(--border-hairline);"
@@ -9716,6 +9809,11 @@
                                     >
                                         ${m.isWeightBalanced ? `Tổng hệ số: ${m.totalWeight.toFixed(2)} (hợp lệ)` : `Tổng hệ số: ${m.totalWeight.toFixed(2)} (nên bằng 1.00)`}
                                     </span>
+                                    ${
+                                        !m.isWeightBalanced
+                                            ? `<button type="button" onclick="autoBalanceCourseWeights('${escapeHtml(course.id)}')" class="ui-btn ui-btn-sm h-6 px-2 text-[11px]" title="Tự động chuẩn hóa các hệ số về tổng 1.00">Cân 1.00</button>`
+                                            : ""
+                                    }
                                 </div>
 
                                 <!-- Component Rows -->
@@ -11172,13 +11270,47 @@
             // =========================================================================
             // 14. LEFT EXPLORER TREE CONTROLLER & SGU SIMULATION MODE
             // =========================================================================
-            const EXPLORER_PREFS_KEY = "sgu_explorer_prefs_v1";
-            const explorerState = {
-                collapsed: false,
-                ttTreeOpen: true,
-                gpaTreeOpen: true,
-                width: 264,
-            };
+
+
+            function toggleExplorerTreeGroup(group, ev) {
+                if (ev) {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                }
+                if (group === "tt") {
+                    explorerState.ttTreeOpen = !explorerState.ttTreeOpen;
+                } else if (group === "gpa") {
+                    explorerState.gpaTreeOpen = !explorerState.gpaTreeOpen;
+                }
+                saveExplorerPrefs();
+                renderExplorerNavigation();
+            }
+
+            function toggleExplorerSemNode(semIdx, ev) {
+                if (ev) {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                }
+                const key = String(semIdx);
+                explorerState.expandedSems[key] = !(
+                    explorerState.expandedSems[key] === true
+                );
+                saveExplorerPrefs();
+                renderExplorerNavigation();
+            }
+
+            function toggleExplorerGpaYearNode(yearIdx, ev) {
+                if (ev) {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                }
+                const key = String(yearIdx);
+                explorerState.expandedGpaYears[key] = !(
+                    explorerState.expandedGpaYears[key] === true
+                );
+                saveExplorerPrefs();
+                renderExplorerNavigation();
+            }
 
             function applyExplorerWidth(px) {
                 const clamped = Math.max(220, Math.min(380, Math.round(px || 264)));
@@ -11201,6 +11333,10 @@
                             explorerState.gpaTreeOpen = p.gpaTreeOpen;
                         if (typeof p.width === "number" && p.width >= 220 && p.width <= 380)
                             explorerState.width = p.width;
+                        if (p.expandedSems && typeof p.expandedSems === "object")
+                            explorerState.expandedSems = p.expandedSems;
+                        if (p.expandedGpaYears && typeof p.expandedGpaYears === "object")
+                            explorerState.expandedGpaYears = p.expandedGpaYears;
                     }
                 } catch (e) {}
                 applyExplorerWidth(explorerState.width);
@@ -11598,11 +11734,46 @@
             }
 
             function explorerSelectTimetableSem(semIdx) {
+                const key = String(semIdx);
+                const isAlreadyActive =
+                    appState.activeTab === "timetable" &&
+                    semIdx === appState.currentSemesterIndex;
+                if (isAlreadyActive) {
+                    explorerState.expandedSems[key] = !(
+                        explorerState.expandedSems[key] === true
+                    );
+                    saveExplorerPrefs();
+                    renderExplorerNavigation();
+                    return;
+                }
+                explorerState.expandedSems[key] = true;
+                saveExplorerPrefs();
                 if (appState.activeTab !== "timetable") {
                     switchMainTab("timetable");
                 }
                 switchSemester(semIdx);
                 renderExplorerNavigation();
+            }
+
+            function explorerSelectGpaYearRow(yearIdx) {
+                const key = String(yearIdx);
+                const isAlreadyActive =
+                    appState.activeTab === "gpa" &&
+                    yearIdx === gpaState.activeYearIdx;
+                if (isAlreadyActive) {
+                    explorerState.expandedGpaYears[key] = !(
+                        explorerState.expandedGpaYears[key] === true
+                    );
+                    saveExplorerPrefs();
+                    renderExplorerNavigation();
+                    return;
+                }
+                explorerState.expandedGpaYears[key] = true;
+                saveExplorerPrefs();
+                if (appState.activeTab !== "gpa") {
+                    switchMainTab("gpa");
+                }
+                selectGpaYear(yearIdx);
             }
 
             function explorerSelectGpaSem(yearIdx, semIdx) {
@@ -11617,72 +11788,169 @@
                 const ttTree = document.getElementById("explorerTimetableTree");
                 const gpaTree = document.getElementById("explorerGpaTree");
                 const ttBadge = document.getElementById("explorerTimetableBadge");
+                const chevTt = document.getElementById("expChevronTt");
+                const chevGpa = document.getElementById("expChevronGpa");
 
                 const totalWeeks = getTotalStoredWeeksCount();
                 if (ttBadge) {
                     ttBadge.textContent = totalWeeks > 0 ? `${totalWeeks}t` : "";
                 }
 
-                // 1. Render Timetable Explorer Tree (Semester -> Weeks)
+                if (chevTt) chevTt.classList.toggle("is-open", explorerState.ttTreeOpen);
+                if (chevGpa) chevGpa.classList.toggle("is-open", explorerState.gpaTreeOpen);
+
+                // 1. Render Timetable Explorer Tree (Semester -> Weeks) with true expand/collapse & preserved scroll
                 if (ttTree) {
-                    if (appState.semesters.length === 0) {
-                        ttTree.innerHTML = `
-                            <div class="px-2 py-1.5 text-[11px] text-muted">
-                                Chưa có lịch · Chọn Đồng bộ SGU để tải lịch
-                            </div>
-                        `;
-                    } else {
-                        const autoPos = findCurrentSemesterAndWeekIndex(
-                            appState.semesters,
-                        );
-                        ttTree.innerHTML = appState.semesters
-                            .map((semObj, sIdx) => {
-                                const isSemActive =
-                                    sIdx === appState.currentSemesterIndex;
-                                const isTtTab =
-                                    appState.activeTab === "timetable";
-                                const wks = Array.isArray(semObj.weeks)
-                                    ? semObj.weeks
-                                    : [];
-                                const weeksHtml = isSemActive
-                                    ? `<div class="exp-tree-sub">${wks
-                                          .map((w, wIdx) => {
-                                              const isWkActive =
-                                                  isTtTab &&
-                                                  wIdx ===
-                                                      appState.currentWeekIndex;
-                                              const isRealNow =
-                                                  sIdx === autoPos.semIdx &&
-                                                  wIdx === autoPos.weekIdx;
-                                              const shortName =
-                                                  (
-                                                      w.week ||
-                                                      `Tuần ${wIdx + 1}`
-                                                  ).match(/Tuần\s*\d+/i)?.[0] ||
-                                                  `Tuần ${wIdx + 1}`;
-                                              const dateHint =
-                                                  String(w.week || "").match(
-                                                      /\d{2}\/\d{2}/,
-                                                  )?.[0] || "";
+                    ttTree.classList.toggle("hidden", !explorerState.ttTreeOpen);
+                    if (explorerState.ttTreeOpen) {
+                        const prevScroll = ttTree.scrollTop;
+                        if (appState.semesters.length === 0) {
+                            ttTree.innerHTML = `
+                                <div class="px-2 py-1.5 text-[11px] text-muted">
+                                    Chưa có lịch · Chọn Đồng bộ SGU để tải lịch
+                                </div>
+                            `;
+                        } else {
+                            const activeSemKey = String(appState.currentSemesterIndex);
+                            if (
+                                Object.keys(explorerState.expandedSems).length === 0 &&
+                                appState.semesters[appState.currentSemesterIndex]
+                            ) {
+                                explorerState.expandedSems[activeSemKey] = true;
+                            }
+                            const autoPos = findCurrentSemesterAndWeekIndex(
+                                appState.semesters,
+                            );
+                            ttTree.innerHTML = appState.semesters
+                                .map((semObj, sIdx) => {
+                                    const isSemActive =
+                                        sIdx === appState.currentSemesterIndex;
+                                    const isExpanded =
+                                        explorerState.expandedSems[String(sIdx)] === true;
+                                    const isTtTab =
+                                        appState.activeTab === "timetable";
+                                    const wks = Array.isArray(semObj.weeks)
+                                        ? semObj.weeks
+                                        : [];
+                                    const weeksHtml = isExpanded
+                                        ? `<div class="exp-tree-sub">${wks
+                                              .map((w, wIdx) => {
+                                                  const isWkActive =
+                                                      isTtTab &&
+                                                      isSemActive &&
+                                                      wIdx ===
+                                                          appState.currentWeekIndex;
+                                                  const isRealNow =
+                                                      sIdx === autoPos.semIdx &&
+                                                      wIdx === autoPos.weekIdx;
+                                                  const shortName =
+                                                      (
+                                                          w.week ||
+                                                          `Tuần ${wIdx + 1}`
+                                                      ).match(/Tuần\s*\d+/i)?.[0] ||
+                                                      `Tuần ${wIdx + 1}`;
+                                                  const dateHint =
+                                                      String(w.week || "").match(
+                                                          /\d{2}\/\d{2}/,
+                                                      )?.[0] || "";
+                                                  return `
+                                                      <div
+                                                          onclick="explorerSelectTimetableWeek(${sIdx}, ${wIdx})"
+                                                          class="exp-tree-row ${isWkActive ? "is-active" : ""}"
+                                                          title="${escapeHtml(w.week || shortName)}"
+                                                      >
+                                                          <span
+                                                              class="status-dot"
+                                                              style="width: 6px; height: 6px; background-color: ${isRealNow ? "var(--accent)" : isWkActive ? "var(--text-primary)" : "var(--border-strong)"};"
+                                                          ></span>
+                                                          <span class="truncate flex-1">${escapeHtml(shortName)}</span>
+                                                          ${dateHint ? `<span class="font-mono-num text-[10px] text-muted">${escapeHtml(dateHint)}</span>` : ""}
+                                                          <button
+                                                              type="button"
+                                                              onclick="deleteSingleWeek(${wIdx}, event)"
+                                                              class="exp-tree-del text-muted hover:text-primary inline-flex items-center cursor-pointer"
+                                                              title="Xóa tuần này"
+                                                              aria-label="Xóa tuần"
+                                                          >${ICONS.x}</button>
+                                                      </div>
+                                                  `;
+                                              })
+                                              .join("")}</div>`
+                                        : "";
+
+                                    return `
+                                        <div class="flex flex-col">
+                                            <div
+                                                onclick="explorerSelectTimetableSem(${sIdx})"
+                                                class="exp-tree-row ${isSemActive && isTtTab ? "is-active" : ""}"
+                                            >
+                                                <span
+                                                    onclick="toggleExplorerSemNode(${sIdx}, event)"
+                                                    class="inline-flex items-center justify-center w-4 h-4 -ml-1 rounded-[4px] hover:bg-black/5 dark:hover:bg-white/10"
+                                                    title="${isExpanded ? "Thu gọn" : "Xổ ra"}"
+                                                >
+                                                    <svg class="exp-chevron ${isExpanded ? "is-open" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="m9 18 6-6-6-6" />
+                                                    </svg>
+                                                </span>
+                                                <span class="truncate flex-1">${escapeHtml(semObj.semester)}</span>
+                                                <span class="font-mono-num text-[10px] text-muted">${wks.length}t</span>
+                                            </div>
+                                            ${weeksHtml}
+                                        </div>
+                                    `;
+                                })
+                                .join("");
+                        }
+                        ttTree.scrollTop = prevScroll;
+                    }
+                }
+
+                // 2. Render GPA Explorer Tree (Year -> Semesters) with true expand/collapse & preserved scroll
+                if (gpaTree) {
+                    gpaTree.classList.toggle("hidden", !explorerState.gpaTreeOpen);
+                    if (explorerState.gpaTreeOpen) {
+                        const prevScroll = gpaTree.scrollTop;
+                        const aggs = computeAllGpaAggregates();
+                        const isGpaTab = appState.activeTab === "gpa";
+                        const activeYrKey = String(gpaState.activeYearIdx);
+                        if (
+                            Object.keys(explorerState.expandedGpaYears).length === 0 &&
+                            aggs.years[gpaState.activeYearIdx]
+                        ) {
+                            explorerState.expandedGpaYears[activeYrKey] = true;
+                        }
+                        gpaTree.innerHTML = aggs.years
+                            .map((yObj, yIdx) => {
+                                const isYrActive = yIdx === gpaState.activeYearIdx;
+                                const isExpanded =
+                                    explorerState.expandedGpaYears[String(yIdx)] === true;
+                                const yrGpa =
+                                    yObj.stats.gpa4 !== null
+                                        ? yObj.stats.gpa4.toFixed(2)
+                                        : "--";
+                                const semsHtml = isExpanded
+                                    ? `<div class="exp-tree-sub">${yObj.semesters
+                                          .map((sObj, sIdx) => {
+                                              const isSemActive =
+                                                  isGpaTab &&
+                                                  isYrActive &&
+                                                  sIdx === gpaState.activeSemIdx;
+                                              const sGpa =
+                                                  sObj.stats.gpa4 !== null
+                                                      ? sObj.stats.gpa4.toFixed(2)
+                                                      : "--";
                                               return `
                                                   <div
-                                                      onclick="explorerSelectTimetableWeek(${sIdx}, ${wIdx})"
-                                                      class="exp-tree-row ${isWkActive ? "is-active" : ""}"
-                                                      title="${escapeHtml(w.week || shortName)}"
+                                                      onclick="explorerSelectGpaSem(${yIdx}, ${sIdx})"
+                                                      class="exp-tree-row ${isSemActive ? "is-active" : ""}"
                                                   >
                                                       <span
                                                           class="status-dot"
-                                                          style="width: 6px; height: 6px; background-color: ${isRealNow ? "var(--accent)" : isWkActive ? "var(--text-primary)" : "var(--border-strong)"};"
+                                                          style="width: 6px; height: 6px; background-color: ${isSemActive ? "var(--accent)" : "var(--border-strong)"};"
                                                       ></span>
-                                                      <span class="truncate flex-1">${escapeHtml(shortName)}</span>
-                                                      ${dateHint ? `<span class="font-mono-num text-[10px] text-muted">${escapeHtml(dateHint)}</span>` : ""}
-                                                      <button
-                                                          type="button"
-                                                          onclick="deleteSingleWeek(${wIdx}, event)"
-                                                          class="exp-tree-del text-muted hover:text-primary inline-flex items-center cursor-pointer"
-                                                          title="Xóa tuần này"
-                                                          aria-label="Xóa tuần"
-                                                      >${ICONS.x}</button>
+                                                      <span class="truncate flex-1">${escapeHtml(sObj.sem.name)}</span>
+                                                      <span class="font-mono-num text-[10px] text-muted">${sGpa}</span>
                                                   </div>
                                               `;
                                           })
@@ -11692,78 +11960,28 @@
                                 return `
                                     <div class="flex flex-col">
                                         <div
-                                            onclick="explorerSelectTimetableSem(${sIdx})"
-                                            class="exp-tree-row ${isSemActive && isTtTab ? "is-active" : ""}"
+                                            onclick="explorerSelectGpaYearRow(${yIdx})"
+                                            class="exp-tree-row ${isYrActive && isGpaTab ? "is-active" : ""}"
                                         >
-                                            <svg class="exp-chevron ${isSemActive ? "is-open" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                                <path d="m9 18 6-6-6-6" />
-                                            </svg>
-                                            <span class="truncate flex-1">${escapeHtml(semObj.semester)}</span>
-                                            <span class="font-mono-num text-[10px] text-muted">${wks.length}t</span>
+                                            <span
+                                                onclick="toggleExplorerGpaYearNode(${yIdx}, event)"
+                                                class="inline-flex items-center justify-center w-4 h-4 -ml-1 rounded-[4px] hover:bg-black/5 dark:hover:bg-white/10"
+                                                title="${isExpanded ? "Thu gọn" : "Xổ ra"}"
+                                            >
+                                                <svg class="exp-chevron ${isExpanded ? "is-open" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="m9 18 6-6-6-6" />
+                                                </svg>
+                                            </span>
+                                            <span class="truncate flex-1">Năm ${escapeHtml(yObj.year.name)}</span>
+                                            <span class="font-mono-num text-[10px] text-muted">${yrGpa}</span>
                                         </div>
-                                        ${weeksHtml}
+                                        ${semsHtml}
                                     </div>
                                 `;
                             })
                             .join("");
+                        gpaTree.scrollTop = prevScroll;
                     }
-                }
-
-                // 2. Render GPA Explorer Tree (Year -> Semesters)
-                if (gpaTree) {
-                    const aggs = computeAllGpaAggregates();
-                    const isGpaTab = appState.activeTab === "gpa";
-                    gpaTree.innerHTML = aggs.years
-                        .map((yObj, yIdx) => {
-                            const isYrActive = yIdx === gpaState.activeYearIdx;
-                            const yrGpa =
-                                yObj.stats.gpa4 !== null
-                                    ? yObj.stats.gpa4.toFixed(2)
-                                    : "--";
-                            const semsHtml = isYrActive
-                                ? `<div class="exp-tree-sub">${yObj.semesters
-                                      .map((sObj, sIdx) => {
-                                          const isSemActive =
-                                              isGpaTab &&
-                                              sIdx === gpaState.activeSemIdx;
-                                          const sGpa =
-                                              sObj.stats.gpa4 !== null
-                                                  ? sObj.stats.gpa4.toFixed(2)
-                                                  : "--";
-                                          return `
-                                              <div
-                                                  onclick="explorerSelectGpaSem(${yIdx}, ${sIdx})"
-                                                  class="exp-tree-row ${isSemActive ? "is-active" : ""}"
-                                              >
-                                                  <span
-                                                      class="status-dot"
-                                                      style="width: 6px; height: 6px; background-color: ${isSemActive ? "var(--accent)" : "var(--border-strong)"};"
-                                                  ></span>
-                                                  <span class="truncate flex-1">${escapeHtml(sObj.sem.name)}</span>
-                                                  <span class="font-mono-num text-[10px] text-muted">${sGpa}</span>
-                                              </div>
-                                          `;
-                                      })
-                                      .join("")}</div>`
-                                : "";
-
-                            return `
-                                <div class="flex flex-col">
-                                    <div
-                                        onclick="if (appState.activeTab !== 'gpa') switchMainTab('gpa'); selectGpaYear(${yIdx});"
-                                        class="exp-tree-row ${isYrActive && isGpaTab ? "is-active" : ""}"
-                                    >
-                                        <svg class="exp-chevron ${isYrActive ? "is-open" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="m9 18 6-6-6-6" />
-                                        </svg>
-                                        <span class="truncate flex-1">Năm ${escapeHtml(yObj.year.name)}</span>
-                                        <span class="font-mono-num text-[10px] text-muted">${yrGpa}</span>
-                                    </div>
-                                    ${semsHtml}
-                                </div>
-                            `;
-                        })
-                        .join("");
                 }
             }
 
