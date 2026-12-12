@@ -10,7 +10,7 @@
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="TKB SGU" />
-        <meta id="metaThemeColor" name="theme-color" content="#f7f7f4" />
+        <meta id="metaThemeColor" name="theme-color" content="#f4f7fb" />
         <title>Thời Khóa Biểu SGU</title>
         <script src="https://cdn.tailwindcss.com"></script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,98 +27,105 @@
                 --ui-scale: 1;
                 --ease-std: cubic-bezier(0.2, 0, 0, 1);
 
-                /* Primary academic ink accent (overridden via Accent Studio) */
-                --accent: #1d4ed8;
-                --accent-rgb: 29, 78, 216;
-                --accent-ink: #1e40af;
+                /* Primary academic accent (fresh, high-contrast) */
+                --accent: #2563eb;
+                --accent-rgb: 37, 99, 235;
                 --accent-fg: #ffffff;
+                --tomorrow-ink: #0284c7;
+                --tomorrow-rgb: 14, 165, 233;
 
-                /* Semantic status (muted, high-contrast) */
-                --ok: #15803d;
-                --ok-rgb: 21, 128, 61;
-                --warn: #b45309;
-                --warn-rgb: 180, 83, 9;
-                --err: #b91c1c;
-                --err-rgb: 185, 28, 28;
+                /* Semantic status */
+                --ok: #16a34a;
+                --ok-rgb: 22, 163, 74;
+                --warn: #d97706;
+                --warn-rgb: 217, 119, 6;
+                --err: #dc2626;
+                --err-rgb: 220, 38, 38;
 
-                /* Default: Light (Ivory Academic Paper) */
-                --bg-page: #f7f7f4;
+                /* Default: Light (Crisp Daylight Paper) */
+                --bg-page: #f4f7fb;
                 --bg-surface: #ffffff;
-                --bg-subtle: #f1f1ed;
-                --bg-hover: #eaeae4;
-                --bg-active: #e4e4dd;
+                --bg-subtle: #edf2f8;
+                --bg-hover: #e2eaf4;
+                --bg-active: #d8e3f0;
                 --bg-input: #ffffff;
 
-                --text-primary: #18181b;
-                --text-secondary: #52525b;
-                --text-muted: #71717a;
+                --text-primary: #0f172a;
+                --text-secondary: #475569;
+                --text-muted: #64748b;
 
-                --border-hairline: rgba(24, 24, 27, 0.09);
-                --border-strong: rgba(24, 24, 27, 0.16);
-                --shadow-soft: 0 1px 2px rgba(24, 24, 27, 0.04);
+                --border-hairline: rgba(15, 23, 42, 0.09);
+                --border-strong: rgba(15, 23, 42, 0.16);
+                --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04);
                 --shadow-popover:
-                    0 8px 24px -4px rgba(24, 24, 27, 0.1),
-                    0 2px 6px rgba(24, 24, 27, 0.05);
+                    0 8px 24px -4px rgba(15, 23, 42, 0.1),
+                    0 2px 6px rgba(15, 23, 42, 0.05);
 
-                /* Timetable column highlights */
-                --col-today-bg: rgba(var(--accent-rgb), 0.055);
-                --col-today-head: rgba(var(--accent-rgb), 0.09);
-                --col-tomorrow-bg: rgba(24, 24, 27, 0.025);
-                --col-tomorrow-head: rgba(24, 24, 27, 0.05);
-                --col-focus-bg: rgba(var(--accent-rgb), 0.03);
-                --card-tint-alpha: 0.08;
-                --card-today-tint-alpha: 0.13;
-                --card-border-alpha: 0.24;
+                /* Timetable column & card vibrancy */
+                --col-today-bg: rgba(var(--accent-rgb), 0.085);
+                --col-today-head: rgba(var(--accent-rgb), 0.15);
+                --col-tomorrow-bg: rgba(var(--tomorrow-rgb), 0.06);
+                --col-tomorrow-head: rgba(var(--tomorrow-rgb), 0.12);
+                --col-focus-bg: rgba(var(--accent-rgb), 0.04);
+                --card-tint-alpha: 0.13;
+                --card-today-tint-alpha: 0.2;
+                --card-tomorrow-tint-alpha: 0.16;
+                --card-border-alpha: 0.36;
+                --brief-tint-alpha: 0.09;
+                --mini-tint-alpha: 0.08;
 
-                /* Terminal surface (always crisp dark console) */
-                --term-bg: #141518;
-                --term-header: #1a1c20;
+                /* Terminal surface */
+                --term-bg: #12151e;
+                --term-header: #181c28;
                 --term-border: rgba(255, 255, 255, 0.09);
-                --term-text: #e4e4e7;
-                --term-muted: #a1a1aa;
+                --term-text: #e2e8f0;
+                --term-muted: #94a3b8;
             }
 
             html[data-theme="warm"] {
-                --bg-page: #f4efe4;
-                --bg-surface: #fbf8f1;
-                --bg-subtle: #ede6d7;
-                --bg-hover: #e5dcc9;
-                --bg-active: #dcd2bc;
-                --bg-input: #fbf8f1;
+                --bg-page: #faf5eb;
+                --bg-surface: #fffdf8;
+                --bg-subtle: #f3ead8;
+                --bg-hover: #ebe0c8;
+                --bg-active: #e2d4b8;
+                --bg-input: #fffdf8;
 
-                --text-primary: #221d16;
-                --text-secondary: #574e42;
-                --text-muted: #786d5d;
+                --text-primary: #1f1a12;
+                --text-secondary: #574c3d;
+                --text-muted: #786a56;
 
-                --border-hairline: rgba(34, 29, 22, 0.1);
-                --border-strong: rgba(34, 29, 22, 0.18);
-                --shadow-soft: 0 1px 2px rgba(34, 29, 22, 0.04);
+                --border-hairline: rgba(31, 26, 18, 0.1);
+                --border-strong: rgba(31, 26, 18, 0.18);
+                --shadow-soft: 0 1px 2px rgba(31, 26, 18, 0.04);
                 --shadow-popover:
-                    0 8px 24px -4px rgba(34, 29, 22, 0.12),
-                    0 2px 6px rgba(34, 29, 22, 0.06);
+                    0 8px 24px -4px rgba(31, 26, 18, 0.12),
+                    0 2px 6px rgba(31, 26, 18, 0.06);
 
-                --col-today-bg: rgba(var(--accent-rgb), 0.065);
-                --col-today-head: rgba(var(--accent-rgb), 0.11);
-                --col-tomorrow-bg: rgba(34, 29, 22, 0.03);
-                --col-tomorrow-head: rgba(34, 29, 22, 0.06);
-                --col-focus-bg: rgba(var(--accent-rgb), 0.035);
-                --card-tint-alpha: 0.09;
-                --card-today-tint-alpha: 0.14;
-                --card-border-alpha: 0.26;
+                --col-today-bg: rgba(var(--accent-rgb), 0.095);
+                --col-today-head: rgba(var(--accent-rgb), 0.16);
+                --col-tomorrow-bg: rgba(var(--tomorrow-rgb), 0.065);
+                --col-tomorrow-head: rgba(var(--tomorrow-rgb), 0.12);
+                --col-focus-bg: rgba(var(--accent-rgb), 0.045);
+                --card-tint-alpha: 0.14;
+                --card-today-tint-alpha: 0.21;
+                --card-tomorrow-tint-alpha: 0.17;
+                --card-border-alpha: 0.38;
+                --brief-tint-alpha: 0.1;
+                --mini-tint-alpha: 0.09;
             }
 
             html[data-theme="dark"] {
-                --accent-ink: #93c5fd;
-                --bg-page: #111214;
-                --bg-surface: #18191c;
-                --bg-subtle: #202226;
-                --bg-hover: #27292e;
-                --bg-active: #2e3138;
-                --bg-input: #141518;
+                --tomorrow-ink: #38bdf8;
+                --bg-page: #0f1219;
+                --bg-surface: #161a24;
+                --bg-subtle: #1e2432;
+                --bg-hover: #262e40;
+                --bg-active: #2e384e;
+                --bg-input: #121620;
 
-                --text-primary: #f4f4f5;
-                --text-secondary: #a1a1aa;
-                --text-muted: #71717a;
+                --text-primary: #f8fafc;
+                --text-secondary: #cbd5e1;
+                --text-muted: #94a3b8;
 
                 --ok: #4ade80;
                 --ok-rgb: 74, 222, 128;
@@ -127,19 +134,22 @@
                 --err: #f87171;
                 --err-rgb: 248, 113, 113;
 
-                --border-hairline: rgba(255, 255, 255, 0.08);
-                --border-strong: rgba(255, 255, 255, 0.15);
+                --border-hairline: rgba(255, 255, 255, 0.09);
+                --border-strong: rgba(255, 255, 255, 0.17);
                 --shadow-soft: none;
-                --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.45);
+                --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.48);
 
-                --col-today-bg: rgba(var(--accent-rgb), 0.1);
-                --col-today-head: rgba(var(--accent-rgb), 0.16);
-                --col-tomorrow-bg: rgba(255, 255, 255, 0.028);
-                --col-tomorrow-head: rgba(255, 255, 255, 0.055);
-                --col-focus-bg: rgba(var(--accent-rgb), 0.05);
-                --card-tint-alpha: 0.15;
-                --card-today-tint-alpha: 0.22;
-                --card-border-alpha: 0.34;
+                --col-today-bg: rgba(var(--accent-rgb), 0.14);
+                --col-today-head: rgba(var(--accent-rgb), 0.22);
+                --col-tomorrow-bg: rgba(var(--tomorrow-rgb), 0.09);
+                --col-tomorrow-head: rgba(var(--tomorrow-rgb), 0.16);
+                --col-focus-bg: rgba(var(--accent-rgb), 0.065);
+                --card-tint-alpha: 0.2;
+                --card-today-tint-alpha: 0.28;
+                --card-tomorrow-tint-alpha: 0.24;
+                --card-border-alpha: 0.48;
+                --brief-tint-alpha: 0.16;
+                --mini-tint-alpha: 0.14;
             }
 
             * {
@@ -404,9 +414,13 @@
                3. TODAY & TOMORROW LECTURE BRIEF CARDS (MOMENT 2)
                ========================================================================= */
             .brief-card {
-                background-color: var(--bg-surface);
-                border: 1px solid var(--border-hairline);
-                border-left: 3px solid rgb(var(--cat-rgb, var(--accent-rgb)));
+                background-color: rgba(
+                    var(--cat-rgb, var(--accent-rgb)),
+                    var(--brief-tint-alpha)
+                );
+                border: 1px solid
+                    rgba(var(--cat-rgb, var(--accent-rgb)), 0.28);
+                border-left: 4px solid rgb(var(--cat-rgb, var(--accent-rgb)));
                 border-radius: 12px;
                 padding: 12px 16px;
                 display: flex;
@@ -420,28 +434,35 @@
             }
 
             .brief-card:hover {
-                background-color: var(--bg-subtle);
-                border-color: var(--border-strong);
+                background-color: rgba(
+                    var(--cat-rgb, var(--accent-rgb)),
+                    calc(var(--brief-tint-alpha) + 0.06)
+                );
+                border-color: rgba(var(--cat-rgb, var(--accent-rgb)), 0.52);
                 border-left-color: rgb(var(--cat-rgb, var(--accent-rgb)));
             }
 
             .brief-card.is-live-now {
-                border-color: rgba(var(--accent-rgb), 0.45);
+                border-color: rgba(var(--accent-rgb), 0.6);
                 border-left-color: var(--accent);
-                background-color: rgba(var(--accent-rgb), 0.05);
+                background-color: rgba(var(--accent-rgb), 0.13);
             }
 
             .tomorrow-brief-strip {
-                background-color: var(--bg-subtle);
-                border: 1px solid var(--border-hairline);
+                background-color: var(--col-tomorrow-bg);
+                border: 1px solid rgba(var(--tomorrow-rgb), 0.24);
                 border-radius: 12px;
                 padding: 12px 16px;
             }
 
             .tomorrow-mini-card {
-                background-color: var(--bg-surface);
-                border: 1px solid var(--border-hairline);
-                border-left: 3px solid rgb(var(--cat-rgb, var(--accent-rgb)));
+                background-color: rgba(
+                    var(--cat-rgb, var(--accent-rgb)),
+                    var(--mini-tint-alpha)
+                );
+                border: 1px solid
+                    rgba(var(--cat-rgb, var(--accent-rgb)), 0.26);
+                border-left: 3.5px solid rgb(var(--cat-rgb, var(--accent-rgb)));
                 border-radius: 8px;
                 padding: 10px 12px;
                 cursor: pointer;
@@ -504,7 +525,7 @@
 
             .grid-head-tomorrow:not(.grid-head-today) {
                 background-color: var(--col-tomorrow-head);
-                border-bottom: 2px solid var(--border-strong);
+                border-bottom: 2px solid var(--tomorrow-ink);
             }
 
             .grid-head-focused:not(.grid-head-today) {
@@ -619,9 +640,9 @@
             .course-block-tomorrow {
                 background-color: rgba(
                     var(--cat-rgb, var(--accent-rgb)),
-                    calc(var(--card-tint-alpha) + 0.03)
+                    var(--card-tomorrow-tint-alpha)
                 );
-                border-color: rgba(var(--cat-rgb, var(--accent-rgb)), 0.36);
+                border-color: rgba(var(--cat-rgb, var(--accent-rgb)), 0.44);
             }
 
             .course-block-selected {
@@ -752,7 +773,7 @@
                                     "
                                     title="Phiên bản ứng dụng"
                                 >
-                                    V1.3.0
+                                    V1.3.1
                                 </span>
                                 <span
                                     id="semesterBadge"
@@ -1017,7 +1038,7 @@
                     Chọn thẻ môn học để đánh dấu · Phím Esc để đóng hộp thoại
                 </span>
                 <span id="footerAppVersionText" class="font-mono-num">
-                    Thời Khóa Biểu SGU · V1.3.0
+                    Thời Khóa Biểu SGU · V1.3.1
                 </span>
             </footer>
         </main>
@@ -1202,7 +1223,7 @@
                     <input
                         type="color"
                         id="customAccentPicker"
-                        value="#1d4ed8"
+                        value="#2563eb"
                         oninput="applyCustomPrimaryColor(this.value)"
                         class="w-5 h-5 rounded-[4px] cursor-pointer bg-transparent border-0 p-0"
                     />
@@ -1750,29 +1771,29 @@
             ];
 
             const ACCENT_PRESETS = [
-                { id: "sgu-ink", name: "Xanh mực SGU", hex: "#1d4ed8" },
-                { id: "slate-blue", name: "Lam thép", hex: "#0369a1" },
-                { id: "pine", name: "Lục thông", hex: "#0f766e" },
-                { id: "brick", name: "Đỏ gạch", hex: "#b91c1c" },
-                { id: "ochre", name: "Hổ phách", hex: "#b45309" },
-                { id: "graphite", name: "Than chì", hex: "#3f3f46" },
+                { id: "sgu-ink", name: "Xanh SGU", hex: "#2563eb" },
+                { id: "slate-blue", name: "Xanh dương", hex: "#0077b6" },
+                { id: "pine", name: "Xanh ngọc", hex: "#047857" },
+                { id: "brick", name: "Đỏ san hô", hex: "#e11d48" },
+                { id: "ochre", name: "Cam rực", hex: "#c2410c" },
+                { id: "graphite", name: "Tím chàm", hex: "#4f46e5" },
             ];
 
-            // Calm, desaturated editorial hues for distinguishing courses on the 14x7 grid
+            // Fresh, vivid editorial hues for distinguishing courses on the 14x7 grid
             const SUBJECT_CATS_RGB = [
-                "29, 78, 216",   // Academic Ink Blue
-                "15, 118, 110",  // Pine Teal
-                "180, 83, 9",    // Ochre Amber
-                "109, 40, 217",  // Muted Plum
-                "190, 24, 93",   // Deep Rose
-                "3, 105, 161",   // Steel Cyan
-                "67, 56, 202",   // Indigo Ink
-                "21, 128, 61",   // Forest Green
-                "154, 52, 18",   // Terracotta
-                "71, 85, 105",   // Slate
+                "37, 99, 235",   // Royal Blue
+                "16, 185, 129",  // Fresh Emerald
+                "245, 158, 11",  // Sunny Amber
+                "139, 92, 246",  // Crisp Violet
+                "244, 63, 94",   // Bright Rose
+                "14, 165, 233",  // Fresh Sky
+                "20, 184, 166",  // Vibrant Teal
+                "249, 115, 22",  // Lively Orange
+                "99, 102, 241",  // Clear Indigo
+                "34, 197, 94",   // Fresh Leaf
             ];
 
-            const APP_VERSION = "V1.3.0";
+            const APP_VERSION = "V1.3.1";
             const STORAGE_KEY = "sgu_liquid_timetable_v4";
             const LEGACY_STORAGE_KEY_V3 = "sgu_liquid_timetable_v3";
             const CREDS_STORAGE_KEY = "sgu_colab_creds_v1";
@@ -1844,7 +1865,7 @@
                 lastGridHtml: "",
                 theme: "light",
                 presetId: "sgu-ink",
-                customColor1: "#1d4ed8",
+                customColor1: "#2563eb",
                 uiScaleMode: "auto",
                 manualUiScale: 1.0,
             };
@@ -1879,7 +1900,7 @@
             // =========================================================================
             const SUBJECT_CAT_CACHE = new Map();
 
-            function sanitizeHexColor(hex, fallback = "#1d4ed8") {
+            function sanitizeHexColor(hex, fallback = "#2563eb") {
                 const raw = String(hex || "").trim();
                 if (/^#[0-9a-fA-F]{6}$/.test(raw)) return raw.toLowerCase();
                 if (/^#[0-9a-fA-F]{3}$/.test(raw)) {
@@ -1897,9 +1918,9 @@
             }
 
             function hexToRgbTuple(hex) {
-                const safeHex = sanitizeHexColor(hex, "#1d4ed8");
+                const safeHex = sanitizeHexColor(hex, "#2563eb");
                 const num = parseInt(safeHex.slice(1), 16);
-                if (Number.isNaN(num)) return [29, 78, 216];
+                if (Number.isNaN(num)) return [37, 99, 235];
                 return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
             }
 
@@ -2054,7 +2075,7 @@
                             appState.presetId = "custom";
                             appState.customColor1 = sanitizeHexColor(
                                 p.customColor1,
-                                "#1d4ed8",
+                                "#2563eb",
                             );
                         }
                         if (
@@ -2077,19 +2098,19 @@
                 light: {
                     icon: ICONS.sun,
                     label: "Light",
-                    metaColor: "#f7f7f4",
+                    metaColor: "#f4f7fb",
                     darkClass: false,
                 },
                 warm: {
                     icon: ICONS.book,
                     label: "Giấy ấm",
-                    metaColor: "#f4efe4",
+                    metaColor: "#faf5eb",
                     darkClass: false,
                 },
                 dark: {
                     icon: ICONS.moon,
                     label: "Dark",
-                    metaColor: "#111214",
+                    metaColor: "#0f1219",
                     darkClass: true,
                 },
             };
@@ -2138,7 +2159,7 @@
 
                 const safeHex = sanitizeHexColor(
                     appState.customColor1,
-                    "#1d4ed8",
+                    "#2563eb",
                 );
                 const rootStyle = document.documentElement.style;
                 rootStyle.setProperty("--accent", safeHex);
@@ -4908,7 +4929,7 @@
                         <div class="tomorrow-brief-strip flex flex-col gap-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="text-[13px] font-semibold text-primary">
+                                    <span class="text-[13px] font-semibold" style="color: var(--tomorrow-ink);">
                                         Ngày mai · ${escapeHtml(tmCtx.dayLabel)}
                                     </span>
                                     ${
@@ -5068,7 +5089,7 @@
                                 isToday
                                     ? '<span class="font-mono-num text-[11px] font-medium" style="color: var(--accent);">Hôm nay</span>'
                                     : isTomorrow
-                                      ? '<span class="font-mono-num text-[11px] text-secondary">Ngày mai</span>'
+                                      ? '<span class="font-mono-num text-[11px] font-medium" style="color: var(--tomorrow-ink);">Ngày mai</span>'
                                       : ""
                             }
                         </div>
