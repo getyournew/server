@@ -12,7 +12,7 @@
         <meta name="apple-mobile-web-app-title" content="TKB SGU" />
         <meta id="metaThemeColor" name="theme-color" content="#f4f7fb" />
         <title>Thời Khóa Biểu SGU</title>
-        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://cdn.tailwindcss.com/3.4.17"></script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
@@ -899,6 +899,8 @@
                 overflow: hidden;
                 display: none;
                 background-color: var(--bg-page);
+                contain: strict;
+                transform: translateZ(0);
             }
 
             html.has-wallpaper #appWallpaperLayer,
@@ -924,8 +926,6 @@
                 object-fit: cover;
                 object-position: center;
                 filter: blur(var(--wp-blur, 0px));
-                transition: filter 180ms var(--ease-std);
-                will-change: filter;
             }
 
             #appWallpaperDim {
@@ -1057,18 +1057,41 @@
                 --glass-sticky-bg: rgba(15, 23, 36, 0.72);
             }
 
-            /* Áp dụng hiệu ứng quang học Liquid Glass cho các bề mặt chính */
+            /* High-Performance Liquid Glass: strict GPU compositor budget */
             html[data-theme^="glass-"] .ui-panel,
             html[data-theme^="glass-"] .ui-modal,
             html[data-theme^="glass-"] .gpa-stat-card,
             html[data-theme^="glass-"] .gpa-course-card {
                 background-image: var(--glass-sheen-grad);
-                backdrop-filter: blur(var(--glass-blur, 22px))
-                    saturate(var(--glass-sat, 165%));
-                -webkit-backdrop-filter: blur(var(--glass-blur, 22px))
-                    saturate(var(--glass-sat, 165%));
                 box-shadow: var(--shadow-soft), var(--glass-specular-shadow);
-                border-radius: 20px;
+                border-radius: 18px;
+                isolation: isolate;
+            }
+
+            /* Real-time single-pass blur ONLY on desktop top-level shells & modals */
+            @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+                html[data-theme^="glass-"] .ui-panel,
+                html[data-theme^="glass-"] .ui-modal,
+                html[data-theme^="glass-"] .explorer-sidebar {
+                    backdrop-filter: blur(min(var(--glass-blur, 14px), 16px));
+                    -webkit-backdrop-filter: blur(min(var(--glass-blur, 14px), 16px));
+                }
+            }
+
+            /* Mobile / touch: zero per-card scroll blur, frosted translucent surface + modal blur only */
+            @media (hover: none), (pointer: coarse), (max-width: 1023px) {
+                html[data-theme="glass-light"] {
+                    --bg-surface: rgba(255, 255, 255, min(0.84, calc(var(--glass-opacity, 0.42) + 0.22)));
+                    --bg-subtle: rgba(255, 255, 255, min(0.76, calc(var(--glass-opacity, 0.42) + 0.14)));
+                }
+                html[data-theme="glass-dark"] {
+                    --bg-surface: rgba(15, 23, 36, min(0.84, calc(var(--glass-opacity, 0.44) + 0.22)));
+                    --bg-subtle: rgba(15, 23, 36, min(0.76, calc(var(--glass-opacity, 0.44) + 0.14)));
+                }
+                html[data-theme^="glass-"] .ui-modal {
+                    backdrop-filter: blur(10px);
+                    -webkit-backdrop-filter: blur(10px);
+                }
             }
 
             html[data-theme^="glass-"] .ui-modal {
@@ -1078,15 +1101,13 @@
             html[data-theme^="glass-"]
                 .ui-btn:not(.ui-btn-primary):not(.ui-btn-ghost),
             html[data-theme^="glass-"] .ui-segment {
-                backdrop-filter: blur(12px) saturate(140%);
-                -webkit-backdrop-filter: blur(12px) saturate(140%);
-                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
             }
 
             html[data-theme^="glass-"] .ui-segment-btn.is-active {
                 box-shadow:
-                    0 2px 8px rgba(15, 23, 42, 0.1),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+                    0 1px 4px rgba(15, 23, 42, 0.1),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.5);
             }
 
             html[data-theme^="glass-"] .grid-slot {
@@ -1110,22 +1131,12 @@
 
             html[data-theme^="glass-"] .grid-sticky-col {
                 background-color: var(--glass-sticky-bg);
-                backdrop-filter: blur(16px) saturate(150%);
-                -webkit-backdrop-filter: blur(16px) saturate(150%);
             }
 
             html[data-theme^="glass-"] .course-block,
             html[data-theme^="glass-"] .brief-card,
             html[data-theme^="glass-"] .tomorrow-mini-card {
-                backdrop-filter: blur(10px) saturate(150%);
-                -webkit-backdrop-filter: blur(10px) saturate(150%);
-                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
-            }
-
-            html[data-theme="glass-dark"] .text-primary,
-            html[data-theme="glass-dark"] .course-block,
-            html[data-theme="glass-dark"] .brief-card {
-                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
             }
 
             /* Modal cắt & canh hình nền */
@@ -1203,35 +1214,992 @@
                 border-color: var(--accent);
                 color: var(--accent);
             }
+
+            /* =========================================================================
+               8. LEFT EXPLORER SIDEBAR & FLUID APP SHELL (UNSLOP REDESIGN)
+               ========================================================================= */
+            .hidden {
+                display: none !important;
+            }
+
+            .exp-mobile-only {
+                display: inline-flex;
+            }
+
+            .exp-desktop-only {
+                display: none;
+            }
+
+            @media (min-width: 1024px) {
+                .exp-mobile-only {
+                    display: none !important;
+                }
+                .exp-desktop-only {
+                    display: inline-flex;
+                }
+            }
+
+            .app-shell {
+                display: flex;
+                min-height: 100vh;
+                min-height: 100dvh;
+                width: 100%;
+                position: relative;
+            }
+
+            .explorer-backdrop {
+                position: fixed;
+                inset: 0;
+                z-index: 54;
+                background-color: rgba(15, 23, 42, 0.42);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 180ms var(--ease-std);
+            }
+
+            .explorer-backdrop.is-visible {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .explorer-sidebar {
+                position: sticky;
+                top: 0;
+                height: 100vh;
+                height: 100dvh;
+                width: var(--explorer-width, 264px);
+                flex-shrink: 0;
+                background-color: var(--bg-surface);
+                border-right: 1px solid var(--border-hairline);
+                display: flex;
+                flex-direction: column;
+                z-index: 40;
+                overflow: hidden;
+                transition:
+                    transform 200ms var(--ease-std),
+                    background-color 150ms var(--ease-std),
+                    border-color 150ms var(--ease-std);
+            }
+
+            html[data-theme^="glass-"] .explorer-sidebar {
+                background-image: var(--glass-sheen-grad);
+                box-shadow: var(--glass-specular-shadow);
+            }
+
+            html.explorer-collapsed .explorer-sidebar {
+                width: 68px;
+            }
+
+            html.explorer-collapsed .exp-hide-collapsed {
+                display: none !important;
+            }
+
+            html.explorer-collapsed .exp-brand-row {
+                justify-content: center;
+                padding: 12px 8px;
+            }
+
+            html.explorer-collapsed .exp-brand-identity {
+                display: none;
+            }
+
+            html.explorer-collapsed .exp-item {
+                justify-content: center;
+                padding: 0;
+                width: 44px;
+                margin: 0 auto;
+            }
+
+            html.explorer-collapsed .exp-footer {
+                padding: 10px 8px;
+                align-items: center;
+            }
+
+            html.explorer-collapsed .exp-footer-btn {
+                justify-content: center;
+                padding: 0;
+                width: 40px;
+            }
+
+            @media (max-width: 1023px) {
+                .explorer-sidebar {
+                    position: fixed;
+                    inset: 0 auto 0 0;
+                    width: 280px !important;
+                    max-width: 86vw;
+                    transform: translateX(-100%);
+                    box-shadow: var(--shadow-popover);
+                    z-index: 60;
+                }
+
+                .explorer-sidebar.is-mobile-open {
+                    transform: translateX(0);
+                }
+
+                html.explorer-collapsed .exp-hide-collapsed {
+                    display: revert !important;
+                }
+
+                html.explorer-collapsed .exp-brand-identity {
+                    display: flex !important;
+                }
+
+                html.explorer-collapsed .exp-item {
+                    justify-content: flex-start;
+                    padding: 0 10px;
+                    width: 100%;
+                }
+            }
+
+            .exp-brand-row {
+                min-height: 56px;
+                padding: 12px 12px 12px 16px;
+                border-bottom: 1px solid var(--border-hairline);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                flex-shrink: 0;
+            }
+
+            .exp-brand-identity {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                min-width: 0;
+            }
+
+            .exp-brand-mark {
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                background-color: rgba(var(--accent-rgb), 0.12);
+                color: var(--accent);
+                border: 1px solid rgba(var(--accent-rgb), 0.22);
+            }
+
+            .exp-scroll {
+                flex: 1;
+                min-height: 0;
+                overflow-y: auto;
+                overflow-x: hidden;
+                overscroll-behavior: contain;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+                scrollbar-color: var(--border-strong) transparent;
+                padding: 8px 10px 10px;
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+
+            .exp-section-title {
+                font-size: 12px;
+                font-weight: 500;
+                color: var(--text-muted);
+                padding: 0 10px;
+                margin-top: 12px;
+                margin-bottom: 4px;
+                line-height: 1.2;
+            }
+
+            .exp-section-title:first-child {
+                margin-top: 4px;
+            }
+
+            .exp-item {
+                width: 100%;
+                height: 34px;
+                padding: 0 10px;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 13px;
+                font-weight: 500;
+                color: var(--text-secondary);
+                background: transparent;
+                border: 1px solid transparent;
+                cursor: pointer;
+                text-align: left;
+                transition:
+                    background-color 140ms var(--ease-std),
+                    color 140ms var(--ease-std),
+                    border-color 140ms var(--ease-std);
+            }
+
+            .exp-item:hover {
+                background-color: var(--bg-subtle);
+                color: var(--text-primary);
+            }
+
+            .exp-item.is-active {
+                background-color: rgba(var(--accent-rgb), 0.1);
+                color: var(--accent);
+                border-color: rgba(var(--accent-rgb), 0.18);
+                box-shadow: inset 3px 0 0 0 var(--accent);
+            }
+
+            .exp-item.is-primary-action {
+                background-color: var(--accent);
+                color: var(--accent-fg);
+                border-color: var(--accent);
+                margin-top: 8px;
+            }
+
+            .exp-item.is-primary-action:hover {
+                opacity: 0.92;
+                background-color: var(--accent);
+                color: var(--accent-fg);
+            }
+
+            .exp-item-badge {
+                margin-left: auto;
+                font-size: 11px;
+                font-weight: 500;
+                color: var(--text-muted);
+                flex-shrink: 0;
+            }
+
+            .exp-item.is-active .exp-item-badge {
+                color: var(--accent);
+            }
+
+            .exp-chevron {
+                width: 14px;
+                height: 14px;
+                flex-shrink: 0;
+                color: var(--text-muted);
+                transition: transform 150ms var(--ease-std);
+            }
+
+            .exp-chevron.is-open {
+                transform: rotate(90deg);
+            }
+
+            .exp-tree {
+                margin-left: 17px;
+                padding-left: 10px;
+                padding-right: 4px;
+                border-left: 1px solid var(--border-hairline);
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                margin-top: 4px;
+                margin-bottom: 6px;
+                max-height: clamp(132px, 26dvh, 240px);
+                overflow-y: auto;
+                overflow-x: hidden;
+                overscroll-behavior: contain;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+                scrollbar-color: var(--border-strong) transparent;
+            }
+
+            .exp-tree::-webkit-scrollbar,
+            .exp-scroll::-webkit-scrollbar {
+                width: 4px;
+            }
+
+            .exp-tree::-webkit-scrollbar-track,
+            .exp-scroll::-webkit-scrollbar-track {
+                background: transparent;
+            }
+
+            .exp-tree::-webkit-scrollbar-thumb,
+            .exp-scroll::-webkit-scrollbar-thumb {
+                background-color: var(--border-strong);
+                border-radius: 9999px;
+            }
+
+            .exp-tree-sub {
+                margin-left: 12px;
+                padding-left: 8px;
+                border-left: 1px solid var(--border-hairline);
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                margin-top: 2px;
+                margin-bottom: 4px;
+            }
+
+            .exp-tree-row {
+                width: 100%;
+                min-height: 27px;
+                padding: 3px 8px;
+                border-radius: 6px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 12px;
+                font-weight: 400;
+                color: var(--text-secondary);
+                background: transparent;
+                border: 1px solid transparent;
+                cursor: pointer;
+                text-align: left;
+                transition:
+                    background-color 140ms var(--ease-std),
+                    color 140ms var(--ease-std);
+            }
+
+            .exp-tree-row:hover {
+                background-color: var(--bg-subtle);
+                color: var(--text-primary);
+            }
+
+            .exp-tree-row.is-active {
+                background-color: var(--bg-subtle);
+                color: var(--text-primary);
+                font-weight: 500;
+                border-color: var(--border-hairline);
+            }
+
+            .exp-tree-del {
+                opacity: 0;
+                transition: opacity 140ms var(--ease-std);
+            }
+
+            .exp-tree-row:hover .exp-tree-del,
+            .exp-tree-row:focus-within .exp-tree-del {
+                opacity: 1;
+            }
+
+            .exp-footer {
+                padding: 10px 12px;
+                border-top: 1px solid var(--border-hairline);
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                flex-shrink: 0;
+                background-color: var(--bg-subtle);
+            }
+
+            html[data-theme^="glass-"] .exp-footer {
+                background-color: transparent;
+            }
+
+            .workspace-main {
+                flex: 1;
+                min-width: 0;
+                padding: 16px;
+                display: flex;
+                flex-direction: column;
+            }
+
+            @media (min-width: 640px) {
+                .workspace-main {
+                    padding: 20px 24px 28px;
+                }
+            }
+
+            .workspace-inner {
+                width: 100%;
+                max-width: 1440px;
+                margin: 0 auto;
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .workspace-topbar {
+                padding: 10px 16px;
+                border-radius: 14px;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+            }
+
+            .workspace-title {
+                margin: 0;
+                font-size: 15px;
+                font-weight: 600;
+                letter-spacing: -0.01em;
+                color: var(--text-primary);
+                line-height: 1.3;
+            }
+
+            .workspace-actions-row {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .workspace-counters {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding-right: 10px;
+                font-size: 12px;
+                color: var(--text-secondary);
+                border-right: 1px solid var(--border-hairline);
+            }
+
+            .week-stepper-bar {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px 12px;
+                width: 100%;
+                min-width: 0;
+                max-width: 100%;
+            }
+
+            .week-stepper-controls {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                min-width: 0;
+                max-width: 100%;
+                flex: 0 1 auto;
+            }
+
+            .week-stepper-controls > .ui-btn {
+                flex-shrink: 0;
+            }
+
+            .week-stepper-label {
+                flex: 1 1 auto;
+                min-width: 0;
+                max-width: 100%;
+                height: 32px;
+                padding: 0 12px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 8px;
+                font-size: 13px;
+                font-weight: 500;
+                color: var(--text-primary);
+                background-color: var(--bg-subtle);
+                border: 1px solid var(--border-hairline);
+                overflow: hidden;
+            }
+
+            .week-stepper-label > span {
+                display: block;
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .week-stepper-meta {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 4px 8px;
+                min-width: 0;
+                max-width: 100%;
+                font-size: 12px;
+                color: var(--text-muted);
+            }
+
+            /* =========================================================================
+               9. ANDROID & iOS ERGONOMICS, ANTI-OVERFLOW & HIGH-PERFORMANCE LAYER
+               ========================================================================= */
+            html {
+                -webkit-text-size-adjust: 100%;
+                text-size-adjust: 100%;
+                overscroll-behavior-y: none;
+            }
+
+            body {
+                padding-left: env(safe-area-inset-left, 0px);
+                padding-right: env(safe-area-inset-right, 0px);
+                overflow-x: clip;
+            }
+
+            body.is-drawer-open {
+                overflow: hidden;
+                touch-action: none;
+            }
+
+            /* Instant touch response (no 300ms tap delay on iOS/Android) */
+            button,
+            a,
+            [role="tab"],
+            .course-block,
+            .brief-card,
+            .tomorrow-mini-card,
+            .exp-item,
+            .exp-tree-row,
+            .ui-btn,
+            .ui-segment-btn {
+                touch-action: manipulation;
+            }
+
+            /* Strict anti-overflow guards across all cards, panels & text blocks */
+            .ui-panel,
+            .ui-modal,
+            .gpa-stat-card,
+            .gpa-course-card,
+            .brief-card,
+            .tomorrow-mini-card,
+            .course-block {
+                min-width: 0;
+                max-width: 100%;
+                overflow-wrap: break-word;
+                word-wrap: break-word;
+            }
+
+            .course-block,
+            .brief-card,
+            .tomorrow-mini-card,
+            .gpa-course-card,
+            .grid-slot {
+                contain: layout style paint;
+            }
+
+            #timetableShell,
+            #gpaBreakdownPanel {
+                content-visibility: auto;
+                contain-intrinsic-size: auto 560px;
+            }
+
+            .ui-input,
+            select.ui-input {
+                min-width: 0;
+                max-width: 100%;
+                appearance: none;
+                -webkit-appearance: none;
+            }
+
+            .gpa-course-name-input {
+                min-width: 0;
+                width: 100%;
+            }
+
+            .gpa-credits-input {
+                width: 72px;
+                flex-shrink: 0;
+            }
+
+            .gpa-inline-input {
+                height: 32px;
+                min-width: 136px;
+                max-width: 180px;
+                font-size: 13px;
+            }
+
+            .gpa-comp-input {
+                height: 34px;
+                font-size: 13px;
+            }
+
+            .gpa-comp-field-wrap {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                min-width: 0;
+            }
+
+            .gpa-mobile-field-label {
+                display: none;
+                font-size: 11px;
+                font-weight: 500;
+                color: var(--text-muted);
+            }
+
+            /* Prevent segmented controls or button groups from forcing horizontal overflow */
+            .ui-segment {
+                max-width: 100%;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+
+            .ui-segment::-webkit-scrollbar {
+                display: none;
+            }
+
+            .ui-btn {
+                max-width: 100%;
+            }
+
+            /* Modals respect iOS/Android safe areas & dynamic viewport height */
+            .ui-modal {
+                max-height: calc(
+                    100dvh - 24px - env(safe-area-inset-top, 0px) -
+                        env(safe-area-inset-bottom, 0px)
+                );
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                overscroll-behavior: contain;
+            }
+
+            /* Explorer safe-area & GPU-accelerated mobile drawer */
+            .explorer-sidebar {
+                padding-top: env(safe-area-inset-top, 0px);
+                padding-bottom: env(safe-area-inset-bottom, 0px);
+                padding-left: env(safe-area-inset-left, 0px);
+            }
+
+            /* First column of GPA table wraps gracefully on narrow phones */
+            .gpa-table td:first-child {
+                white-space: normal;
+                min-width: 148px;
+                max-width: 240px;
+            }
+
+            /* Mobile & Tablet Optimizations (< 1024px) */
+            @media (max-width: 1023px) {
+                .explorer-sidebar {
+                    will-change: transform;
+                }
+
+                /* Glass blur budget handled in Section 7 */
+
+                /* Topbar scrolls naturally on mobile so it never covers content */
+            }
+
+            /* Phone-Specific Layout & iOS Anti-Zoom (< 640px) */
+            @media (max-width: 639px) {
+                /* 16px floor prevents iOS Safari automatic zoom when focusing any input */
+                .ui-input,
+                select.ui-input,
+                .gpa-comp-input,
+                .gpa-inline-input,
+                .gpa-course-name-input,
+                .gpa-credits-input {
+                    font-size: 16px !important;
+                    min-height: 44px;
+                    height: 44px;
+                    padding: 0 12px;
+                }
+
+                .ui-btn {
+                    min-height: 40px;
+                    height: auto;
+                    padding: 8px 12px;
+                    white-space: normal;
+                    text-align: center;
+                    line-height: 1.25;
+                }
+
+                .ui-btn-sm {
+                    min-height: 36px;
+                    padding: 6px 10px;
+                }
+
+                .ui-btn-icon,
+                .ui-btn-icon-sm {
+                    min-height: 40px;
+                    width: 40px;
+                    height: 40px;
+                    padding: 0;
+                    flex-shrink: 0;
+                }
+
+                .ui-segment-btn {
+                    min-height: 36px;
+                    height: auto;
+                    padding: 6px 10px;
+                    white-space: nowrap;
+                }
+
+                .exp-item {
+                    min-height: 42px;
+                    height: auto;
+                    padding: 8px 10px;
+                }
+
+                .exp-tree-row {
+                    min-height: 36px;
+                    padding: 6px 8px;
+                }
+
+                .workspace-main {
+                    padding: 10px 10px calc(20px + env(safe-area-inset-bottom, 0px));
+                }
+
+                .workspace-topbar {
+                    padding: 10px 12px;
+                    gap: 10px;
+                }
+
+                .workspace-title {
+                    font-size: 15px;
+                    white-space: normal;
+                    overflow-wrap: anywhere;
+                }
+
+                .workspace-counters {
+                    border-right: none;
+                    padding-right: 0;
+                    width: 100%;
+                    justify-content: space-between;
+                }
+
+                .workspace-actions-row {
+                    width: 100%;
+                    gap: 6px;
+                }
+
+                .gpa-mobile-field-label {
+                    display: block;
+                }
+
+                .gpa-comp-grid {
+                    grid-template-columns: 1fr 1fr;
+                    gap: 10px;
+                    padding: 10px;
+                    border-radius: 10px;
+                    background-color: var(--bg-subtle);
+                    border: 1px solid var(--border-hairline);
+                }
+
+                .gpa-comp-contrib-cell {
+                    grid-column: 1 / -1;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding-top: 6px;
+                    border-top: 1px dashed var(--border-hairline);
+                }
+
+                .week-stepper-bar {
+                    gap: 8px;
+                }
+
+                .week-stepper-controls {
+                    width: 100%;
+                    flex: 1 1 100%;
+                }
+
+                .week-stepper-controls > .ui-btn-icon-sm {
+                    width: 36px;
+                    height: 36px;
+                    min-width: 36px;
+                    min-height: 36px;
+                }
+
+                .week-stepper-label {
+                    height: 36px;
+                    padding: 0 10px;
+                    font-size: 12.5px;
+                }
+
+                /* Keep timetable course blocks legible without spilling */
+                .course-block {
+                    padding: 6px 8px;
+                    gap: 4px;
+                }
+
+                #colorStudioPopover {
+                    left: 12px !important;
+                    right: 12px !important;
+                    width: auto !important;
+                    max-width: calc(100vw - 24px) !important;
+                }
+            }
+
+            /* =========================================================================
+               10. TACTILE GRAB & DRAG HANDLES (RESIZE, EDGE-PULL, HORIZONTAL PAN, WEEK SLIDE)
+               ========================================================================= */
+            .explorer-resize-handle {
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                width: 10px;
+                cursor: col-resize;
+                z-index: 45;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                touch-action: none;
+            }
+
+            .explorer-resize-pill {
+                width: 3px;
+                height: 36px;
+                border-radius: 999px;
+                background-color: var(--border-strong);
+                opacity: 0.45;
+                transition:
+                    opacity 150ms var(--ease-std),
+                    background-color 150ms var(--ease-std),
+                    transform 150ms var(--ease-std);
+            }
+
+            .explorer-resize-handle:hover .explorer-resize-pill,
+            .explorer-resize-handle.is-active .explorer-resize-pill {
+                opacity: 1;
+                background-color: var(--accent);
+                transform: scaleY(1.25);
+            }
+
+            .explorer-edge-grab {
+                display: none;
+            }
+
+            @media (max-width: 1023px) {
+                .explorer-resize-handle {
+                    display: none;
+                }
+
+                .explorer-edge-grab {
+                    position: fixed;
+                    left: 0;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    width: 18px;
+                    height: 132px;
+                    z-index: 52;
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-start;
+                    padding-left: 3px;
+                    touch-action: pan-y;
+                    cursor: grab;
+                }
+
+                .explorer-edge-pill {
+                    width: 4px;
+                    height: 44px;
+                    border-radius: 999px;
+                    background-color: var(--text-muted);
+                    opacity: 0.38;
+                    transition:
+                        opacity 150ms var(--ease-std),
+                        background-color 150ms var(--ease-std);
+                }
+
+                .explorer-edge-grab:active .explorer-edge-pill,
+                .explorer-edge-grab.is-active .explorer-edge-pill {
+                    opacity: 0.9;
+                    background-color: var(--accent);
+                }
+
+                body.is-drawer-open .explorer-edge-grab {
+                    pointer-events: none;
+                    opacity: 0;
+                }
+
+                .explorer-sidebar.is-dragging-drawer,
+                .explorer-backdrop.is-dragging-drawer {
+                    transition: none !important;
+                }
+            }
+
+            /* Grab-to-pan cursor on horizontally scrollable surfaces (desktop fine pointer) */
+            @media (hover: hover) and (pointer: fine) {
+                .timetable-viewport,
+                .ui-segment {
+                    cursor: grab;
+                }
+
+                .timetable-viewport.is-grabbing,
+                .ui-segment.is-grabbing,
+                body.is-drag-scrolling,
+                body.is-drag-scrolling * {
+                    cursor: grabbing !important;
+                    user-select: none !important;
+                    -webkit-user-select: none !important;
+                }
+            }
+
+            body.is-resizing-explorer,
+            body.is-resizing-explorer * {
+                cursor: col-resize !important;
+                user-select: none !important;
+                -webkit-user-select: none !important;
+            }
+
+            /* Tactile drag-to-flip on Week Stepper Pill */
+            .week-stepper-label {
+                cursor: grab;
+                user-select: none;
+                -webkit-user-select: none;
+                touch-action: pan-y;
+                gap: 8px;
+                transition:
+                    transform 160ms var(--ease-std),
+                    border-color 150ms var(--ease-std),
+                    background-color 150ms var(--ease-std);
+            }
+
+            .week-stepper-label:hover {
+                border-color: var(--border-strong);
+            }
+
+            .week-stepper-label.is-dragging {
+                cursor: grabbing;
+                transition: none;
+                border-color: var(--accent);
+            }
+
+            .week-grab-dots {
+                display: inline-flex;
+                flex-direction: column;
+                gap: 2px;
+                opacity: 0.4;
+                flex-shrink: 0;
+                pointer-events: none;
+            }
+
+            .week-grab-dots i {
+                display: block;
+                width: 3px;
+                height: 3px;
+                border-radius: 999px;
+                background-color: currentColor;
+            }
+
+            .week-stepper-label:hover .week-grab-dots,
+            .week-stepper-label.is-dragging .week-grab-dots {
+                opacity: 0.85;
+            }
+
+            /* Respect system reduced-motion setting on iOS & Android */
+            @media (prefers-reduced-motion: reduce) {
+                *,
+                *::before,
+                *::after {
+                    animation-duration: 0.01ms !important;
+                    animation-iteration-count: 1 !important;
+                    transition-duration: 0.01ms !important;
+                    scroll-behavior: auto !important;
+                }
+            }
         </style>
+
+
     </head>
     <body class="antialiased">
         <!-- Lớp hình nền tùy chỉnh cho chế độ Liquid Glass -->
         <div id="appWallpaperLayer" aria-hidden="true">
-            <img id="appWallpaperImg" alt="" />
+            <img id="appWallpaperImg" alt="" decoding="async" />
             <div id="appWallpaperDim"></div>
         </div>
-        <main
-            class="app-shell-enter max-w-[1480px] mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col gap-4"
-        >
+        <div id="appShell" class="app-shell app-shell-enter">
+            <!-- Mobile Explorer Backdrop -->
+            <div
+                id="explorerBackdrop"
+                class="explorer-backdrop"
+                onclick="closeMobileExplorer()"
+            ></div>
+
             <!-- =======================================================================
-                 1. HEADER — QUIET CHROME, CLEAR HIERARCHY, SINGLE PRIMARY ACTION
+                 LEFT EXPLORER SIDEBAR — TABS, SEMESTER/WEEK & GPA TREE, UTILITIES
                  ======================================================================= -->
-            <header class="ui-panel px-4 sm:px-5 py-4 flex flex-col gap-4">
-                <div
-                    class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
-                >
-                    <!-- Brand mark (flat solid glyph) + Context Title + Live Clock -->
-                    <div class="flex items-start sm:items-center gap-3 min-w-0">
-                        <div
-                            class="w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0"
-                            style="
-                                background-color: rgba(var(--accent-rgb), 0.1);
-                                color: var(--accent);
-                                border: 1px solid rgba(var(--accent-rgb), 0.2);
-                            "
-                            aria-hidden="true"
-                        >
+            <aside
+                id="appExplorer"
+                class="explorer-sidebar"
+                aria-label="Thanh điều hướng Explorer"
+            >
+                <!-- Brand Row -->
+                <div class="exp-brand-row">
+                    <div class="exp-brand-identity">
+                        <div class="exp-brand-mark" aria-hidden="true">
                             <svg class="ui-icon" viewBox="0 0 24 24">
                                 <rect
                                     x="3"
@@ -1246,18 +2214,16 @@
                                 />
                             </svg>
                         </div>
-
-                        <div class="min-w-0 flex flex-col gap-1">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <h1
-                                    id="mainAppTitle"
-                                    class="text-[18px] font-semibold tracking-tight text-primary leading-tight"
+                        <div class="min-w-0 flex flex-col">
+                            <div class="flex items-center gap-1.5">
+                                <span
+                                    class="text-[14px] font-semibold tracking-tight text-primary truncate"
                                 >
-                                    Thời Khóa Biểu SGU
-                                </h1>
+                                    TKB SGU
+                                </span>
                                 <span
                                     id="appVersionBadge"
-                                    class="font-mono-num text-[11px] font-medium px-2 py-0.5 rounded-[6px] text-secondary"
+                                    class="font-mono-num text-[10px] font-medium px-1.5 py-0.5 rounded-[4px] text-muted"
                                     style="
                                         background-color: var(--bg-subtle);
                                         border: 1px solid var(--border-hairline);
@@ -1266,74 +2232,139 @@
                                 >
                                     V1.4.0
                                 </span>
-                                <span
-                                    id="semesterBadge"
-                                    class="text-[12px] font-medium text-secondary"
-                                >
-                                    Chưa nạp học kỳ
-                                </span>
                             </div>
-
-                            <div
-                                class="flex flex-wrap items-center gap-2 text-[12px] text-secondary"
+                            <span
+                                id="explorerModeSubtitle"
+                                class="text-[11px] text-muted truncate"
                             >
-                                <span id="weekSubtitle">
-                                    Chưa có dữ liệu thời khóa biểu
-                                </span>
-                                <span class="text-muted" aria-hidden="true"
-                                    >/</span
-                                >
-                                <span
-                                    class="inline-flex items-center gap-1.5 font-mono-num text-[12px] text-primary"
-                                >
-                                    <span
-                                        class="status-dot"
-                                        style="background-color: var(--accent)"
-                                        aria-hidden="true"
-                                    ></span>
-                                    <span id="liveClockText">--:--:--</span>
-                                </span>
-                            </div>
+                                Học vụ & GPA
+                            </span>
                         </div>
                     </div>
 
-                    <!-- Primary & Secondary Controls -->
-                    <div class="flex flex-wrap items-center gap-2">
-                        <!-- Server Status Indicator -->
+                    <!-- Desktop Collapse Toggle -->
+                    <button
+                        type="button"
+                        id="btnToggleExplorer"
+                        onclick="toggleExplorerCollapsed()"
+                        class="exp-desktop-only ui-btn ui-btn-icon-sm ui-btn-ghost shrink-0"
+                        title="Thu gọn hoặc mở rộng thanh Explorer"
+                        aria-label="Thu gọn hoặc mở rộng thanh Explorer"
+                    >
+                        <svg class="ui-icon" viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="16" rx="2" />
+                            <path d="M9 4v16" />
+                        </svg>
+                    </button>
+
+                    <!-- Mobile Close Button -->
+                    <button
+                        type="button"
+                        onclick="closeMobileExplorer()"
+                        class="exp-mobile-only ui-btn ui-btn-icon-sm ui-btn-ghost shrink-0"
+                        aria-label="Đóng thanh Explorer"
+                    >
+                        <svg class="ui-icon" viewBox="0 0 24 24">
+                            <path d="M18 6 6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Scrollable Explorer Tree & Utilities -->
+                <nav class="exp-scroll" aria-label="Danh mục chính">
+                    <div class="exp-section-title exp-hide-collapsed">
+                        Không gian làm việc
+                    </div>
+
+                    <!-- Tab 1: Thời khóa biểu -->
+                    <div
+                        class="flex flex-col"
+                        role="tablist"
+                        aria-orientation="vertical"
+                    >
                         <button
                             type="button"
-                            id="headerServerStatusBtn"
-                            onclick="handleHeaderServerStatusClick()"
-                            class="ui-btn ui-btn-sm"
-                            title="Kiểm tra trạng thái máy chủ đồng bộ SGU"
+                            role="tab"
+                            id="tabBtnTimetable"
+                            aria-selected="true"
+                            onclick="switchMainTab('timetable')"
+                            class="exp-item is-active"
+                            title="Thời khóa biểu"
                         >
-                            <span
-                                id="headerServerDot"
-                                class="status-dot"
-                                style="background-color: var(--warn)"
-                                aria-hidden="true"
-                            ></span>
-                            <span
-                                id="headerServerStatusText"
-                                class="font-mono-num text-[12px]"
+                            <svg class="ui-icon" viewBox="0 0 24 24">
+                                <rect
+                                    x="3"
+                                    y="4"
+                                    width="18"
+                                    height="18"
+                                    rx="2"
+                                />
+                                <path d="M16 2v4M8 2v4M3 10h18" />
+                            </svg>
+                            <span class="exp-hide-collapsed truncate"
+                                >Thời khóa biểu</span
                             >
-                                Server: Đang kiểm tra
-                            </span>
+                            <span
+                                id="explorerTimetableBadge"
+                                class="exp-item-badge exp-hide-collapsed font-mono-num"
+                            ></span>
                         </button>
 
-                        <!-- Theme Mode Quick Cycle -->
+                        <!-- Explorer Tree: Semesters & Weeks -->
+                        <div
+                            id="explorerTimetableTree"
+                            class="exp-tree exp-hide-collapsed"
+                        ></div>
+
+                        <!-- Tab 2: Ghi điểm và GPA -->
                         <button
                             type="button"
-                            id="btnThemeModeToggle"
-                            onclick="toggleDarkLightMode()"
-                            class="ui-btn ui-btn-sm"
-                            title="Chuyển đổi nền: Light, Warm Paper, Dark"
+                            role="tab"
+                            id="tabBtnGpa"
+                            aria-selected="false"
+                            onclick="switchMainTab('gpa')"
+                            class="exp-item mt-1"
+                            title="Ghi điểm và GPA"
                         >
+                            <svg class="ui-icon" viewBox="0 0 24 24">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                                <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
+                            </svg>
+                            <span class="exp-hide-collapsed truncate"
+                                >Ghi điểm và GPA</span
+                            >
                             <span
-                                id="themeModeIcon"
-                                class="inline-flex items-center text-secondary"
+                                id="tabGpaMiniBadge"
+                                class="exp-item-badge exp-hide-collapsed font-mono-num"
                             ></span>
-                            <span id="themeModeLabel">Light</span>
+                        </button>
+
+                        <!-- Explorer Tree: Academic Years & Semesters -->
+                        <div
+                            id="explorerGpaTree"
+                            class="exp-tree exp-hide-collapsed"
+                        ></div>
+                    </div>
+
+                    <div class="exp-section-title exp-hide-collapsed">
+                        Tiện ích
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <!-- Today Shortcut -->
+                        <button
+                            type="button"
+                            onclick="goToToday(); closeMobileExplorer();"
+                            class="exp-item"
+                            title="Đi tới Hôm nay"
+                        >
+                            <svg class="ui-icon" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 7v5l3 2" />
+                            </svg>
+                            <span class="exp-hide-collapsed truncate"
+                                >Hôm nay</span
+                            >
                         </button>
 
                         <!-- Display & Accent Studio -->
@@ -1341,13 +2372,10 @@
                             type="button"
                             id="btnColorStudioToggle"
                             onclick="toggleColorPopover(event)"
-                            class="ui-btn ui-btn-sm"
+                            class="exp-item"
                             title="Tùy chỉnh nền, màu nhấn và tỷ lệ hiển thị"
                         >
-                            <svg
-                                class="ui-icon text-secondary"
-                                viewBox="0 0 24 24"
-                            >
+                            <svg class="ui-icon" viewBox="0 0 24 24">
                                 <path
                                     d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"
                                 />
@@ -1356,36 +2384,46 @@
                                     d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
                                 />
                             </svg>
-                            <span>Hiển thị</span>
+                            <span class="exp-hide-collapsed truncate"
+                                >Hiển thị</span
+                            >
                             <span
                                 id="headerScaleBadge"
-                                class="font-mono-num text-[11px] text-muted"
+                                class="exp-item-badge exp-hide-collapsed font-mono-num"
                             >
                                 100%
                             </span>
                         </button>
 
-                        <!-- Today Shortcut -->
+                        <!-- Theme Mode Quick Cycle -->
                         <button
                             type="button"
-                            onclick="goToToday()"
-                            class="ui-btn ui-btn-sm"
+                            id="btnThemeModeToggle"
+                            onclick="toggleDarkLightMode()"
+                            class="exp-item"
+                            title="Chuyển đổi nền: Light, Giấy ấm, Dark, Kính sáng, Kính tối"
                         >
-                            <svg
-                                class="ui-icon text-secondary"
-                                viewBox="0 0 24 24"
+                            <span
+                                id="themeModeIcon"
+                                class="inline-flex items-center"
+                            ></span>
+                            <span class="exp-hide-collapsed truncate"
+                                >Giao diện</span
                             >
-                                <circle cx="12" cy="12" r="9" />
-                                <path d="M12 7v5l3 2" />
-                            </svg>
-                            <span>Hôm nay</span>
+                            <span
+                                id="themeModeLabel"
+                                class="exp-item-badge exp-hide-collapsed"
+                            >
+                                Light
+                            </span>
                         </button>
 
-                        <!-- Single Primary CTA -->
+                        <!-- Single Primary CTA: Live Sync SGU -->
                         <button
                             type="button"
-                            onclick="openLiveSyncModal()"
-                            class="ui-btn ui-btn-sm ui-btn-primary"
+                            onclick="openLiveSyncModal(); closeMobileExplorer();"
+                            class="exp-item is-primary-action"
+                            title="Đồng bộ dữ liệu từ cổng đào tạo SGU"
                         >
                             <svg class="ui-icon" viewBox="0 0 24 24">
                                 <path
@@ -1397,237 +2435,291 @@
                                 />
                                 <path d="M16 16h5v5" />
                             </svg>
-                            <span>Đồng bộ SGU</span>
+                            <span class="exp-hide-collapsed truncate"
+                                >Đồng bộ SGU</span
+                            >
                         </button>
                     </div>
+                </nav>
+
+                <!-- Explorer Footer: Live Clock + Server Status -->
+                <div class="exp-footer">
+                    <div
+                        class="exp-hide-collapsed flex items-center gap-2 px-1 text-[11px] font-mono-num text-secondary"
+                    >
+                        <span
+                            class="status-dot"
+                            style="background-color: var(--accent)"
+                            aria-hidden="true"
+                        ></span>
+                        <span id="liveClockText" class="truncate"
+                            >--:--:--</span
+                        >
+                    </div>
+
+                    <button
+                        type="button"
+                        id="headerServerStatusBtn"
+                        onclick="handleHeaderServerStatusClick()"
+                        class="exp-footer-btn ui-btn ui-btn-sm w-full justify-start"
+                        title="Kiểm tra trạng thái máy chủ đồng bộ SGU"
+                    >
+                        <span
+                            id="headerServerDot"
+                            class="status-dot"
+                            style="background-color: var(--warn)"
+                            aria-hidden="true"
+                        ></span>
+                        <span
+                            id="headerServerStatusText"
+                            class="exp-hide-collapsed font-mono-num text-[11px] truncate"
+                        >
+                            Server: Đang kiểm tra
+                        </span>
+                    </button>
                 </div>
 
-                <!-- Main Navigation Tabs & Contextual Toolbar -->
+                <!-- Desktop Drag-to-Resize Handle -->
                 <div
-                    class="pt-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3"
-                    style="border-top: 1px solid var(--border-hairline)"
+                    id="explorerResizeHandle"
+                    class="explorer-resize-handle"
+                    title="Kéo cạnh để đổi độ rộng hoặc thu gọn Explorer (nhấp đúp để đặt lại)"
+                    aria-hidden="true"
                 >
-                    <!-- Primary App Tabs -->
-                    <div class="flex flex-wrap items-center gap-3">
-                        <div
-                            class="ui-segment"
-                            role="tablist"
-                            aria-label="Chuyển đổi chức năng"
-                        >
-                            <button
-                                type="button"
-                                role="tab"
-                                id="tabBtnTimetable"
-                                aria-selected="true"
-                                onclick="switchMainTab('timetable')"
-                                class="ui-segment-btn is-active inline-flex items-center gap-2"
-                            >
-                                <svg
-                                    class="ui-icon w-3.5 h-3.5"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <rect
-                                        x="3"
-                                        y="4"
-                                        width="18"
-                                        height="18"
-                                        rx="2"
-                                    />
-                                    <path d="M16 2v4M8 2v4M3 10h18" />
-                                </svg>
-                                <span>Thời khóa biểu</span>
-                            </button>
-                            <button
-                                type="button"
-                                role="tab"
-                                id="tabBtnGpa"
-                                aria-selected="false"
-                                onclick="switchMainTab('gpa')"
-                                class="ui-segment-btn inline-flex items-center gap-2"
-                            >
-                                <svg
-                                    class="ui-icon w-3.5 h-3.5"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                                    <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
-                                </svg>
-                                <span>Ghi điểm và GPA</span>
-                                <span
-                                    id="tabGpaMiniBadge"
-                                    class="font-mono-num text-[11px] text-muted"
-                                ></span>
-                            </button>
-                        </div>
-
-                        <!-- Timetable Quick Counters -->
-                        <div
-                            id="timetableHeaderCounters"
-                            class="flex flex-wrap items-center gap-4 text-[12px] text-secondary"
-                        >
-                            <div class="inline-flex items-center gap-2">
-                                <span>Môn đã chọn</span>
-                                <span
-                                    id="selectedCoursesCount"
-                                    class="font-mono-num font-semibold text-primary"
-                                >
-                                    0/0
-                                </span>
-                            </div>
-                            <div class="inline-flex items-center gap-2">
-                                <span>Tổng số tiết</span>
-                                <span
-                                    id="totalSelectedPeriods"
-                                    class="font-mono-num font-semibold text-primary"
-                                >
-                                    0
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Timetable Tab Actions -->
-                    <div
-                        id="timetableHeaderActions"
-                        class="flex flex-wrap items-center gap-2"
-                    >
-                        <button
-                            type="button"
-                            onclick="selectAllCourses()"
-                            class="ui-btn ui-btn-sm ui-btn-ghost"
-                        >
-                            Chọn tất cả
-                        </button>
-                        <button
-                            type="button"
-                            onclick="clearAllSelections()"
-                            class="ui-btn ui-btn-sm ui-btn-ghost"
-                        >
-                            Bỏ chọn
-                        </button>
-                        <button
-                            type="button"
-                            onclick="openSummaryModal()"
-                            class="ui-btn ui-btn-sm"
-                        >
-                            <svg
-                                class="ui-icon text-secondary"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"
-                                />
-                            </svg>
-                            <span>Danh sách đã chọn</span>
-                        </button>
-                        <button
-                            type="button"
-                            id="btnClearAllWeeks"
-                            onclick="handleClearAllWeeksClick()"
-                            class="ui-btn ui-btn-sm ui-btn-danger"
-                        >
-                            <svg class="ui-icon" viewBox="0 0 24 24">
-                                <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />
-                            </svg>
-                            <span id="btnClearAllWeeksLabel">Xóa dữ liệu</span>
-                        </button>
-                    </div>
-
-                    <!-- GPA Tab Actions -->
-                    <div
-                        id="gpaHeaderActions"
-                        class="hidden flex-wrap items-center gap-2"
-                    >
-                        <div
-                            class="ui-segment"
-                            title="Chọn hệ quy đổi từ thang 10 sang thang 4"
-                        >
-                            <button
-                                type="button"
-                                id="btnGpaScale8"
-                                onclick="setGpaScaleMode('8tier')"
-                                class="ui-segment-btn is-active"
-                            >
-                                Thang 8 bậc (B+, C+)
-                            </button>
-                            <button
-                                type="button"
-                                id="btnGpaScale5"
-                                onclick="setGpaScaleMode('5tier')"
-                                class="ui-segment-btn"
-                            >
-                                Thang 5 bậc (A–F)
-                            </button>
-                        </div>
-
-                        <button
-                            type="button"
-                            onclick="toggleGpaScaleTable()"
-                            class="ui-btn ui-btn-sm"
-                        >
-                            <svg
-                                class="ui-icon text-secondary"
-                                viewBox="0 0 24 24"
-                            >
-                                <rect
-                                    x="3"
-                                    y="3"
-                                    width="18"
-                                    height="18"
-                                    rx="2"
-                                />
-                                <path d="M3 9h18M3 15h18M9 3v18" />
-                            </svg>
-                            <span>Bảng quy đổi</span>
-                        </button>
-
-                        <button
-                            type="button"
-                            onclick="exportGpaJson()"
-                            class="ui-btn ui-btn-sm"
-                            title="Sao lưu bảng điểm ra tệp JSON"
-                        >
-                            <svg
-                                class="ui-icon text-secondary"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
-                                />
-                                <polyline points="7 10 12 15 17 10" />
-                                <line x1="12" y1="15" x2="12" y2="3" />
-                            </svg>
-                            <span>Xuất JSON</span>
-                        </button>
-
-                        <button
-                            type="button"
-                            onclick="triggerGpaJsonImport()"
-                            class="ui-btn ui-btn-sm"
-                            title="Khôi phục bảng điểm từ tệp JSON"
-                        >
-                            <svg
-                                class="ui-icon text-secondary"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
-                                />
-                                <polyline points="17 8 12 3 7 8" />
-                                <line x1="12" y1="3" x2="12" y2="15" />
-                            </svg>
-                            <span>Nhập JSON</span>
-                        </button>
-                        <input
-                            type="file"
-                            id="gpaImportFileInput"
-                            accept=".json,application/json"
-                            onchange="handleGpaJsonFileSelected(event)"
-                            class="hidden"
-                        />
-                    </div>
+                    <span class="explorer-resize-pill"></span>
                 </div>
-            </header>
+            </aside>
+
+            <!-- Mobile Left-Edge Pull Handle to Drag Open Explorer -->
+            <div
+                id="explorerEdgeGrab"
+                class="explorer-edge-grab"
+                title="Kéo sang phải để mở thanh Explorer"
+                aria-hidden="true"
+            >
+                <span class="explorer-edge-pill"></span>
+            </div>
+
+            <!-- =======================================================================
+                 RIGHT FLUID WORKSPACE
+                 ======================================================================= -->
+            <main class="workspace-main">
+                <div class="workspace-inner">
+                    <!-- Quiet Top Context Bar -->
+                    <header class="ui-panel workspace-topbar">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <!-- Mobile Explorer Trigger -->
+                            <button
+                                type="button"
+                                onclick="openMobileExplorer()"
+                                class="exp-mobile-only ui-btn ui-btn-icon-sm shrink-0"
+                                aria-label="Mở thanh Explorer"
+                            >
+                                <svg class="ui-icon" viewBox="0 0 24 24">
+                                    <path d="M4 6h16M4 12h16M4 18h16" />
+                                </svg>
+                            </button>
+
+                            <div class="min-w-0 flex flex-col gap-0.5">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h1
+                                        id="mainAppTitle"
+                                        class="workspace-title truncate"
+                                    >
+                                        Thời Khóa Biểu SGU
+                                    </h1>
+                                    <span
+                                        class="text-muted text-[12px]"
+                                        aria-hidden="true"
+                                        >/</span
+                                    >
+                                    <span
+                                        id="semesterBadge"
+                                        class="text-[12px] font-medium text-secondary truncate"
+                                    >
+                                        Chưa nạp học kỳ
+                                    </span>
+                                </div>
+                                <div
+                                    id="weekSubtitle"
+                                    class="text-[12px] text-muted truncate"
+                                >
+                                    Chưa có dữ liệu thời khóa biểu
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contextual Actions for Active Tab -->
+                        <div class="workspace-actions-row">
+                            <!-- Timetable Quick Counters -->
+                            <div
+                                id="timetableHeaderCounters"
+                                class="workspace-counters"
+                            >
+                                <span class="inline-flex items-center gap-1.5">
+                                    <span>Đã chọn</span>
+                                    <span
+                                        id="selectedCoursesCount"
+                                        class="font-mono-num font-semibold text-primary"
+                                        >0/0</span
+                                    >
+                                </span>
+                                <span class="inline-flex items-center gap-1.5">
+                                    <span
+                                        id="totalSelectedPeriods"
+                                        class="font-mono-num font-semibold text-primary"
+                                        >0</span
+                                    >
+                                    <span>tiết</span>
+                                </span>
+                            </div>
+
+                            <!-- Timetable Tab Actions -->
+                            <div
+                                id="timetableHeaderActions"
+                                class="workspace-actions-row"
+                            >
+                                <button
+                                    type="button"
+                                    onclick="selectAllCourses()"
+                                    class="ui-btn ui-btn-sm ui-btn-ghost"
+                                >
+                                    Chọn tất cả
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="clearAllSelections()"
+                                    class="ui-btn ui-btn-sm ui-btn-ghost"
+                                >
+                                    Bỏ chọn
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="openSummaryModal()"
+                                    class="ui-btn ui-btn-sm"
+                                >
+                                    <svg
+                                        class="ui-icon text-secondary"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"
+                                        />
+                                    </svg>
+                                    <span>Danh sách đã chọn</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    id="btnClearAllWeeks"
+                                    onclick="handleClearAllWeeksClick()"
+                                    class="ui-btn ui-btn-sm ui-btn-danger"
+                                >
+                                    <svg class="ui-icon" viewBox="0 0 24 24">
+                                        <path
+                                            d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"
+                                        />
+                                    </svg>
+                                    <span id="btnClearAllWeeksLabel"
+                                        >Xóa dữ liệu</span
+                                    >
+                                </button>
+                            </div>
+
+                            <!-- GPA Tab Actions -->
+                            <div
+                                id="gpaHeaderActions"
+                                class="hidden workspace-actions-row"
+                            >
+                                <div
+                                    class="ui-segment"
+                                    title="Chọn hệ quy đổi từ thang 10 sang thang 4"
+                                >
+                                    <button
+                                        type="button"
+                                        id="btnGpaScale8"
+                                        onclick="setGpaScaleMode('8tier')"
+                                        class="ui-segment-btn is-active"
+                                    >
+                                        Thang 8 bậc (B+, C+)
+                                    </button>
+                                    <button
+                                        type="button"
+                                        id="btnGpaScale5"
+                                        onclick="setGpaScaleMode('5tier')"
+                                        class="ui-segment-btn"
+                                    >
+                                        Thang 5 bậc (A–F)
+                                    </button>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onclick="toggleGpaScaleTable()"
+                                    class="ui-btn ui-btn-sm"
+                                >
+                                    <svg
+                                        class="ui-icon text-secondary"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <rect
+                                            x="3"
+                                            y="3"
+                                            width="18"
+                                            height="18"
+                                            rx="2"
+                                        />
+                                        <path d="M3 9h18M3 15h18M9 3v18" />
+                                    </svg>
+                                    <span>Bảng quy đổi</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onclick="exportGpaJson()"
+                                    class="ui-btn ui-btn-sm"
+                                    title="Sao lưu bảng điểm ra tệp JSON"
+                                >
+                                    <svg
+                                        class="ui-icon text-secondary"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                                        />
+                                        <polyline points="7 10 12 15 17 10" />
+                                        <line x1="12" y1="15" x2="12" y2="3" />
+                                    </svg>
+                                    <span>Xuất JSON</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onclick="triggerGpaJsonImport()"
+                                    class="ui-btn ui-btn-sm"
+                                    title="Khôi phục bảng điểm từ tệp JSON"
+                                >
+                                    <svg
+                                        class="ui-icon text-secondary"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                                        />
+                                        <polyline points="17 8 12 3 7 8" />
+                                        <line x1="12" y1="3" x2="12" y2="15" />
+                                    </svg>
+                                    <span>Nhập JSON</span>
+                                </button>
+                                <input
+                                    type="file"
+                                    id="gpaImportFileInput"
+                                    accept=".json,application/json"
+                                    onchange="handleGpaJsonFileSelected(event)"
+                                    class="hidden"
+                                />
+                            </div>
+                        </div>
+                    </header>
 
             <!-- =======================================================================
                  TAB 1: TIMETABLE WORKSPACE
@@ -1689,23 +2781,25 @@
                                 trình duyệt.
                             </p>
                         </div>
-                        <button
-                            type="button"
-                            onclick="openLiveSyncModal()"
-                            class="ui-btn ui-btn-primary"
-                        >
-                            <svg class="ui-icon" viewBox="0 0 24 24">
-                                <path
-                                    d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
-                                />
-                                <path d="M3 3v5h5" />
-                                <path
-                                    d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"
-                                />
-                                <path d="M16 16h5v5" />
-                            </svg>
-                            <span>Đồng bộ SGU ngay</span>
-                        </button>
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            <button
+                                type="button"
+                                onclick="openLiveSyncModal()"
+                                class="ui-btn ui-btn-primary"
+                            >
+                                <svg class="ui-icon" viewBox="0 0 24 24">
+                                    <path
+                                        d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
+                                    />
+                                    <path d="M3 3v5h5" />
+                                    <path
+                                        d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"
+                                    />
+                                    <path d="M16 16h5v5" />
+                                </svg>
+                                <span>Đồng bộ SGU ngay</span>
+                            </button>
+                        </div>
                     </div>
 
                     <div
@@ -1809,17 +2903,20 @@
                 ></section>
             </div>
 
-            <footer
-                class="flex flex-wrap items-center justify-between gap-2 px-1 text-[12px] text-muted"
-            >
-                <span>
-                    Chọn thẻ môn học để đánh dấu · Phím Esc để đóng hộp thoại
-                </span>
-                <span id="footerAppVersionText" class="font-mono-num">
-                    Thời Khóa Biểu SGU · V1.4.0
-                </span>
-            </footer>
-        </main>
+                    <footer
+                        class="flex flex-wrap items-center justify-between gap-2 px-1 text-[12px] text-muted"
+                    >
+                        <span>
+                            Chọn thẻ môn học để đánh dấu · Phím Esc để đóng hộp
+                            thoại
+                        </span>
+                        <span id="footerAppVersionText" class="font-mono-num">
+                            Thời Khóa Biểu SGU · V1.4.0
+                        </span>
+                    </footer>
+                </div>
+            </main>
+        </div>
 
         <!-- =========================================================================
              POPOVER: DISPLAY, SURFACE THEME, ACCENT & UI SCALE
@@ -3760,17 +4857,17 @@
                 const popWidth = Math.min(312, window.innerWidth - 24);
                 popover.style.width = `${popWidth}px`;
 
-                let left = rect.right - popWidth;
-                if (left < 12) left = 12;
+                let left = rect.right + 10;
                 if (left + popWidth > window.innerWidth - 12) {
                     left = Math.max(12, window.innerWidth - popWidth - 12);
                 }
 
-                let top = rect.bottom + 8;
-                const popHeight = popover.offsetHeight || 360;
+                const popHeight = popover.offsetHeight || 420;
+                let top = rect.top - 12;
                 if (top + popHeight > window.innerHeight - 12) {
-                    top = Math.max(12, rect.top - popHeight - 8);
+                    top = Math.max(12, window.innerHeight - popHeight - 12);
                 }
+                if (top < 12) top = 12;
 
                 popover.style.left = `${left}px`;
                 popover.style.top = `${top}px`;
@@ -5998,6 +7095,9 @@
                 updateSelectionCountersOnly();
                 renderWeekNavigatorBar(activeWeek);
                 renderTodayHeroSpotlight(activeWeek);
+                if (typeof renderExplorerNavigation === "function") {
+                    renderExplorerNavigation();
+                }
 
                 if (!activeWeek) {
                     document
@@ -6123,40 +7223,33 @@
                         .join("");
 
                     html = `
-                        <div class="flex flex-col gap-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2 pb-3" style="border-bottom: 1px solid var(--border-hairline);">
-                                <div class="scroll-strip flex items-center gap-2 min-w-0">
-                                    ${semesterPillsHtml}
+                        <div class="week-stepper-bar">
+                            <div class="week-stepper-controls">
+                                <button
+                                    type="button"
+                                    onclick="switchWeek(${appState.currentWeekIndex - 1})"
+                                    ${prevDisabled}
+                                    class="ui-btn ui-btn-icon-sm"
+                                    aria-label="Tuần trước"
+                                >${ICONS.chevronLeft}</button>
+                                <div class="week-stepper-label" title="Kéo sang trái/phải để chuyển tuần · ${escapeHtml(activeWeek.week)}">
+                                    <span class="week-grab-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                                    <span>${escapeHtml(activeWeek.week)}</span>
+                                    <span class="week-grab-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                                 </div>
-                                <span class="font-mono-num text-[12px] text-muted shrink-0">
-                                    ${totalSemesters} học kỳ · ${totalAllStoredWeeks} tuần
-                                </span>
+                                <button
+                                    type="button"
+                                    onclick="switchWeek(${appState.currentWeekIndex + 1})"
+                                    ${nextDisabled}
+                                    class="ui-btn ui-btn-icon-sm"
+                                    aria-label="Tuần sau"
+                                >${ICONS.chevronRight}</button>
                             </div>
 
-                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                                <div class="flex items-center gap-2 shrink-0">
-                                    <button
-                                        type="button"
-                                        onclick="switchWeek(${appState.currentWeekIndex - 1})"
-                                        ${prevDisabled}
-                                        class="ui-btn ui-btn-icon-sm"
-                                        aria-label="Tuần trước"
-                                    >${ICONS.chevronLeft}</button>
-                                    <div class="px-3 h-8 inline-flex items-center rounded-[8px] text-[13px] font-medium text-primary" style="background-color: var(--bg-subtle); border: 1px solid var(--border-hairline);">
-                                        ${escapeHtml(activeWeek.week)}
-                                    </div>
-                                    <button
-                                        type="button"
-                                        onclick="switchWeek(${appState.currentWeekIndex + 1})"
-                                        ${nextDisabled}
-                                        class="ui-btn ui-btn-icon-sm"
-                                        aria-label="Tuần sau"
-                                    >${ICONS.chevronRight}</button>
-                                </div>
-
-                                <div class="scroll-strip flex items-center gap-1.5">
-                                    ${weekPillsHtml}
-                                </div>
+                            <div class="week-stepper-meta font-mono-num">
+                                <span>Tuần ${appState.currentWeekIndex + 1}/${totalWeeksInSem}</span>
+                                <span aria-hidden="true">·</span>
+                                <span>${totalSemesters} học kỳ (${totalAllStoredWeeks} tuần)</span>
                             </div>
                         </div>
                     `;
@@ -7702,6 +8795,12 @@
                 if (isGpa) {
                     renderGpaAll();
                 }
+                if (typeof renderExplorerNavigation === "function") {
+                    renderExplorerNavigation();
+                }
+                if (typeof closeMobileExplorer === "function") {
+                    closeMobileExplorer();
+                }
                 saveUiPreferences();
             }
 
@@ -8350,7 +9449,7 @@
                                 value="${escapeHtml(suggestNextAcademicYearName())}"
                                 placeholder="2027–2028"
                                 onkeydown="if (event.key === 'Enter') confirmAddGpaYear(); if (event.key === 'Escape') toggleAddGpaYearForm(false);"
-                                class="ui-input h-8 w-32 font-mono-num text-[12px]"
+                                class="ui-input gpa-inline-input font-mono-num"
                             />
                             <button type="button" onclick="confirmAddGpaYear()" class="ui-btn ui-btn-sm ui-btn-primary">Lưu</button>
                             <button type="button" onclick="toggleAddGpaYearForm(false)" class="ui-btn ui-btn-sm ui-btn-ghost">Hủy</button>
@@ -8367,7 +9466,7 @@
                                 value="${escapeHtml(suggestNextSemesterName())}"
                                 placeholder="Học kỳ hè"
                                 onkeydown="if (event.key === 'Enter') confirmAddGpaSem(); if (event.key === 'Escape') toggleAddGpaSemForm(false);"
-                                class="ui-input h-8 w-32 text-[12px]"
+                                class="ui-input gpa-inline-input"
                             />
                             <button type="button" onclick="confirmAddGpaSem()" class="ui-btn ui-btn-sm ui-btn-primary">Lưu</button>
                             <button type="button" onclick="toggleAddGpaSemForm(false)" class="ui-btn ui-btn-sm ui-btn-ghost">Hủy</button>
@@ -8444,21 +9543,6 @@
                             ? " · Không tính GPA"
                             : "";
 
-                        const presetBtnsHtml = Object.entries(
-                            GPA_WEIGHT_PRESETS,
-                        )
-                            .map(
-                                ([key, preset]) => `
-                                <button
-                                    type="button"
-                                    onclick="applyGpaCourseWeightPreset('${escapeHtml(course.id)}', '${key}')"
-                                    class="ui-btn ui-btn-sm h-7 px-2 font-mono-num text-[11px]"
-                                    title="Đặt mẫu hệ số ${preset.label}"
-                                >${preset.label}</button>
-                            `,
-                            )
-                            .join("");
-
                         const compsHtml = course.components
                             .map((g) => {
                                 const w = Number.isFinite(Number(g.weight))
@@ -8486,27 +9570,33 @@
                                             />
                                         </div>
 
-                                        <div class="flex items-center gap-1.5">
-                                            <input
-                                                type="number"
-                                                min="0"
-                                                max="1"
-                                                step="0.05"
-                                                value="${g.weight}"
-                                                placeholder="0.4"
-                                                aria-label="Hệ số từ 0 đến 1"
-                                                oninput="handleGpaFieldInput('${escapeHtml(course.id)}', 'compWeight', this.value, '${escapeHtml(g.id)}')"
-                                                class="ui-input w-full h-8 font-mono-num text-[12px]"
-                                            />
-                                            <span
-                                                data-comp-pct="${escapeHtml(g.id)}"
-                                                class="font-mono-num text-[11px] text-muted w-9 text-right shrink-0"
-                                            >${Math.round(w * 100)}%</span>
+                                        <div class="gpa-comp-field-wrap">
+                                            <span class="gpa-mobile-field-label">Hệ số (0–1)</span>
+                                            <div class="flex items-center gap-1.5 min-w-0 w-full">
+                                                <input
+                                                    type="number"
+                                                    inputmode="decimal"
+                                                    min="0"
+                                                    max="1"
+                                                    step="0.05"
+                                                    value="${g.weight}"
+                                                    placeholder="0.4"
+                                                    aria-label="Hệ số từ 0 đến 1"
+                                                    oninput="handleGpaFieldInput('${escapeHtml(course.id)}', 'compWeight', this.value, '${escapeHtml(g.id)}')"
+                                                    class="ui-input gpa-comp-input w-full font-mono-num"
+                                                />
+                                                <span
+                                                    data-comp-pct="${escapeHtml(g.id)}"
+                                                    class="font-mono-num text-[11px] text-muted w-9 text-right shrink-0"
+                                                >${Math.round(w * 100)}%</span>
+                                            </div>
                                         </div>
 
-                                        <div>
+                                        <div class="gpa-comp-field-wrap">
+                                            <span class="gpa-mobile-field-label">Điểm (0–10)</span>
                                             <input
                                                 type="number"
+                                                inputmode="decimal"
                                                 min="0"
                                                 max="10"
                                                 step="0.1"
@@ -8514,7 +9604,7 @@
                                                 placeholder="0 – 10"
                                                 aria-label="Điểm thang 10"
                                                 oninput="handleGpaFieldInput('${escapeHtml(course.id)}', 'compScore', this.value, '${escapeHtml(g.id)}')"
-                                                class="ui-input w-full h-8 font-mono-num text-[12px]"
+                                                class="ui-input gpa-comp-input w-full font-mono-num"
                                             />
                                         </div>
 
@@ -8552,7 +9642,7 @@
                                             value="${escapeHtml(course.name)}"
                                             placeholder="Tên học phần (VD: Giải tích 1, Đại số tuyến tính)"
                                             oninput="handleGpaFieldInput('${escapeHtml(course.id)}', 'name', this.value)"
-                                            class="ui-input flex-1 min-w-[200px] font-medium"
+                                            class="ui-input gpa-course-name-input flex-1 font-medium"
                                         />
 
                                         <div class="inline-flex items-center gap-1.5 shrink-0">
@@ -8564,7 +9654,7 @@
                                                 value="${course.credits}"
                                                 aria-label="Số tín chỉ"
                                                 oninput="handleGpaFieldInput('${escapeHtml(course.id)}', 'credits', this.value)"
-                                                class="ui-input w-16 font-mono-num text-center"
+                                                class="ui-input gpa-credits-input font-mono-num text-center"
                                             />
                                             <span class="text-[12px] text-secondary">TC</span>
                                         </div>
@@ -8614,15 +9704,11 @@
                                     </div>
                                 </div>
 
-                                <!-- Quick Weight Presets & Weight Sum Indicator -->
+                                <!-- Weight Sum Indicator -->
                                 <div
-                                    class="flex flex-wrap items-center justify-between gap-2 pt-2"
+                                    class="flex flex-wrap items-center justify-end gap-2 pt-2"
                                     style="border-top: 1px solid var(--border-hairline);"
                                 >
-                                    <div class="flex flex-wrap items-center gap-1.5">
-                                        <span class="text-[11px] text-muted mr-1">Mẫu hệ số:</span>
-                                        ${presetBtnsHtml}
-                                    </div>
                                     <span
                                         data-course-weight-status="${escapeHtml(course.id)}"
                                         class="font-mono-num text-[11px] font-medium"
@@ -8772,6 +9858,9 @@
                 renderGpaCourseList();
                 renderGpaBreakdownTable(aggs);
                 updateGpaHeaderAndNavNumbers(aggs);
+                if (typeof renderExplorerNavigation === "function") {
+                    renderExplorerNavigation();
+                }
             }
 
             // ---- Import subjects from synced Timetable ----
@@ -9175,18 +10264,34 @@
                     wpBlurLabel.textContent = `${glassPrefs.wpBlur}px`;
             }
 
+            let _glassRafId = null;
+            let _glassSaveTimer = null;
             function updateGlassSetting(key, val) {
                 glassPrefs[key] = val;
-                applyGlassVarsToDocument();
-                saveGlassPrefs();
+                if (!_glassRafId) {
+                    _glassRafId = requestAnimationFrame(() => {
+                        _glassRafId = null;
+                        applyGlassVarsToDocument();
+                    });
+                }
+                clearTimeout(_glassSaveTimer);
+                _glassSaveTimer = setTimeout(saveGlassPrefs, 250);
             }
 
-            // Vẽ 4 hình nền mẫu độ phân giải cao trên Canvas (không phụ thuộc link ảnh ngoài)
+            const PRESET_WP_CACHE = new Map();
+            let _cachedSavedWallpaper = undefined;
+            let _currentAppliedWpSrc = "";
+
+            // Vẽ 4 hình nền mẫu trên Canvas có bộ nhớ đệm RAM (không vẽ lại khi chuyển theme)
             function generatePresetWallpaperDataUrl(
                 presetKey,
-                width = 1600,
-                height = 1000,
+                width = 960,
+                height = 600,
             ) {
+                const cacheKey = `${presetKey}_${width}x${height}`;
+                if (PRESET_WP_CACHE.has(cacheKey)) {
+                    return PRESET_WP_CACHE.get(cacheKey);
+                }
                 const c = document.createElement("canvas");
                 c.width = width;
                 c.height = height;
@@ -9425,17 +10530,37 @@
                         ctx.fillRect(0, 0, width, height);
                     });
                 }
-                return c.toDataURL("image/jpeg", 0.9);
+                const dataUrl = c.toDataURL("image/jpeg", 0.84);
+                PRESET_WP_CACHE.set(cacheKey, dataUrl);
+                return dataUrl;
+            }
+
+            function getCachedSavedWallpaper() {
+                if (_cachedSavedWallpaper === undefined) {
+                    try {
+                        _cachedSavedWallpaper =
+                            localStorage.getItem(BG_STORAGE_KEY) || "";
+                    } catch (e) {
+                        _cachedSavedWallpaper = "";
+                    }
+                }
+                return _cachedSavedWallpaper;
             }
 
             function setDocumentWallpaperSrc(dataUrl, markActive = true) {
                 const imgEl = document.getElementById("appWallpaperImg");
                 if (!imgEl) return;
                 if (dataUrl && markActive) {
-                    imgEl.src = dataUrl;
+                    if (_currentAppliedWpSrc !== dataUrl) {
+                        _currentAppliedWpSrc = dataUrl;
+                        imgEl.src = dataUrl;
+                    }
                     document.documentElement.classList.add("has-wallpaper");
                 } else {
-                    imgEl.removeAttribute("src");
+                    if (_currentAppliedWpSrc !== "") {
+                        _currentAppliedWpSrc = "";
+                        imgEl.removeAttribute("src");
+                    }
                     document.documentElement.classList.remove("has-wallpaper");
                 }
             }
@@ -9444,8 +10569,8 @@
                 const isGlass =
                     appState.theme === "glass-light" ||
                     appState.theme === "glass-dark";
-                const savedImg = localStorage.getItem(BG_STORAGE_KEY);
-                if (savedImg) {
+                const savedImg = getCachedSavedWallpaper();
+                if (savedImg && isGlass) {
                     setDocumentWallpaperSrc(savedImg, true);
                     return;
                 }
@@ -9457,10 +10582,19 @@
                     )
                         ? glassPrefs.presetKey
                         : fallbackKey;
-                    setDocumentWallpaperSrc(
-                        generatePresetWallpaperDataUrl(key, 1280, 800),
-                        true,
-                    );
+                    // Render preset off critical click frame so theme switch feels instant
+                    requestAnimationFrame(() => {
+                        if (
+                            appState.theme !== "glass-light" &&
+                            appState.theme !== "glass-dark"
+                        ) {
+                            return;
+                        }
+                        setDocumentWallpaperSrc(
+                            generatePresetWallpaperDataUrl(key, 960, 600),
+                            true,
+                        );
+                    });
                 } else {
                     setDocumentWallpaperSrc("", false);
                 }
@@ -10001,6 +11135,7 @@
                     applyThemeAndPalette(true);
                 }
 
+                _cachedSavedWallpaper = dataUrl;
                 setDocumentWallpaperSrc(dataUrl, true);
                 closeBgStudioModal();
                 showToast(
@@ -10011,6 +11146,7 @@
             }
 
             function removeCustomWallpaper() {
+                _cachedSavedWallpaper = "";
                 localStorage.removeItem(BG_STORAGE_KEY);
                 glassPrefs.hasCustomImage = false;
                 saveGlassPrefs();
@@ -10032,6 +11168,613 @@
             loadGlassPrefs();
             applyGlassVarsToDocument();
             ensureWallpaperForCurrentTheme();
+
+            // =========================================================================
+            // 14. LEFT EXPLORER TREE CONTROLLER & SGU SIMULATION MODE
+            // =========================================================================
+            const EXPLORER_PREFS_KEY = "sgu_explorer_prefs_v1";
+            const explorerState = {
+                collapsed: false,
+                ttTreeOpen: true,
+                gpaTreeOpen: true,
+                width: 264,
+            };
+
+            function applyExplorerWidth(px) {
+                const clamped = Math.max(220, Math.min(380, Math.round(px || 264)));
+                explorerState.width = clamped;
+                document.documentElement.style.setProperty(
+                    "--explorer-width",
+                    clamped + "px",
+                );
+            }
+
+            function loadExplorerPrefs() {
+                try {
+                    const raw = localStorage.getItem(EXPLORER_PREFS_KEY);
+                    if (raw) {
+                        const p = JSON.parse(raw);
+                        explorerState.collapsed = Boolean(p.collapsed);
+                        if (typeof p.ttTreeOpen === "boolean")
+                            explorerState.ttTreeOpen = p.ttTreeOpen;
+                        if (typeof p.gpaTreeOpen === "boolean")
+                            explorerState.gpaTreeOpen = p.gpaTreeOpen;
+                        if (typeof p.width === "number" && p.width >= 220 && p.width <= 380)
+                            explorerState.width = p.width;
+                    }
+                } catch (e) {}
+                applyExplorerWidth(explorerState.width);
+                document.documentElement.classList.toggle(
+                    "explorer-collapsed",
+                    explorerState.collapsed,
+                );
+            }
+
+            function saveExplorerPrefs() {
+                try {
+                    localStorage.setItem(
+                        EXPLORER_PREFS_KEY,
+                        JSON.stringify(explorerState),
+                    );
+                } catch (e) {}
+            }
+
+            function toggleExplorerCollapsed() {
+                explorerState.collapsed = !explorerState.collapsed;
+                document.documentElement.classList.toggle(
+                    "explorer-collapsed",
+                    explorerState.collapsed,
+                );
+                saveExplorerPrefs();
+            }
+
+            function openMobileExplorer() {
+                const sb = document.getElementById("appExplorer");
+                const bd = document.getElementById("explorerBackdrop");
+                if (sb) sb.classList.add("is-mobile-open");
+                if (bd) bd.classList.add("is-visible");
+                document.body.classList.add("is-drawer-open");
+            }
+
+            function closeMobileExplorer() {
+                const sb = document.getElementById("appExplorer");
+                const bd = document.getElementById("explorerBackdrop");
+                if (sb) sb.classList.remove("is-mobile-open");
+                if (bd) bd.classList.remove("is-visible");
+                document.body.classList.remove("is-drawer-open");
+            }
+
+            // 1. Desktop Drag-to-Resize Handle on Explorer right edge
+            (function initExplorerResizeDrag() {
+                const handle = document.getElementById("explorerResizeHandle");
+                if (!handle) return;
+                let active = false;
+                let rafId = 0;
+                let latestX = 0;
+
+                const updateWidth = () => {
+                    rafId = 0;
+                    if (!active) return;
+                    if (latestX < 148) {
+                        if (!explorerState.collapsed) {
+                            explorerState.collapsed = true;
+                            document.documentElement.classList.add("explorer-collapsed");
+                        }
+                    } else {
+                        if (explorerState.collapsed) {
+                            explorerState.collapsed = false;
+                            document.documentElement.classList.remove("explorer-collapsed");
+                        }
+                        applyExplorerWidth(latestX);
+                    }
+                };
+
+                handle.addEventListener("pointerdown", (e) => {
+                    if (window.innerWidth < 1024 || e.button !== 0) return;
+                    active = true;
+                    latestX = e.clientX;
+                    handle.classList.add("is-active");
+                    document.body.classList.add("is-resizing-explorer");
+                    try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+                    e.preventDefault();
+                });
+
+                handle.addEventListener("pointermove", (e) => {
+                    if (!active) return;
+                    latestX = e.clientX;
+                    if (!rafId) rafId = requestAnimationFrame(updateWidth);
+                });
+
+                const finishResize = (e) => {
+                    if (!active) return;
+                    active = false;
+                    if (rafId) {
+                        cancelAnimationFrame(rafId);
+                        rafId = 0;
+                    }
+                    handle.classList.remove("is-active");
+                    document.body.classList.remove("is-resizing-explorer");
+                    try { handle.releasePointerCapture(e.pointerId); } catch (_) {}
+                    saveExplorerPrefs();
+                };
+
+                handle.addEventListener("pointerup", finishResize);
+                handle.addEventListener("pointercancel", finishResize);
+                handle.addEventListener("dblclick", () => {
+                    explorerState.collapsed = false;
+                    document.documentElement.classList.remove("explorer-collapsed");
+                    applyExplorerWidth(264);
+                    saveExplorerPrefs();
+                });
+            })();
+
+            // 2. Mobile Live Finger-Following Edge-Pull to Open & Drag-Left to Close Explorer
+            (function initMobileExplorerEdgeDrag() {
+                const sb = document.getElementById("appExplorer");
+                const bd = document.getElementById("explorerBackdrop");
+                const edge = document.getElementById("explorerEdgeGrab");
+                if (!sb || !bd) return;
+
+                let mode = null; // "open" | "close"
+                let startX = 0;
+                let startY = 0;
+                let currentDx = 0;
+                let drawerWidth = 280;
+                let lockedHorizontal = false;
+                let rafId = 0;
+
+                const applyDrawerFrame = () => {
+                    rafId = 0;
+                    if (!mode) return;
+                    const ratio =
+                        mode === "open"
+                            ? Math.max(0, Math.min(1, currentDx / drawerWidth))
+                            : Math.max(0, Math.min(1, 1 + currentDx / drawerWidth));
+                    const translatePx = (ratio - 1) * drawerWidth;
+                    sb.style.transform = `translate3d(${translatePx}px, 0, 0)`;
+                    bd.style.opacity = String(ratio.toFixed(3));
+                };
+
+                const resetInlineStyles = () => {
+                    sb.classList.remove("is-dragging-drawer");
+                    bd.classList.remove("is-dragging-drawer");
+                    if (edge) edge.classList.remove("is-active");
+                    sb.style.transform = "";
+                    bd.style.opacity = "";
+                };
+
+                document.addEventListener(
+                    "touchstart",
+                    (e) => {
+                        if (window.innerWidth >= 1024 || e.touches.length !== 1) return;
+                        const t = e.touches[0];
+                        const isOpen = sb.classList.contains("is-mobile-open");
+                        if (!isOpen && t.clientX <= 26) {
+                            mode = "open";
+                        } else if (isOpen && (t.clientX <= sb.offsetWidth + 24)) {
+                            mode = "close";
+                        } else {
+                            mode = null;
+                            return;
+                        }
+                        startX = t.clientX;
+                        startY = t.clientY;
+                        currentDx = 0;
+                        lockedHorizontal = false;
+                        drawerWidth = sb.offsetWidth || 280;
+                    },
+                    { passive: true },
+                );
+
+                document.addEventListener(
+                    "touchmove",
+                    (e) => {
+                        if (!mode || e.touches.length !== 1) return;
+                        const t = e.touches[0];
+                        const dx = t.clientX - startX;
+                        const dy = t.clientY - startY;
+
+                        if (!lockedHorizontal) {
+                            if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+                                mode = null;
+                                return;
+                            }
+                            if (
+                                (mode === "open" && dx > 8) ||
+                                (mode === "close" && dx < -8)
+                            ) {
+                                lockedHorizontal = true;
+                                sb.classList.add("is-dragging-drawer");
+                                bd.classList.add("is-dragging-drawer");
+                                if (mode === "open" && edge) edge.classList.add("is-active");
+                            } else {
+                                return;
+                            }
+                        }
+
+                        currentDx = dx;
+                        if (!rafId) rafId = requestAnimationFrame(applyDrawerFrame);
+                    },
+                    { passive: true },
+                );
+
+                const finishTouch = () => {
+                    if (!mode) return;
+                    const wasLocked = lockedHorizontal;
+                    const finalMode = mode;
+                    const dx = currentDx;
+                    mode = null;
+                    lockedHorizontal = false;
+                    if (rafId) {
+                        cancelAnimationFrame(rafId);
+                        rafId = 0;
+                    }
+                    resetInlineStyles();
+                    if (!wasLocked) return;
+                    if (finalMode === "open") {
+                        if (dx > 68) openMobileExplorer();
+                        else closeMobileExplorer();
+                    } else if (finalMode === "close") {
+                        if (dx < -58) closeMobileExplorer();
+                        else openMobileExplorer();
+                    }
+                };
+
+                document.addEventListener("touchend", finishTouch, { passive: true });
+                document.addEventListener("touchcancel", finishTouch, { passive: true });
+            })();
+
+            // 3. Global Grab-to-Pan Horizontal Drag Scrolling (Timetable Grid, GPA Tables, Day Strips)
+            (function initGlobalDragToScroll() {
+                let targetEl = null;
+                let startX = 0;
+                let startScrollLeft = 0;
+                let lastX = 0;
+                let velocity = 0;
+                let dragged = false;
+                let rafId = 0;
+                let inertiaId = 0;
+                let nextScrollLeft = 0;
+                let suppressNextClick = false;
+
+                document.addEventListener(
+                    "click",
+                    (e) => {
+                        if (suppressNextClick) {
+                            suppressNextClick = false;
+                            e.preventDefault();
+                            e.stopPropagation();
+                        }
+                    },
+                    true,
+                );
+
+                document.addEventListener("mousedown", (e) => {
+                    if (e.button !== 0) return;
+                    if (
+                        e.target.closest(
+                            "input, textarea, select, option, [contenteditable], .explorer-resize-handle, .week-stepper-label",
+                        )
+                    ) {
+                        return;
+                    }
+                    const container = e.target.closest(
+                        ".timetable-viewport, .ui-segment, [data-drag-scroll]",
+                    );
+                    if (!container) return;
+                    if (container.scrollWidth <= container.clientWidth + 2) return;
+
+                    if (inertiaId) {
+                        cancelAnimationFrame(inertiaId);
+                        inertiaId = 0;
+                    }
+                    targetEl = container;
+                    startX = e.clientX;
+                    lastX = e.clientX;
+                    startScrollLeft = container.scrollLeft;
+                    nextScrollLeft = startScrollLeft;
+                    velocity = 0;
+                    dragged = false;
+                });
+
+                window.addEventListener("mousemove", (e) => {
+                    if (!targetEl) return;
+                    const dx = e.clientX - startX;
+                    if (!dragged) {
+                        if (Math.abs(dx) < 6) return;
+                        dragged = true;
+                        targetEl.classList.add("is-grabbing");
+                        document.body.classList.add("is-drag-scrolling");
+                    }
+                    velocity = lastX - e.clientX;
+                    lastX = e.clientX;
+                    nextScrollLeft = startScrollLeft - dx;
+                    if (!rafId) {
+                        rafId = requestAnimationFrame(() => {
+                            rafId = 0;
+                            if (targetEl) targetEl.scrollLeft = nextScrollLeft;
+                        });
+                    }
+                    e.preventDefault();
+                });
+
+                const stopDragScroll = () => {
+                    if (!targetEl) return;
+                    const el = targetEl;
+                    const wasDragged = dragged;
+                    let v = velocity;
+                    targetEl = null;
+                    dragged = false;
+                    if (rafId) {
+                        cancelAnimationFrame(rafId);
+                        rafId = 0;
+                    }
+                    el.classList.remove("is-grabbing");
+                    document.body.classList.remove("is-drag-scrolling");
+
+                    if (wasDragged) {
+                        suppressNextClick = true;
+                        setTimeout(() => {
+                            suppressNextClick = false;
+                        }, 120);
+
+                        if (Math.abs(v) > 1.5) {
+                            const glide = () => {
+                                v *= 0.92;
+                                if (Math.abs(v) < 0.4) {
+                                    inertiaId = 0;
+                                    return;
+                                }
+                                el.scrollLeft += v;
+                                inertiaId = requestAnimationFrame(glide);
+                            };
+                            inertiaId = requestAnimationFrame(glide);
+                        }
+                    }
+                };
+
+                window.addEventListener("mouseup", stopDragScroll);
+                window.addEventListener("blur", stopDragScroll);
+            })();
+
+            // 4. Grab & Slide Week Pill Left/Right to Switch Weeks
+            (function initWeekStepperDrag() {
+                let pill = null;
+                let startX = 0;
+                let dx = 0;
+                let pointerId = null;
+
+                document.addEventListener("pointerdown", (e) => {
+                    const target = e.target.closest(".week-stepper-label");
+                    if (!target || (e.pointerType === "mouse" && e.button !== 0)) return;
+                    pill = target;
+                    startX = e.clientX;
+                    dx = 0;
+                    pointerId = e.pointerId;
+                    pill.classList.add("is-dragging");
+                    try { pill.setPointerCapture(pointerId); } catch (_) {}
+                });
+
+                document.addEventListener("pointermove", (e) => {
+                    if (!pill || e.pointerId !== pointerId) return;
+                    dx = e.clientX - startX;
+                    const clamped = Math.max(-28, Math.min(28, dx * 0.45));
+                    pill.style.transform = `translate3d(${clamped}px, 0, 0)`;
+                });
+
+                const finishWeekSlide = (e) => {
+                    if (!pill || e.pointerId !== pointerId) return;
+                    const finalDx = dx;
+                    const el = pill;
+                    pill = null;
+                    pointerId = null;
+                    el.classList.remove("is-dragging");
+                    el.style.transform = "";
+                    try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+
+                    const activeWeeks = getActiveWeeksList();
+                    if (finalDx <= -36 && appState.currentWeekIndex < activeWeeks.length - 1) {
+                        switchWeek(appState.currentWeekIndex + 1);
+                    } else if (finalDx >= 36 && appState.currentWeekIndex > 0) {
+                        switchWeek(appState.currentWeekIndex - 1);
+                    }
+                };
+
+                document.addEventListener("pointerup", finishWeekSlide);
+                document.addEventListener("pointercancel", finishWeekSlide);
+            })();
+
+            function explorerSelectTimetableWeek(semIdx, weekIdx) {
+                if (appState.activeTab !== "timetable") {
+                    switchMainTab("timetable");
+                }
+                if (semIdx !== appState.currentSemesterIndex) {
+                    appState.currentSemesterIndex = semIdx;
+                }
+                appState.currentWeekIndex = weekIdx;
+                saveTimetableToStorage();
+                renderAll();
+                closeMobileExplorer();
+            }
+
+            function explorerSelectTimetableSem(semIdx) {
+                if (appState.activeTab !== "timetable") {
+                    switchMainTab("timetable");
+                }
+                switchSemester(semIdx);
+                renderExplorerNavigation();
+            }
+
+            function explorerSelectGpaSem(yearIdx, semIdx) {
+                if (appState.activeTab !== "gpa") {
+                    switchMainTab("gpa");
+                }
+                selectGpaSemester(yearIdx, semIdx);
+                closeMobileExplorer();
+            }
+
+            function renderExplorerNavigation() {
+                const ttTree = document.getElementById("explorerTimetableTree");
+                const gpaTree = document.getElementById("explorerGpaTree");
+                const ttBadge = document.getElementById("explorerTimetableBadge");
+
+                const totalWeeks = getTotalStoredWeeksCount();
+                if (ttBadge) {
+                    ttBadge.textContent = totalWeeks > 0 ? `${totalWeeks}t` : "";
+                }
+
+                // 1. Render Timetable Explorer Tree (Semester -> Weeks)
+                if (ttTree) {
+                    if (appState.semesters.length === 0) {
+                        ttTree.innerHTML = `
+                            <div class="px-2 py-1.5 text-[11px] text-muted">
+                                Chưa có lịch · Chọn Đồng bộ SGU để tải lịch
+                            </div>
+                        `;
+                    } else {
+                        const autoPos = findCurrentSemesterAndWeekIndex(
+                            appState.semesters,
+                        );
+                        ttTree.innerHTML = appState.semesters
+                            .map((semObj, sIdx) => {
+                                const isSemActive =
+                                    sIdx === appState.currentSemesterIndex;
+                                const isTtTab =
+                                    appState.activeTab === "timetable";
+                                const wks = Array.isArray(semObj.weeks)
+                                    ? semObj.weeks
+                                    : [];
+                                const weeksHtml = isSemActive
+                                    ? `<div class="exp-tree-sub">${wks
+                                          .map((w, wIdx) => {
+                                              const isWkActive =
+                                                  isTtTab &&
+                                                  wIdx ===
+                                                      appState.currentWeekIndex;
+                                              const isRealNow =
+                                                  sIdx === autoPos.semIdx &&
+                                                  wIdx === autoPos.weekIdx;
+                                              const shortName =
+                                                  (
+                                                      w.week ||
+                                                      `Tuần ${wIdx + 1}`
+                                                  ).match(/Tuần\s*\d+/i)?.[0] ||
+                                                  `Tuần ${wIdx + 1}`;
+                                              const dateHint =
+                                                  String(w.week || "").match(
+                                                      /\d{2}\/\d{2}/,
+                                                  )?.[0] || "";
+                                              return `
+                                                  <div
+                                                      onclick="explorerSelectTimetableWeek(${sIdx}, ${wIdx})"
+                                                      class="exp-tree-row ${isWkActive ? "is-active" : ""}"
+                                                      title="${escapeHtml(w.week || shortName)}"
+                                                  >
+                                                      <span
+                                                          class="status-dot"
+                                                          style="width: 6px; height: 6px; background-color: ${isRealNow ? "var(--accent)" : isWkActive ? "var(--text-primary)" : "var(--border-strong)"};"
+                                                      ></span>
+                                                      <span class="truncate flex-1">${escapeHtml(shortName)}</span>
+                                                      ${dateHint ? `<span class="font-mono-num text-[10px] text-muted">${escapeHtml(dateHint)}</span>` : ""}
+                                                      <button
+                                                          type="button"
+                                                          onclick="deleteSingleWeek(${wIdx}, event)"
+                                                          class="exp-tree-del text-muted hover:text-primary inline-flex items-center cursor-pointer"
+                                                          title="Xóa tuần này"
+                                                          aria-label="Xóa tuần"
+                                                      >${ICONS.x}</button>
+                                                  </div>
+                                              `;
+                                          })
+                                          .join("")}</div>`
+                                    : "";
+
+                                return `
+                                    <div class="flex flex-col">
+                                        <div
+                                            onclick="explorerSelectTimetableSem(${sIdx})"
+                                            class="exp-tree-row ${isSemActive && isTtTab ? "is-active" : ""}"
+                                        >
+                                            <svg class="exp-chevron ${isSemActive ? "is-open" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="m9 18 6-6-6-6" />
+                                            </svg>
+                                            <span class="truncate flex-1">${escapeHtml(semObj.semester)}</span>
+                                            <span class="font-mono-num text-[10px] text-muted">${wks.length}t</span>
+                                        </div>
+                                        ${weeksHtml}
+                                    </div>
+                                `;
+                            })
+                            .join("");
+                    }
+                }
+
+                // 2. Render GPA Explorer Tree (Year -> Semesters)
+                if (gpaTree) {
+                    const aggs = computeAllGpaAggregates();
+                    const isGpaTab = appState.activeTab === "gpa";
+                    gpaTree.innerHTML = aggs.years
+                        .map((yObj, yIdx) => {
+                            const isYrActive = yIdx === gpaState.activeYearIdx;
+                            const yrGpa =
+                                yObj.stats.gpa4 !== null
+                                    ? yObj.stats.gpa4.toFixed(2)
+                                    : "--";
+                            const semsHtml = isYrActive
+                                ? `<div class="exp-tree-sub">${yObj.semesters
+                                      .map((sObj, sIdx) => {
+                                          const isSemActive =
+                                              isGpaTab &&
+                                              sIdx === gpaState.activeSemIdx;
+                                          const sGpa =
+                                              sObj.stats.gpa4 !== null
+                                                  ? sObj.stats.gpa4.toFixed(2)
+                                                  : "--";
+                                          return `
+                                              <div
+                                                  onclick="explorerSelectGpaSem(${yIdx}, ${sIdx})"
+                                                  class="exp-tree-row ${isSemActive ? "is-active" : ""}"
+                                              >
+                                                  <span
+                                                      class="status-dot"
+                                                      style="width: 6px; height: 6px; background-color: ${isSemActive ? "var(--accent)" : "var(--border-strong)"};"
+                                                  ></span>
+                                                  <span class="truncate flex-1">${escapeHtml(sObj.sem.name)}</span>
+                                                  <span class="font-mono-num text-[10px] text-muted">${sGpa}</span>
+                                              </div>
+                                          `;
+                                      })
+                                      .join("")}</div>`
+                                : "";
+
+                            return `
+                                <div class="flex flex-col">
+                                    <div
+                                        onclick="if (appState.activeTab !== 'gpa') switchMainTab('gpa'); selectGpaYear(${yIdx});"
+                                        class="exp-tree-row ${isYrActive && isGpaTab ? "is-active" : ""}"
+                                    >
+                                        <svg class="exp-chevron ${isYrActive ? "is-open" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m9 18 6-6-6-6" />
+                                        </svg>
+                                        <span class="truncate flex-1">Năm ${escapeHtml(yObj.year.name)}</span>
+                                        <span class="font-mono-num text-[10px] text-muted">${yrGpa}</span>
+                                    </div>
+                                    ${semsHtml}
+                                </div>
+                            `;
+                        })
+                        .join("");
+                }
+            }
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeMobileExplorer();
+                }
+            });
+
+            loadExplorerPrefs();
+            renderExplorerNavigation();
         </script>
     </body>
 </html>
