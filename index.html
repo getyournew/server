@@ -2440,6 +2440,27 @@
                             </span>
                         </button>
 
+                        <!-- Settings Modal Trigger -->
+                        <button
+                            type="button"
+                            id="btnOpenSettingsModal"
+                            onclick="openSettingsModal()"
+                            class="exp-item"
+                            title="Cài đặt, sao lưu & khôi phục dữ liệu JSON"
+                        >
+                            <svg class="ui-icon" viewBox="0 0 24 24">
+                                <line x1="4" x2="20" y1="6" y2="6" />
+                                <line x1="4" x2="20" y1="12" y2="12" />
+                                <line x1="4" x2="20" y1="18" y2="18" />
+                                <circle cx="9" cy="6" r="2" />
+                                <circle cx="15" cy="12" r="2" />
+                                <circle cx="11" cy="18" r="2" />
+                            </svg>
+                            <span class="exp-hide-collapsed truncate"
+                                >Cài đặt</span
+                            >
+                        </button>
+
                         <!-- Single Primary CTA: Live Sync SGU -->
                         <button
                             type="button"
@@ -3247,6 +3268,202 @@
                         class="w-5 h-5 rounded-[4px] cursor-pointer bg-transparent border-0 p-0"
                     />
                 </label>
+            </div>
+        </div>
+
+        <!-- =========================================================================
+             MODAL: SYSTEM SETTINGS & FULL JSON BACKUP / RESTORE
+             ========================================================================= -->
+        <div
+            id="settingsModal"
+            class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-5 overflow-y-auto"
+            style="background-color: rgba(17, 18, 20, 0.56)"
+            onclick="if (event.target === this) closeSettingsModal();"
+        >
+            <div
+                class="ui-modal w-full p-4 sm:p-6 flex flex-col gap-5 my-auto"
+                style="width: min(760px, calc(100vw - 20px)); max-width: 760px;"
+            >
+                <!-- Header -->
+                <div
+                    class="flex items-start justify-between gap-4 pb-4"
+                    style="border-bottom: 1px solid var(--border-hairline)"
+                >
+                    <div class="flex flex-col gap-1 min-w-0">
+                        <h2 class="text-[16px] font-semibold text-primary">
+                            Cài đặt & Dữ liệu
+                        </h2>
+                        <p class="text-[13px] text-secondary">
+                            Tùy chỉnh giao diện, thang điểm và sao lưu hoặc khôi phục toàn bộ dữ liệu ứng dụng qua tệp JSON.
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="closeSettingsModal()"
+                        class="ui-btn ui-btn-icon-sm ui-btn-ghost shrink-0"
+                        aria-label="Đóng cài đặt"
+                    >
+                        <svg class="ui-icon" viewBox="0 0 24 24">
+                            <path d="M18 6 6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Section 1: Full JSON Backup & Restore -->
+                <section
+                    class="p-4 rounded-[12px] flex flex-col gap-3"
+                    style="background-color: var(--bg-subtle); border: 1px solid var(--border-hairline);"
+                >
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-col gap-0.5">
+                            <h3 class="text-[13px] font-semibold text-primary">
+                                Sao lưu & khôi phục toàn bộ dữ liệu (JSON)
+                            </h3>
+                            <p
+                                id="settingsStorageSummary"
+                                class="text-[12px] text-muted font-mono-num"
+                            >
+                                Đang tính dung lượng lưu cục bộ...
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button
+                            type="button"
+                            onclick="exportFullAppBackupJson()"
+                            class="ui-btn ui-btn-primary"
+                        >
+                            <svg class="ui-icon" viewBox="0 0 24 24">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" x2="12" y1="15" y2="3" />
+                            </svg>
+                            <span>Xuất toàn bộ JSON</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="document.getElementById('fullBackupImportInput').click()"
+                            class="ui-btn"
+                        >
+                            <svg class="ui-icon" viewBox="0 0 24 24">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" x2="12" y1="3" y2="15" />
+                            </svg>
+                            <span>Nhập toàn bộ JSON</span>
+                        </button>
+
+                        <input
+                            type="file"
+                            id="fullBackupImportInput"
+                            accept=".json,application/json"
+                            class="hidden"
+                            onchange="handleFullBackupImportFile(this)"
+                        />
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <label class="inline-flex items-center gap-2 text-[12px] text-secondary cursor-pointer">
+                            <input
+                                type="checkbox"
+                                id="settingsIncludeWallpaper"
+                                checked
+                                class="rounded cursor-pointer"
+                                style="accent-color: var(--accent)"
+                            />
+                            <span>Bao gồm ảnh nền tùy chỉnh khi xuất</span>
+                        </label>
+                        <span class="text-[11px] text-muted">
+                            Mật khẩu đăng nhập SGU không được xuất vào tệp JSON
+                        </span>
+                    </div>
+                </section>
+
+                <!-- Section 2: Appearance & Layout -->
+                <section class="flex flex-col gap-3">
+                    <h3 class="text-[13px] font-semibold text-primary">
+                        Giao diện & Bố cục
+                    </h3>
+
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[12px] text-secondary">Chế độ nền</span>
+                        <div id="settingsThemeGroup" class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" data-settings-theme="light" onclick="setThemeMode('light'); refreshSettingsModalUi();" class="ui-btn ui-btn-sm">Sáng</button>
+                            <button type="button" data-settings-theme="warm" onclick="setThemeMode('warm'); refreshSettingsModalUi();" class="ui-btn ui-btn-sm">Ấm</button>
+                            <button type="button" data-settings-theme="dark" onclick="setThemeMode('dark'); refreshSettingsModalUi();" class="ui-btn ui-btn-sm">Tối</button>
+                            <button type="button" data-settings-theme="glass-light" onclick="setThemeMode('glass-light'); refreshSettingsModalUi();" class="ui-btn ui-btn-sm">Kính sáng</button>
+                            <button type="button" data-settings-theme="glass-dark" onclick="setThemeMode('glass-dark'); refreshSettingsModalUi();" class="ui-btn ui-btn-sm">Kính tối</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div class="flex flex-col gap-1.5">
+                            <span class="text-[12px] text-secondary">Thang điểm GPA mặc định</span>
+                            <div class="ui-segment w-fit">
+                                <button
+                                    type="button"
+                                    id="settingsScale8Btn"
+                                    onclick="setGpaScaleMode('8tier'); refreshSettingsModalUi();"
+                                    class="ui-segment-btn"
+                                >
+                                    8 bậc (B+, C+)
+                                </button>
+                                <button
+                                    type="button"
+                                    id="settingsScale5Btn"
+                                    onclick="setGpaScaleMode('5tier'); refreshSettingsModalUi();"
+                                    class="ui-segment-btn"
+                                >
+                                    5 bậc (A–F)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <span class="text-[12px] text-secondary">Thanh Explorer & hiển thị</span>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button
+                                    type="button"
+                                    onclick="explorerState.collapsed = false; document.documentElement.classList.remove('explorer-collapsed'); applyExplorerWidth(264); saveExplorerPrefs(); showToast('Đã đặt lại độ rộng Explorer về 264px');"
+                                    class="ui-btn ui-btn-sm"
+                                >
+                                    Đặt lại Explorer (264px)
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="closeSettingsModal(); toggleColorPopover(event);"
+                                    class="ui-btn ui-btn-sm"
+                                >
+                                    Màu nhấn & độ mờ kính
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Maintenance / Reset -->
+                <section
+                    class="flex flex-wrap items-center justify-between gap-2 pt-4"
+                    style="border-top: 1px solid var(--border-hairline)"
+                >
+                    <button
+                        type="button"
+                        onclick="resetAppearanceSettings()"
+                        class="ui-btn ui-btn-sm"
+                    >
+                        Đặt lại cài đặt giao diện
+                    </button>
+                    <button
+                        type="button"
+                        id="btnSettingsClearAll"
+                        onclick="clearAllLocalDataFromSettings()"
+                        class="ui-btn ui-btn-sm ui-btn-danger"
+                    >
+                        Xóa toàn bộ dữ liệu cục bộ
+                    </button>
+                </section>
             </div>
         </div>
 
@@ -11985,9 +12202,298 @@
                 }
             }
 
+            // =========================================================================
+            // SETTINGS MODAL & FULL APP JSON EXPORT / IMPORT
+            // =========================================================================
+            function refreshSettingsModalUi() {
+                const summaryEl = document.getElementById("settingsStorageSummary");
+                if (summaryEl) {
+                    const totalSem = appState.semesters.length;
+                    const totalWks = getTotalStoredWeeksCount();
+                    let totalGpaCourses = 0;
+                    if (Array.isArray(gpaState.years)) {
+                        gpaState.years.forEach((y) =>
+                            (y.semesters || []).forEach((s) => {
+                                totalGpaCourses += (s.courses || []).length;
+                            }),
+                        );
+                    }
+                    let approxBytes = 0;
+                    [
+                        STORAGE_KEY,
+                        GPA_STORAGE_KEY,
+                        GLASS_PREFS_KEY,
+                        EXPLORER_PREFS_KEY,
+                        BG_STORAGE_KEY,
+                    ].forEach((k) => {
+                        try {
+                            const v = localStorage.getItem(k);
+                            if (v) approxBytes += v.length;
+                        } catch (_) {}
+                    });
+                    const kb = (approxBytes / 1024).toFixed(1);
+                    summaryEl.textContent = `Đang lưu: ${totalSem} học kỳ · ${totalWks} tuần · ${totalGpaCourses} học phần GPA · ~${kb} KB`;
+                }
+
+                document
+                    .querySelectorAll("[data-settings-theme]")
+                    .forEach((btn) => {
+                        const isCur =
+                            btn.getAttribute("data-settings-theme") ===
+                            appState.theme;
+                        btn.style.borderColor = isCur ? "var(--accent)" : "";
+                        btn.style.backgroundColor = isCur
+                            ? "rgba(var(--accent-rgb), 0.1)"
+                            : "";
+                        btn.style.color = isCur ? "var(--accent)" : "";
+                    });
+
+                const s8 = document.getElementById("settingsScale8Btn");
+                const s5 = document.getElementById("settingsScale5Btn");
+                if (s8) s8.classList.toggle("is-active", gpaState.scaleMode === "8tier");
+                if (s5) s5.classList.toggle("is-active", gpaState.scaleMode === "5tier");
+            }
+
+            function openSettingsModal() {
+                closeMobileExplorer();
+                refreshSettingsModalUi();
+                const modal = document.getElementById("settingsModal");
+                if (!modal) return;
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            }
+
+            function closeSettingsModal() {
+                const modal = document.getElementById("settingsModal");
+                if (!modal) return;
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+
+            function exportFullAppBackupJson() {
+                try {
+                    const includeWp = Boolean(
+                        document.getElementById("settingsIncludeWallpaper")?.checked,
+                    );
+                    const safeReadJson = (key) => {
+                        try {
+                            const raw = localStorage.getItem(key);
+                            return raw ? JSON.parse(raw) : null;
+                        } catch (_) {
+                            return null;
+                        }
+                    };
+
+                    saveToStorage();
+                    saveGpaToStorage();
+                    saveGlassPrefs();
+                    saveExplorerPrefs();
+
+                    const bundle = {
+                        meta: {
+                            app: "SGU-TKB-GPA",
+                            schemaVersion: 2,
+                            appVersion: typeof APP_VERSION !== "undefined" ? APP_VERSION : "V1.4.0",
+                            exportedAt: new Date().toISOString(),
+                        },
+                        timetable: safeReadJson(STORAGE_KEY) || {
+                            semesters: appState.semesters,
+                            studentName: appState.studentName,
+                            currentSemesterIndex: appState.currentSemesterIndex,
+                            currentWeekIndex: appState.currentWeekIndex,
+                            theme: appState.theme,
+                            accent: appState.accent,
+                            zoomScale: appState.zoomScale,
+                        },
+                        gpa: safeReadJson(GPA_STORAGE_KEY) || gpaState,
+                        glassPrefs: safeReadJson(GLASS_PREFS_KEY) || glassPrefs,
+                        explorer: safeReadJson(EXPLORER_PREFS_KEY) || explorerState,
+                        endpoint: localStorage.getItem(ENDPOINT_STORAGE_KEY) || "",
+                        wallpaper: includeWp
+                            ? localStorage.getItem(BG_STORAGE_KEY) || ""
+                            : "",
+                    };
+
+                    const blob = new Blob([JSON.stringify(bundle, null, 2)], {
+                        type: "application/json;charset=utf-8",
+                    });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    const stamp = new Date().toISOString().slice(0, 10);
+                    a.href = url;
+                    a.download = `sgu-full-backup-${stamp}.json`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    showToast("Đã xuất tệp JSON sao lưu toàn bộ dữ liệu");
+                } catch (err) {
+                    console.error(err);
+                    showToast("Không thể xuất tệp JSON sao lưu", "error");
+                }
+            }
+
+            function handleFullBackupImportFile(inputEl) {
+                const file = inputEl?.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    try {
+                        const parsed = JSON.parse(String(reader.result || ""));
+                        if (!parsed || typeof parsed !== "object") {
+                            throw new Error("Cấu trúc JSON không hợp lệ");
+                        }
+
+                        // Support both full app backup and legacy GPA-only JSON
+                        if (
+                            !parsed.timetable &&
+                            !parsed.gpa &&
+                            Array.isArray(parsed.years)
+                        ) {
+                            localStorage.setItem(
+                                GPA_STORAGE_KEY,
+                                JSON.stringify(parsed),
+                            );
+                            loadGpaFromStorage();
+                            renderGpaAll();
+                            renderExplorerNavigation();
+                            refreshSettingsModalUi();
+                            showToast("Đã nhập dữ liệu GPA từ tệp JSON");
+                            return;
+                        }
+
+                        let restoredParts = [];
+                        if (parsed.timetable && typeof parsed.timetable === "object") {
+                            localStorage.setItem(
+                                STORAGE_KEY,
+                                JSON.stringify(parsed.timetable),
+                            );
+                            restoredParts.push("Thời khóa biểu");
+                        }
+                        if (parsed.gpa && typeof parsed.gpa === "object") {
+                            localStorage.setItem(
+                                GPA_STORAGE_KEY,
+                                JSON.stringify(parsed.gpa),
+                            );
+                            restoredParts.push("GPA");
+                        }
+                        if (parsed.glassPrefs && typeof parsed.glassPrefs === "object") {
+                            localStorage.setItem(
+                                GLASS_PREFS_KEY,
+                                JSON.stringify(parsed.glassPrefs),
+                            );
+                            restoredParts.push("Liquid Glass");
+                        }
+                        if (parsed.explorer && typeof parsed.explorer === "object") {
+                            localStorage.setItem(
+                                EXPLORER_PREFS_KEY,
+                                JSON.stringify(parsed.explorer),
+                            );
+                        }
+                        if (typeof parsed.endpoint === "string" && parsed.endpoint.trim()) {
+                            localStorage.setItem(
+                                ENDPOINT_STORAGE_KEY,
+                                parsed.endpoint.trim(),
+                            );
+                        }
+                        if (typeof parsed.wallpaper === "string" && parsed.wallpaper.startsWith("data:image/")) {
+                            try {
+                                localStorage.setItem(BG_STORAGE_KEY, parsed.wallpaper);
+                                if (typeof _cachedSavedWallpaper !== "undefined") {
+                                    _cachedSavedWallpaper = parsed.wallpaper;
+                                }
+                            } catch (_) {}
+                        }
+
+                        if (restoredParts.length === 0) {
+                            throw new Error("Tệp JSON không chứa dữ liệu TKB hoặc GPA hợp lệ");
+                        }
+
+                        loadFromStorage();
+                        loadGpaFromStorage();
+                        loadGlassPrefs();
+                        loadExplorerPrefs();
+                        applyThemeAndPalette(false);
+                        ensureWallpaperForCurrentTheme();
+                        renderAll();
+                        renderGpaAll();
+                        renderExplorerNavigation();
+                        refreshSettingsModalUi();
+                        showToast(`Đã khôi phục: ${restoredParts.join(", ")}`);
+                    } catch (err) {
+                        console.error(err);
+                        showToast(
+                            err?.message || "Tệp JSON không hợp lệ",
+                            "error",
+                        );
+                    } finally {
+                        if (inputEl) inputEl.value = "";
+                    }
+                };
+                reader.readAsText(file);
+            }
+
+            function resetAppearanceSettings() {
+                appState.theme = "light";
+                explorerState.collapsed = false;
+                explorerState.width = 264;
+                document.documentElement.classList.remove("explorer-collapsed");
+                applyExplorerWidth(264);
+                saveExplorerPrefs();
+                try {
+                    localStorage.removeItem(GLASS_PREFS_KEY);
+                    localStorage.removeItem(BG_STORAGE_KEY);
+                    if (typeof _cachedSavedWallpaper !== "undefined") {
+                        _cachedSavedWallpaper = null;
+                    }
+                } catch (_) {}
+                loadGlassPrefs();
+                applyThemeAndPalette(true);
+                ensureWallpaperForCurrentTheme();
+                refreshSettingsModalUi();
+                showToast("Đã đặt lại cài đặt giao diện về mặc định");
+            }
+
+            let _clearAllArmedTimer = 0;
+            function clearAllLocalDataFromSettings() {
+                const btn = document.getElementById("btnSettingsClearAll");
+                if (!_clearAllArmedTimer) {
+                    if (btn) btn.textContent = "Bấm lần nữa để xác nhận xóa";
+                    showToast("Bấm thêm lần nữa trong 4 giây để xác nhận xóa toàn bộ dữ liệu");
+                    _clearAllArmedTimer = setTimeout(() => {
+                        _clearAllArmedTimer = 0;
+                        if (btn) btn.textContent = "Xóa toàn bộ dữ liệu cục bộ";
+                    }, 4000);
+                    return;
+                }
+                clearTimeout(_clearAllArmedTimer);
+                _clearAllArmedTimer = 0;
+                if (btn) btn.textContent = "Xóa toàn bộ dữ liệu cục bộ";
+                try {
+                    localStorage.removeItem(STORAGE_KEY);
+                    localStorage.removeItem(LEGACY_STORAGE_KEY_V3);
+                    localStorage.removeItem(GPA_STORAGE_KEY);
+                } catch (_) {}
+                appState.semesters = [];
+                appState.studentName = "";
+                appState.currentSemesterIndex = 0;
+                appState.currentWeekIndex = 0;
+                appState.selectedCourseIds.clear();
+                appState.lastWeekNavHtml = "";
+                appState.lastHeroHtml = "";
+                appState.lastGridHtml = "";
+                loadGpaFromStorage();
+                renderAll();
+                renderGpaAll();
+                renderExplorerNavigation();
+                refreshSettingsModalUi();
+                showToast("Đã xóa toàn bộ dữ liệu cục bộ");
+            }
+
             document.addEventListener("keydown", (e) => {
                 if (e.key === "Escape") {
                     closeMobileExplorer();
+                    closeSettingsModal();
                 }
             });
 
