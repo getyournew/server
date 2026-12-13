@@ -727,6 +727,48 @@
                 border-left-color: rgb(var(--cat-rgb, var(--accent-rgb)));
             }
 
+            .gpa-template-bar {
+                background-color: var(--bg-subtle);
+                border: 1px solid var(--border-hairline);
+                border-radius: 12px;
+                padding: 12px 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .gpa-template-col-row {
+                display: grid;
+                grid-template-columns: minmax(120px, 1fr) 128px 32px;
+                gap: 8px;
+                align-items: center;
+            }
+
+            .gpa-template-chip {
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+                padding: 3px 8px;
+                border-radius: 6px;
+                background-color: var(--bg-surface);
+                border: 1px solid var(--border-hairline);
+                font-size: 11px;
+                color: var(--text-secondary);
+                white-space: nowrap;
+            }
+
+            .gpa-period-pill {
+                display: inline-flex;
+                align-items: center;
+                padding: 2px 7px;
+                border-radius: 6px;
+                background-color: var(--bg-subtle);
+                border: 1px solid var(--border-hairline);
+                font-size: 11px;
+                color: var(--text-secondary);
+                white-space: nowrap;
+            }
+
             .gpa-comp-grid {
                 display: grid;
                 grid-template-columns: minmax(140px, 1fr) 128px 116px 88px 32px;
@@ -1020,8 +1062,10 @@
                 html[data-theme="glass-light"] .explorer-sidebar,
                 html[data-theme="glass-light"] .gpa-stat-card,
                 html[data-theme="glass-light"] .gpa-course-card {
-                    backdrop-filter: blur(var(--glass-blur-eff, 14px)) saturate(145%) brightness(1.03);
-                    -webkit-backdrop-filter: blur(var(--glass-blur-eff, 14px)) saturate(145%) brightness(1.03);
+                    backdrop-filter: blur(var(--glass-blur-eff, 14px))
+                        saturate(145%) brightness(1.03);
+                    -webkit-backdrop-filter: blur(var(--glass-blur-eff, 14px))
+                        saturate(145%) brightness(1.03);
                 }
             }
 
@@ -1035,7 +1079,8 @@
                 border-right-color: rgba(255, 255, 255, 0.72);
             }
 
-            html[data-theme="glass-light"] .ui-btn:not(.ui-btn-primary):not(.ui-btn-ghost) {
+            html[data-theme="glass-light"]
+                .ui-btn:not(.ui-btn-primary):not(.ui-btn-ghost) {
                 background-color: rgba(255, 255, 255, 0.36);
                 border-color: rgba(255, 255, 255, 0.72);
                 box-shadow:
@@ -1043,7 +1088,8 @@
                     0 2px 8px -2px rgba(15, 35, 72, 0.08);
             }
 
-            html[data-theme="glass-light"] .ui-btn:not(.ui-btn-primary):not(.ui-btn-ghost):hover {
+            html[data-theme="glass-light"]
+                .ui-btn:not(.ui-btn-primary):not(.ui-btn-ghost):hover {
                 background-color: rgba(255, 255, 255, 0.56);
                 border-color: rgba(255, 255, 255, 0.92);
             }
@@ -1141,7 +1187,8 @@
                 html[data-theme^="glass-"] .tomorrow-mini-card,
                 html[data-theme^="glass-"] .grid-sticky-col,
                 html[data-theme^="glass-"] .ui-segment,
-                html[data-theme^="glass-"] .ui-btn:not(.ui-btn-primary):not(.ui-btn-ghost) {
+                html[data-theme^="glass-"]
+                    .ui-btn:not(.ui-btn-primary):not(.ui-btn-ghost) {
                     backdrop-filter: blur(var(--glass-blur-eff, 14px));
                     -webkit-backdrop-filter: blur(var(--glass-blur-eff, 14px));
                 }
@@ -1150,11 +1197,17 @@
             /* Mobile GPU optimization: capped single-depth blur + viewport culling + scroll-fling throttling */
             @media (hover: none), (pointer: coarse), (max-width: 1023px) {
                 html[data-theme^="glass-"] {
-                    --glass-blur-eff: min(calc(var(--glass-blur, 14px) * 0.72), 18px);
+                    --glass-blur-eff: min(
+                        calc(var(--glass-blur, 14px) * 0.72),
+                        18px
+                    );
                 }
 
                 html[data-theme^="glass-"].is-fast-scrolling {
-                    --glass-blur-eff: min(calc(var(--glass-blur, 14px) * 0.34), 8px);
+                    --glass-blur-eff: min(
+                        calc(var(--glass-blur, 14px) * 0.34),
+                        8px
+                    );
                 }
 
                 html[data-theme^="glass-"].is-fast-scrolling .ui-panel,
@@ -1167,7 +1220,8 @@
                 html[data-theme^="glass-"] .tomorrow-mini-card,
                 html[data-theme^="glass-"] .grid-sticky-col,
                 html[data-theme^="glass-"] .ui-segment,
-                html[data-theme^="glass-"] .ui-btn:not(.ui-btn-primary):not(.ui-btn-ghost) {
+                html[data-theme^="glass-"]
+                    .ui-btn:not(.ui-btn-primary):not(.ui-btn-ghost) {
                     backdrop-filter: none !important;
                     -webkit-backdrop-filter: none !important;
                 }
@@ -2012,7 +2066,8 @@
                 }
 
                 .workspace-main {
-                    padding: 10px 10px calc(20px + env(safe-area-inset-bottom, 0px));
+                    padding: 10px 10px
+                        calc(20px + env(safe-area-inset-bottom, 0px));
                 }
 
                 .workspace-topbar {
@@ -2360,8 +2415,6 @@
                 }
             }
         </style>
-
-
     </head>
     <body class="antialiased">
         <!-- Lớp hình nền tùy chỉnh cho chế độ Liquid Glass -->
@@ -2419,7 +2472,7 @@
                                     "
                                     title="Phiên bản ứng dụng"
                                 >
-                                    V1.4.0
+                                    V1.4.1
                                 </span>
                             </div>
                             <span
@@ -2505,7 +2558,16 @@
                                 title="Xổ ra / thu gọn danh sách học kỳ"
                                 aria-label="Xổ ra hoặc thu gọn danh sách học kỳ"
                             >
-                                <svg id="expChevronTt" class="exp-chevron is-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <svg
+                                    id="expChevronTt"
+                                    class="exp-chevron is-open"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.75"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
                                     <path d="m9 18 6-6-6-6" />
                                 </svg>
                             </span>
@@ -2546,7 +2608,16 @@
                                 title="Xổ ra / thu gọn danh sách năm học"
                                 aria-label="Xổ ra hoặc thu gọn danh sách năm học"
                             >
-                                <svg id="expChevronGpa" class="exp-chevron is-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <svg
+                                    id="expChevronGpa"
+                                    class="exp-chevron is-open"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.75"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
                                     <path d="m9 18 6-6-6-6" />
                                 </svg>
                             </span>
@@ -2567,7 +2638,10 @@
                         <!-- Today Shortcut -->
                         <button
                             type="button"
-                            onclick="goToToday(); closeMobileExplorer();"
+                            onclick="
+                                goToToday();
+                                closeMobileExplorer();
+                            "
                             class="exp-item"
                             title="Đi tới Hôm nay"
                         >
@@ -2655,7 +2729,10 @@
                         <!-- Single Primary CTA: Live Sync SGU -->
                         <button
                             type="button"
-                            onclick="openLiveSyncModal(); closeMobileExplorer();"
+                            onclick="
+                                openLiveSyncModal();
+                                closeMobileExplorer();
+                            "
                             class="exp-item is-primary-action"
                             title="Đồng bộ dữ liệu từ cổng đào tạo SGU"
                         >
@@ -2829,6 +2906,23 @@
                                 </button>
                                 <button
                                     type="button"
+                                    onclick="openGpaImportFromTkbModal(true)"
+                                    class="ui-btn ui-btn-sm"
+                                    title="Xuất danh sách môn học kỳ này sang bảng GPA và tự tính tín chỉ (15 tiết = 1 TC)"
+                                >
+                                    <svg
+                                        class="ui-icon text-secondary"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path d="M12 3v12m0 0-4-4m4 4 4-4" />
+                                        <path
+                                            d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+                                        />
+                                    </svg>
+                                    <span>Xuất sang GPA</span>
+                                </button>
+                                <button
+                                    type="button"
                                     onclick="openSummaryModal()"
                                     class="ui-btn ui-btn-sm"
                                 >
@@ -2955,187 +3049,227 @@
                         </div>
                     </header>
 
-            <!-- =======================================================================
+                    <!-- =======================================================================
                  TAB 1: TIMETABLE WORKSPACE
                  ======================================================================= -->
-            <div id="timetableTabPanel" class="flex flex-col gap-4">
-                <!-- =======================================================================
+                    <div id="timetableTabPanel" class="flex flex-col gap-4">
+                        <!-- =======================================================================
                  2. SEMESTER & WEEK NAVIGATOR
                  ======================================================================= -->
-                <section
-                    id="weekNavigatorBar"
-                    class="ui-panel px-4 sm:px-5 py-3"
-                ></section>
+                        <section
+                            id="weekNavigatorBar"
+                            class="ui-panel px-4 sm:px-5 py-3"
+                        ></section>
 
-                <!-- =======================================================================
+                        <!-- =======================================================================
                  3. TODAY & TOMORROW LECTURE BRIEF (MOMENT 2)
                  ======================================================================= -->
-                <section
-                    id="todayHeroSpotlight"
-                    class="hidden ui-panel p-4 sm:p-5"
-                ></section>
+                        <section
+                            id="todayHeroSpotlight"
+                            class="hidden ui-panel p-4 sm:p-5"
+                        ></section>
 
-                <!-- =======================================================================
+                        <!-- =======================================================================
                  4. 14x7 ACADEMIC TIMETABLE GRID (MOMENT 1)
                  ======================================================================= -->
-                <section id="timetableShell" class="ui-panel overflow-hidden">
-                    <div
-                        id="timetableEmptyState"
-                        class="px-6 py-12 sm:py-16 flex flex-col items-center justify-center text-center gap-4"
-                    >
-                        <div
-                            class="w-12 h-12 rounded-[12px] flex items-center justify-center"
-                            style="
-                                background-color: var(--bg-subtle);
-                                border: 1px solid var(--border-hairline);
-                                color: var(--text-secondary);
-                            "
-                            aria-hidden="true"
+                        <section
+                            id="timetableShell"
+                            class="ui-panel overflow-hidden"
                         >
-                            <svg class="ui-icon w-6 h-6" viewBox="0 0 24 24">
-                                <rect
-                                    x="3"
-                                    y="4"
-                                    width="18"
-                                    height="18"
-                                    rx="2"
-                                />
-                                <path d="M16 2v4M8 2v4M3 10h18" />
-                            </svg>
-                        </div>
-                        <div class="flex flex-col gap-1 max-w-md">
-                            <h2 class="text-[16px] font-semibold text-primary">
-                                Chưa có dữ liệu thời khóa biểu trên thiết bị này
-                            </h2>
-                            <p
-                                class="text-[13px] text-secondary leading-relaxed"
+                            <div
+                                id="timetableEmptyState"
+                                class="px-6 py-12 sm:py-16 flex flex-col items-center justify-center text-center gap-4"
                             >
-                                Mở Đồng bộ SGU và đăng nhập bằng tài khoản cổng
-                                đào tạo để tải toàn bộ học kỳ về lưu cục bộ trên
-                                trình duyệt.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap items-center justify-center gap-2">
-                            <button
-                                type="button"
-                                onclick="openLiveSyncModal()"
-                                class="ui-btn ui-btn-primary"
+                                <div
+                                    class="w-12 h-12 rounded-[12px] flex items-center justify-center"
+                                    style="
+                                        background-color: var(--bg-subtle);
+                                        border: 1px solid var(--border-hairline);
+                                        color: var(--text-secondary);
+                                    "
+                                    aria-hidden="true"
+                                >
+                                    <svg
+                                        class="ui-icon w-6 h-6"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <rect
+                                            x="3"
+                                            y="4"
+                                            width="18"
+                                            height="18"
+                                            rx="2"
+                                        />
+                                        <path d="M16 2v4M8 2v4M3 10h18" />
+                                    </svg>
+                                </div>
+                                <div class="flex flex-col gap-1 max-w-md">
+                                    <h2
+                                        class="text-[16px] font-semibold text-primary"
+                                    >
+                                        Chưa có dữ liệu thời khóa biểu trên
+                                        thiết bị này
+                                    </h2>
+                                    <p
+                                        class="text-[13px] text-secondary leading-relaxed"
+                                    >
+                                        Mở Đồng bộ SGU và đăng nhập bằng tài
+                                        khoản cổng đào tạo để tải toàn bộ học kỳ
+                                        về lưu cục bộ trên trình duyệt.
+                                    </p>
+                                </div>
+                                <div
+                                    class="flex flex-wrap items-center justify-center gap-2"
+                                >
+                                    <button
+                                        type="button"
+                                        onclick="openLiveSyncModal()"
+                                        class="ui-btn ui-btn-primary"
+                                    >
+                                        <svg
+                                            class="ui-icon"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
+                                            />
+                                            <path d="M3 3v5h5" />
+                                            <path
+                                                d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"
+                                            />
+                                            <path d="M16 16h5v5" />
+                                        </svg>
+                                        <span>Đồng bộ SGU ngay</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div
+                                id="timetableGridWrapper"
+                                class="hidden timetable-viewport"
                             >
-                                <svg class="ui-icon" viewBox="0 0 24 24">
-                                    <path
-                                        d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
-                                    />
-                                    <path d="M3 3v5h5" />
-                                    <path
-                                        d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"
-                                    />
-                                    <path d="M16 16h5v5" />
-                                </svg>
-                                <span>Đồng bộ SGU ngay</span>
-                            </button>
-                        </div>
+                                <div
+                                    id="timetableGrid"
+                                    class="sgu-grid text-[12px]"
+                                ></div>
+                            </div>
+                        </section>
                     </div>
 
-                    <div
-                        id="timetableGridWrapper"
-                        class="hidden timetable-viewport"
-                    >
-                        <div
-                            id="timetableGrid"
-                            class="sgu-grid text-[12px]"
-                        ></div>
-                    </div>
-                </section>
-            </div>
-
-            <!-- =======================================================================
+                    <!-- =======================================================================
                  TAB 2: GPA & GRADEBOOK WORKSPACE (THANG 4 <-> THANG 10, HE SO 0..1)
                  ======================================================================= -->
-            <div id="gpaTabPanel" class="hidden flex-col gap-4">
-                <!-- 1. Overview KPI Stat Cards -->
-                <section
-                    id="gpaOverviewCards"
-                    class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
-                ></section>
+                    <div id="gpaTabPanel" class="hidden flex-col gap-4">
+                        <!-- 1. Overview KPI Stat Cards -->
+                        <section
+                            id="gpaOverviewCards"
+                            class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
+                        ></section>
 
-                <!-- 2. Collapsible 10 <-> 4 Scale Conversion Reference Table -->
-                <section
-                    id="gpaScaleRefBox"
-                    class="hidden ui-panel p-4 sm:p-5 flex-col gap-3"
-                ></section>
+                        <!-- 2. Collapsible 10 <-> 4 Scale Conversion Reference Table -->
+                        <section
+                            id="gpaScaleRefBox"
+                            class="hidden ui-panel p-4 sm:p-5 flex-col gap-3"
+                        ></section>
 
-                <!-- 3. Academic Year & Semester Navigator -->
-                <section
-                    id="gpaPeriodNavigator"
-                    class="ui-panel px-4 sm:px-5 py-4"
-                ></section>
+                        <!-- 3. Academic Year & Semester Navigator -->
+                        <section
+                            id="gpaPeriodNavigator"
+                            class="ui-panel px-4 sm:px-5 py-4"
+                        ></section>
 
-                <!-- 4. Active Semester Courses & Custom Weighted Grade Columns -->
-                <section class="ui-panel p-4 sm:p-5 flex flex-col gap-4">
-                    <div
-                        class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-3"
-                        style="border-bottom: 1px solid var(--border-hairline)"
-                    >
-                        <div class="flex flex-col gap-1">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <h2
-                                    id="gpaActiveSemTitle"
-                                    class="text-[16px] font-semibold text-primary"
+                        <!-- 4. Active Semester Courses & Custom Weighted Grade Columns -->
+                        <section
+                            class="ui-panel p-4 sm:p-5 flex flex-col gap-4"
+                        >
+                            <div
+                                class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-3"
+                                style="
+                                    border-bottom: 1px solid
+                                        var(--border-hairline);
+                                "
+                            >
+                                <div class="flex flex-col gap-1">
+                                    <div
+                                        class="flex flex-wrap items-center gap-2"
+                                    >
+                                        <h2
+                                            id="gpaActiveSemTitle"
+                                            class="text-[16px] font-semibold text-primary"
+                                        >
+                                            Bảng điểm học kỳ
+                                        </h2>
+                                        <span
+                                            id="gpaActiveSemStats"
+                                            class="font-mono-num text-[12px] text-secondary"
+                                        ></span>
+                                    </div>
+                                    <p class="text-[12px] text-secondary">
+                                        Khung cột điểm cố định tùy chỉnh · Tự
+                                        tính tín chỉ từ thời khóa biểu (15 tiết
+                                        = 1 TC).
+                                    </p>
+                                </div>
+
+                                <div
+                                    class="gpa-header-actions flex flex-wrap items-center gap-2"
                                 >
-                                    Bảng điểm học kỳ
-                                </h2>
-                                <span
-                                    id="gpaActiveSemStats"
-                                    class="font-mono-num text-[12px] text-secondary"
-                                ></span>
+                                    <button
+                                        type="button"
+                                        onclick="
+                                            openGpaImportFromTkbModal(false)
+                                        "
+                                        class="ui-btn ui-btn-sm"
+                                        title="Xuất danh sách môn từ thời khóa biểu và tự tính tín chỉ (15 tiết = 1 TC)"
+                                    >
+                                        <svg
+                                            class="ui-icon text-secondary"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                d="M12 3v12m0 0-4-4m4 4 4-4"
+                                            />
+                                            <path
+                                                d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+                                            />
+                                        </svg>
+                                        <span>Xuất môn từ TKB</span>
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onclick="addGpaCourse()"
+                                        class="ui-btn ui-btn-sm ui-btn-primary"
+                                    >
+                                        <svg
+                                            class="ui-icon"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path d="M12 5v14M5 12h14" />
+                                        </svg>
+                                        <span>Thêm theo khung</span>
+                                    </button>
+                                </div>
                             </div>
-                            <p class="text-[12px] text-secondary">
-                                Tùy chỉnh cột điểm và hệ số từ 0 đến 1 cho từng
-                                học phần (ví dụ 0.4 và 0.6 hoặc 0.5 và 0.5).
-                            </p>
-                        </div>
 
-                        <div class="gpa-header-actions flex flex-wrap items-center gap-2">
-                            <button
-                                type="button"
-                                onclick="openGpaImportFromTkbModal()"
-                                class="ui-btn ui-btn-sm"
-                                title="Lấy danh sách môn học từ thời khóa biểu đã đồng bộ"
-                            >
-                                <svg
-                                    class="ui-icon text-secondary"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path d="M12 3v12m0 0-4-4m4 4 4-4" />
-                                    <path
-                                        d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
-                                    />
-                                </svg>
-                                <span>Nhập môn từ TKB</span>
-                            </button>
+                            <!-- Fixed Customizable GPA Column Template Bar -->
+                            <div
+                                id="gpaTemplateBar"
+                                class="gpa-template-bar"
+                            ></div>
 
-                            <button
-                                type="button"
-                                onclick="addGpaCourse()"
-                                class="ui-btn ui-btn-sm ui-btn-primary"
-                            >
-                                <svg class="ui-icon" viewBox="0 0 24 24">
-                                    <path d="M12 5v14M5 12h14" />
-                                </svg>
-                                <span>Thêm môn học</span>
-                            </button>
-                        </div>
+                            <div
+                                id="gpaCourseList"
+                                class="flex flex-col gap-3"
+                            ></div>
+                        </section>
+
+                        <!-- 5. Yearly & Semester Breakdown Table -->
+                        <section
+                            id="gpaBreakdownPanel"
+                            class="ui-panel overflow-hidden"
+                        ></section>
                     </div>
-
-                    <div id="gpaCourseList" class="flex flex-col gap-3"></div>
-                </section>
-
-                <!-- 5. Yearly & Semester Breakdown Table -->
-                <section
-                    id="gpaBreakdownPanel"
-                    class="ui-panel overflow-hidden"
-                ></section>
-            </div>
 
                     <footer
                         class="flex flex-wrap items-center justify-between gap-2 px-1 text-[12px] text-muted"
@@ -3473,7 +3607,7 @@
         >
             <div
                 class="ui-modal w-full p-4 sm:p-6 flex flex-col gap-5 my-auto"
-                style="width: min(760px, calc(100vw - 20px)); max-width: 760px;"
+                style="width: min(760px, calc(100vw - 20px)); max-width: 760px"
             >
                 <!-- Header -->
                 <div
@@ -3485,7 +3619,8 @@
                             Cài đặt & Dữ liệu
                         </h2>
                         <p class="text-[13px] text-secondary">
-                            Tùy chỉnh giao diện, thang điểm và sao lưu hoặc khôi phục toàn bộ dữ liệu ứng dụng qua tệp JSON.
+                            Tùy chỉnh giao diện, thang điểm và sao lưu hoặc khôi
+                            phục toàn bộ dữ liệu ứng dụng qua tệp JSON.
                         </p>
                     </div>
                     <button
@@ -3503,9 +3638,14 @@
                 <!-- Section 1: Full JSON Backup & Restore -->
                 <section
                     class="p-4 rounded-[12px] flex flex-col gap-3"
-                    style="background-color: var(--bg-subtle); border: 1px solid var(--border-hairline);"
+                    style="
+                        background-color: var(--bg-subtle);
+                        border: 1px solid var(--border-hairline);
+                    "
                 >
-                    <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div
+                        class="flex flex-wrap items-center justify-between gap-2"
+                    >
                         <div class="flex flex-col gap-0.5">
                             <h3 class="text-[13px] font-semibold text-primary">
                                 Sao lưu & khôi phục toàn bộ dữ liệu (JSON)
@@ -3526,7 +3666,9 @@
                             class="ui-btn ui-btn-primary"
                         >
                             <svg class="ui-icon" viewBox="0 0 24 24">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <path
+                                    d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                                />
                                 <polyline points="7 10 12 15 17 10" />
                                 <line x1="12" x2="12" y1="15" y2="3" />
                             </svg>
@@ -3535,11 +3677,17 @@
 
                         <button
                             type="button"
-                            onclick="document.getElementById('fullBackupImportInput').click()"
+                            onclick="
+                                document
+                                    .getElementById('fullBackupImportInput')
+                                    .click()
+                            "
                             class="ui-btn"
                         >
                             <svg class="ui-icon" viewBox="0 0 24 24">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <path
+                                    d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                                />
                                 <polyline points="17 8 12 3 7 8" />
                                 <line x1="12" x2="12" y1="3" y2="15" />
                             </svg>
@@ -3555,8 +3703,12 @@
                         />
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <label class="inline-flex items-center gap-2 text-[12px] text-secondary cursor-pointer">
+                    <div
+                        class="flex flex-wrap items-center justify-between gap-2 pt-1"
+                    >
+                        <label
+                            class="inline-flex items-center gap-2 text-[12px] text-secondary cursor-pointer"
+                        >
                             <input
                                 type="checkbox"
                                 id="settingsIncludeWallpaper"
@@ -3579,24 +3731,84 @@
                     </h3>
 
                     <div class="flex flex-col gap-2">
-                        <span class="text-[12px] text-secondary">Chế độ nền</span>
-                        <div id="settingsThemeGroup" class="flex flex-wrap items-center gap-1.5">
-                            <button type="button" data-settings-theme="light" onclick="setThemeMode('light'); refreshSettingsModalUi();" class="ui-btn ui-btn-sm">Sáng</button>
-                            <button type="button" data-settings-theme="warm" onclick="setThemeMode('warm'); refreshSettingsModalUi();" class="ui-btn ui-btn-sm">Ấm</button>
-                            <button type="button" data-settings-theme="dark" onclick="setThemeMode('dark'); refreshSettingsModalUi();" class="ui-btn ui-btn-sm">Tối</button>
-                            <button type="button" data-settings-theme="glass-light" onclick="setThemeMode('glass-light'); refreshSettingsModalUi();" class="ui-btn ui-btn-sm">Kính sáng</button>
-                            <button type="button" data-settings-theme="glass-dark" onclick="setThemeMode('glass-dark'); refreshSettingsModalUi();" class="ui-btn ui-btn-sm">Kính tối</button>
+                        <span class="text-[12px] text-secondary"
+                            >Chế độ nền</span
+                        >
+                        <div
+                            id="settingsThemeGroup"
+                            class="flex flex-wrap items-center gap-1.5"
+                        >
+                            <button
+                                type="button"
+                                data-settings-theme="light"
+                                onclick="
+                                    setThemeMode('light');
+                                    refreshSettingsModalUi();
+                                "
+                                class="ui-btn ui-btn-sm"
+                            >
+                                Sáng
+                            </button>
+                            <button
+                                type="button"
+                                data-settings-theme="warm"
+                                onclick="
+                                    setThemeMode('warm');
+                                    refreshSettingsModalUi();
+                                "
+                                class="ui-btn ui-btn-sm"
+                            >
+                                Ấm
+                            </button>
+                            <button
+                                type="button"
+                                data-settings-theme="dark"
+                                onclick="
+                                    setThemeMode('dark');
+                                    refreshSettingsModalUi();
+                                "
+                                class="ui-btn ui-btn-sm"
+                            >
+                                Tối
+                            </button>
+                            <button
+                                type="button"
+                                data-settings-theme="glass-light"
+                                onclick="
+                                    setThemeMode('glass-light');
+                                    refreshSettingsModalUi();
+                                "
+                                class="ui-btn ui-btn-sm"
+                            >
+                                Kính sáng
+                            </button>
+                            <button
+                                type="button"
+                                data-settings-theme="glass-dark"
+                                onclick="
+                                    setThemeMode('glass-dark');
+                                    refreshSettingsModalUi();
+                                "
+                                class="ui-btn ui-btn-sm"
+                            >
+                                Kính tối
+                            </button>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                         <div class="flex flex-col gap-1.5">
-                            <span class="text-[12px] text-secondary">Thang điểm GPA mặc định</span>
+                            <span class="text-[12px] text-secondary"
+                                >Thang điểm GPA mặc định</span
+                            >
                             <div class="ui-segment w-fit">
                                 <button
                                     type="button"
                                     id="settingsScale8Btn"
-                                    onclick="setGpaScaleMode('8tier'); refreshSettingsModalUi();"
+                                    onclick="
+                                        setGpaScaleMode('8tier');
+                                        refreshSettingsModalUi();
+                                    "
                                     class="ui-segment-btn"
                                 >
                                     8 bậc (B+, C+)
@@ -3604,7 +3816,10 @@
                                 <button
                                     type="button"
                                     id="settingsScale5Btn"
-                                    onclick="setGpaScaleMode('5tier'); refreshSettingsModalUi();"
+                                    onclick="
+                                        setGpaScaleMode('5tier');
+                                        refreshSettingsModalUi();
+                                    "
                                     class="ui-segment-btn"
                                 >
                                     5 bậc (A–F)
@@ -3613,18 +3828,33 @@
                         </div>
 
                         <div class="flex flex-col gap-1.5">
-                            <span class="text-[12px] text-secondary">Thanh Explorer & hiển thị</span>
+                            <span class="text-[12px] text-secondary"
+                                >Thanh Explorer & hiển thị</span
+                            >
                             <div class="flex flex-wrap items-center gap-2">
                                 <button
                                     type="button"
-                                    onclick="explorerState.collapsed = false; document.documentElement.classList.remove('explorer-collapsed'); applyExplorerWidth(264); saveExplorerPrefs(); showToast('Đã đặt lại độ rộng Explorer về 264px');"
+                                    onclick="
+                                        explorerState.collapsed = false;
+                                        document.documentElement.classList.remove(
+                                            'explorer-collapsed',
+                                        );
+                                        applyExplorerWidth(264);
+                                        saveExplorerPrefs();
+                                        showToast(
+                                            'Đã đặt lại độ rộng Explorer về 264px',
+                                        );
+                                    "
                                     class="ui-btn ui-btn-sm"
                                 >
                                     Đặt lại Explorer (264px)
                                 </button>
                                 <button
                                     type="button"
-                                    onclick="closeSettingsModal(); toggleColorPopover(event);"
+                                    onclick="
+                                        closeSettingsModal();
+                                        toggleColorPopover(event);
+                                    "
                                     class="ui-btn ui-btn-sm"
                                 >
                                     Màu nhấn & độ mờ kính
@@ -3672,7 +3902,7 @@
         >
             <div
                 class="ui-modal w-full p-4 sm:p-6 flex flex-col gap-4 my-auto"
-                style="width: min(940px, calc(100vw - 20px)); max-width: 940px;"
+                style="width: min(940px, calc(100vw - 20px)); max-width: 940px"
             >
                 <div
                     class="flex items-start justify-between gap-4 pb-4"
@@ -4166,18 +4396,18 @@
                 <div class="flex items-center justify-between gap-3">
                     <div class="flex flex-col gap-0.5">
                         <h2 class="text-[16px] font-semibold text-primary">
-                            Nhập môn từ Thời khóa biểu
+                            Xuất môn từ Thời khóa biểu sang GPA
                         </h2>
                         <p class="text-[12px] text-secondary">
-                            Chọn học kỳ đã đồng bộ để thêm các môn chưa có vào
-                            học kỳ GPA hiện tại.
+                            Tự động đếm tổng số tiết cả học kỳ (15 tiết = 1 tín
+                            chỉ) và tạo theo khung cột điểm cố định.
                         </p>
                     </div>
                     <button
                         type="button"
                         onclick="closeGpaImportTkbModal()"
                         class="ui-btn ui-btn-icon-sm ui-btn-ghost"
-                        aria-label="Đóng cửa sổ nhập môn"
+                        aria-label="Đóng cửa sổ xuất môn"
                     >
                         <svg class="ui-icon" viewBox="0 0 24 24">
                             <path d="M18 6 6 18M6 6l12 12" />
@@ -4200,13 +4430,25 @@
                         ></select>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="flex flex-col gap-1.5">
+                            <label
+                                for="gpaImportDefaultTemplate"
+                                class="text-[12px] font-medium text-secondary"
+                            >
+                                Khung cột điểm áp dụng
+                            </label>
+                            <select
+                                id="gpaImportDefaultTemplate"
+                                class="ui-input w-full"
+                            ></select>
+                        </div>
                         <div class="flex flex-col gap-1.5">
                             <label
                                 for="gpaImportDefaultCredits"
                                 class="text-[12px] font-medium text-secondary"
                             >
-                                Tín chỉ mặc định
+                                Tín chỉ dự phòng (khi không tự tính)
                             </label>
                             <input
                                 type="number"
@@ -4214,42 +4456,52 @@
                                 min="1"
                                 max="15"
                                 value="3"
+                                oninput="renderGpaImportTkbPreview()"
                                 class="ui-input w-full font-mono-num"
                             />
                         </div>
-                        <div class="flex flex-col gap-1.5">
-                            <label
-                                for="gpaImportDefaultPreset"
-                                class="text-[12px] font-medium text-secondary"
+                    </div>
+
+                    <div class="flex flex-col gap-1.5 pt-0.5">
+                        <label
+                            class="inline-flex items-center gap-2 text-[12px] text-primary cursor-pointer"
+                        >
+                            <input
+                                type="checkbox"
+                                id="gpaImportAutoCredits"
+                                checked
+                                onchange="renderGpaImportTkbPreview()"
+                                style="accent-color: var(--accent)"
+                            />
+                            <span
+                                >Tự động tính tín chỉ theo số tiết (15 tiết = 1
+                                tín chỉ)</span
                             >
-                                Mẫu hệ số mặc định
-                            </label>
-                            <select
-                                id="gpaImportDefaultPreset"
-                                class="ui-input w-full"
+                        </label>
+                        <label
+                            class="inline-flex items-center gap-2 text-[12px] text-secondary cursor-pointer"
+                        >
+                            <input
+                                type="checkbox"
+                                id="gpaImportUpdateExisting"
+                                onchange="renderGpaImportTkbPreview()"
+                                style="accent-color: var(--accent)"
+                            />
+                            <span
+                                >Cập nhật lại tín chỉ & số tiết cho các môn đã
+                                có</span
                             >
-                                <option value="40-60">
-                                    0.4 Quá trình · 0.6 Cuối kỳ
-                                </option>
-                                <option value="50-50">
-                                    0.5 Quá trình · 0.5 Cuối kỳ
-                                </option>
-                                <option value="30-70">
-                                    0.3 Quá trình · 0.7 Cuối kỳ
-                                </option>
-                                <option value="20-30-50">
-                                    0.2 CC · 0.3 GK · 0.5 CK
-                                </option>
-                                <option value="10-30-60">
-                                    0.1 CC · 0.3 GK · 0.6 CK
-                                </option>
-                            </select>
-                        </div>
+                        </label>
                     </div>
 
                     <div
+                        id="gpaImportTkbSummary"
+                        class="text-[12px] font-mono-num text-secondary px-1"
+                    ></div>
+
+                    <div
                         id="gpaImportTkbPreview"
-                        class="p-3 rounded-[10px] max-h-[200px] overflow-y-auto flex flex-col gap-1.5 text-[12px]"
+                        class="p-3 rounded-[10px] max-h-[220px] overflow-y-auto flex flex-col gap-2 text-[12px]"
                         style="
                             background-color: var(--bg-subtle);
                             border: 1px solid var(--border-hairline);
@@ -4273,7 +4525,7 @@
                         onclick="confirmGpaImportFromTkb()"
                         class="ui-btn ui-btn-sm ui-btn-primary"
                     >
-                        Thêm môn vào bảng điểm
+                        Xuất môn vào bảng GPA
                     </button>
                 </div>
             </div>
@@ -7872,8 +8124,11 @@
                                         c.name,
                                     );
                                     const isLive = liveInfo?.state === "live";
-                                    const smartIdx = getSmartWeekIndex(allMergedWeekCourses);
-                                    const isConflict = smartIdx.conflictIds.has(c.id);
+                                    const smartIdx =
+                                        getSmartWeekIndex(allMergedWeekCourses);
+                                    const isConflict = smartIdx.conflictIds.has(
+                                        c.id,
+                                    );
                                     const startT =
                                         PERIODS[c.startPeriod - 1].startTime;
                                     const endT =
@@ -8685,6 +8940,40 @@
                 },
             };
 
+            const GPA_PERIODS_PER_CREDIT = 15;
+
+            function createDefaultGpaTemplates() {
+                return [
+                    {
+                        id: "tpl-3col",
+                        name: "Khung 3 cột (CC · GK · CK)",
+                        cols: [
+                            { label: "Chuyên cần", weight: 0.1 },
+                            { label: "Giữa kỳ", weight: 0.3 },
+                            { label: "Cuối kỳ", weight: 0.6 },
+                        ],
+                    },
+                    {
+                        id: "tpl-2col",
+                        name: "Khung 2 cột (QT · CK)",
+                        cols: [
+                            { label: "Quá trình", weight: 0.4 },
+                            { label: "Cuối kỳ", weight: 0.6 },
+                        ],
+                    },
+                    {
+                        id: "tpl-4col",
+                        name: "Khung 4 cột (CC · TH · GK · CK)",
+                        cols: [
+                            { label: "Chuyên cần", weight: 0.1 },
+                            { label: "Thực hành", weight: 0.2 },
+                            { label: "Giữa kỳ", weight: 0.2 },
+                            { label: "Cuối kỳ", weight: 0.5 },
+                        ],
+                    },
+                ];
+            }
+
             const gpaState = {
                 scaleMode: "8tier", // '8tier' | '5tier'
                 showScaleTable: false,
@@ -8693,6 +8982,10 @@
                 activeSemIdx: 0,
                 addingYearOpen: false,
                 addingSemOpen: false,
+                templates: createDefaultGpaTemplates(),
+                activeTemplateId: "tpl-3col",
+                templateEditorOpen: false,
+                importSwitchToGpaAfter: false,
             };
 
             function makeGpaId(prefix) {
@@ -8706,23 +8999,70 @@
                 );
             }
 
+            function calcCreditsFromPeriods(totalPeriods, fallbackCredits = 3) {
+                const p = Number(totalPeriods);
+                if (!Number.isFinite(p) || p <= 0) {
+                    return Math.max(
+                        1,
+                        Math.min(15, Number(fallbackCredits) || 3),
+                    );
+                }
+                return Math.max(
+                    1,
+                    Math.min(15, Math.round(p / GPA_PERIODS_PER_CREDIT)),
+                );
+            }
+
+            function getGpaTemplateById(tplId) {
+                const list =
+                    Array.isArray(gpaState.templates) &&
+                    gpaState.templates.length > 0
+                        ? gpaState.templates
+                        : createDefaultGpaTemplates();
+                return list.find((t) => t.id === tplId) || list[0];
+            }
+
+            function getActiveGpaTemplate() {
+                return getGpaTemplateById(gpaState.activeTemplateId);
+            }
+
             function createDefaultGpaCourse(
                 name = "",
                 credits = 3,
-                presetKey = "40-60",
+                templateOrPresetKey = null,
+                totalPeriods = 0,
             ) {
-                const preset =
-                    GPA_WEIGHT_PRESETS[presetKey] ||
-                    GPA_WEIGHT_PRESETS["40-60"];
+                let cols = null;
+                if (
+                    templateOrPresetKey &&
+                    typeof templateOrPresetKey === "object" &&
+                    Array.isArray(templateOrPresetKey.cols)
+                ) {
+                    cols = templateOrPresetKey.cols;
+                } else if (
+                    typeof templateOrPresetKey === "string" &&
+                    GPA_WEIGHT_PRESETS[templateOrPresetKey]
+                ) {
+                    cols = GPA_WEIGHT_PRESETS[templateOrPresetKey].cols;
+                } else if (typeof templateOrPresetKey === "string") {
+                    cols = getGpaTemplateById(templateOrPresetKey).cols;
+                } else {
+                    cols = getActiveGpaTemplate().cols;
+                }
+                const safePeriods = Math.max(
+                    0,
+                    Math.round(Number(totalPeriods) || 0),
+                );
                 return {
                     id: makeGpaId("c"),
                     name: String(name || "").trim(),
                     credits: Math.max(0, Math.min(15, Number(credits) || 3)),
+                    totalPeriods: safePeriods,
                     includeInGpa: true,
-                    components: preset.cols.map((col) => ({
+                    components: cols.map((col) => ({
                         id: makeGpaId("g"),
-                        label: col.label,
-                        weight: col.weight,
+                        label: String(col.label || "Cột điểm").trim(),
+                        weight: Number(col.weight) || 0,
                         score: "",
                     })),
                 };
@@ -8732,10 +9072,13 @@
                 const nowYear = new Date().getFullYear();
                 const startYear =
                     new Date().getMonth() >= 7 ? nowYear : nowYear - 1;
+                const defaultTemplates = createDefaultGpaTemplates();
                 return {
                     scaleMode: "8tier",
                     activeYearIdx: 0,
                     activeSemIdx: 0,
+                    templates: defaultTemplates,
+                    activeTemplateId: defaultTemplates[0].id,
                     years: [
                         {
                             id: makeGpaId("yr"),
@@ -8748,7 +9091,8 @@
                                         createDefaultGpaCourse(
                                             "Đại số tuyến tính",
                                             3,
-                                            "40-60",
+                                            defaultTemplates[0],
+                                            45,
                                         ),
                                     ],
                                 },
@@ -8854,6 +9198,12 @@
                                                         : 3,
                                                 ),
                                             ),
+                                            totalPeriods: Math.max(
+                                                0,
+                                                Math.round(
+                                                    Number(c.totalPeriods) || 0,
+                                                ),
+                                            ),
                                             includeInGpa:
                                                 c.includeInGpa !== false,
                                             components:
@@ -8897,11 +9247,63 @@
                         Number(raw.activeSemIdx) || 0,
                     ),
                 );
+                const rawTemplates =
+                    Array.isArray(raw.templates) && raw.templates.length > 0
+                        ? raw.templates
+                        : createDefaultGpaTemplates();
+                const templates = rawTemplates
+                    .filter((t) => t && typeof t === "object")
+                    .map((t, idx) => {
+                        const cols = (Array.isArray(t.cols) ? t.cols : [])
+                            .filter((col) => col && typeof col === "object")
+                            .map((col, cIdx) => {
+                                const parsedW = Number(col.weight);
+                                const w = Number.isFinite(parsedW)
+                                    ? Math.max(
+                                          0,
+                                          Math.min(
+                                              1,
+                                              roundGpaDecimal(parsedW, 3),
+                                          ),
+                                      )
+                                    : 0;
+                                return {
+                                    label: String(
+                                        col.label || `Cột ${cIdx + 1}`,
+                                    ).trim(),
+                                    weight: w,
+                                };
+                            });
+                        return {
+                            id: String(t.id || makeGpaId("tpl")),
+                            name: String(t.name || `Khung ${idx + 1}`).trim(),
+                            cols:
+                                cols.length > 0
+                                    ? cols
+                                    : [
+                                          { label: "Chuyên cần", weight: 0.1 },
+                                          { label: "Giữa kỳ", weight: 0.3 },
+                                          { label: "Cuối kỳ", weight: 0.6 },
+                                      ],
+                        };
+                    });
+                const finalTemplates =
+                    templates.length > 0
+                        ? templates
+                        : createDefaultGpaTemplates();
+                const activeTemplateId = finalTemplates.some(
+                    (t) => t.id === raw.activeTemplateId,
+                )
+                    ? raw.activeTemplateId
+                    : finalTemplates[0].id;
+
                 return {
                     scaleMode,
                     years,
                     activeYearIdx: safeY,
                     activeSemIdx: safeS,
+                    templates: finalTemplates,
+                    activeTemplateId,
                 };
             }
 
@@ -8910,10 +9312,12 @@
                     localStorage.setItem(
                         GPA_STORAGE_KEY,
                         JSON.stringify({
-                            v: 1,
+                            v: 2,
                             scaleMode: gpaState.scaleMode,
                             activeYearIdx: gpaState.activeYearIdx,
                             activeSemIdx: gpaState.activeSemIdx,
+                            templates: gpaState.templates,
+                            activeTemplateId: gpaState.activeTemplateId,
                             years: gpaState.years,
                         }),
                     );
@@ -8930,12 +9334,16 @@
                     gpaState.years = normalized.years;
                     gpaState.activeYearIdx = normalized.activeYearIdx;
                     gpaState.activeSemIdx = normalized.activeSemIdx;
+                    gpaState.templates = normalized.templates;
+                    gpaState.activeTemplateId = normalized.activeTemplateId;
                 } catch (e) {
                     const def = createDefaultGpaData();
                     gpaState.scaleMode = def.scaleMode;
                     gpaState.years = def.years;
                     gpaState.activeYearIdx = 0;
                     gpaState.activeSemIdx = 0;
+                    gpaState.templates = def.templates;
+                    gpaState.activeTemplateId = def.activeTemplateId;
                 }
             }
 
@@ -9153,11 +9561,21 @@
                 const sem = getActiveGpaSemester();
                 if (!sem) return;
                 const course = sem.courses.find((c) => c.id === courseId);
-                if (!course || !Array.isArray(course.components) || course.components.length === 0) return;
+                if (
+                    !course ||
+                    !Array.isArray(course.components) ||
+                    course.components.length === 0
+                )
+                    return;
                 const comps = course.components;
-                const raw = comps.map((g) => Math.max(0, Number(g.weight) || 0));
+                const raw = comps.map((g) =>
+                    Math.max(0, Number(g.weight) || 0),
+                );
                 const sum = raw.reduce((a, b) => a + b, 0);
-                const exact = sum > 0 ? raw.map((w) => (w / sum) * 100) : comps.map(() => 100 / comps.length);
+                const exact =
+                    sum > 0
+                        ? raw.map((w) => (w / sum) * 100)
+                        : comps.map(() => 100 / comps.length);
                 const floors = exact.map((v) => Math.floor(v));
                 let rem = 100 - floors.reduce((a, b) => a + b, 0);
                 const order = exact
@@ -9178,19 +9596,28 @@
             const _weekIndexCache = new WeakMap();
             function getSmartWeekIndex(courses) {
                 if (!Array.isArray(courses)) {
-                    return { byDay: Array.from({ length: 7 }, () => []), conflictIds: new Set() };
+                    return {
+                        byDay: Array.from({ length: 7 }, () => []),
+                        conflictIds: new Set(),
+                    };
                 }
-                if (_weekIndexCache.has(courses)) return _weekIndexCache.get(courses);
+                if (_weekIndexCache.has(courses))
+                    return _weekIndexCache.get(courses);
                 const byDay = Array.from({ length: 7 }, () => []);
                 const conflictIds = new Set();
                 for (let i = 0; i < courses.length; i++) {
                     const c = courses[i];
-                    if (c.dayIndex >= 0 && c.dayIndex < 7) byDay[c.dayIndex].push(c);
+                    if (c.dayIndex >= 0 && c.dayIndex < 7)
+                        byDay[c.dayIndex].push(c);
                 }
                 for (let d = 0; d < 7; d++) {
                     const list = byDay[d];
                     if (list.length < 2) continue;
-                    list.sort((a, b) => a.startPeriod - b.startPeriod || a.endPeriod - b.endPeriod);
+                    list.sort(
+                        (a, b) =>
+                            a.startPeriod - b.startPeriod ||
+                            a.endPeriod - b.endPeriod,
+                    );
                     let activeEnd = list[0].endPeriod;
                     let activePrev = list[0];
                     for (let i = 1; i < list.length; i++) {
@@ -9458,7 +9885,8 @@
             function addGpaCourse() {
                 const sem = getActiveGpaSemester();
                 if (!sem) return;
-                const newCourse = createDefaultGpaCourse("", 3, "40-60");
+                const activeTpl = getActiveGpaTemplate();
+                const newCourse = createDefaultGpaCourse("", 3, activeTpl, 0);
                 sem.courses.push(newCourse);
                 saveGpaToStorage();
                 renderGpaAll();
@@ -9468,6 +9896,412 @@
                     );
                     if (inp) inp.focus();
                 }, 30);
+            }
+
+            // ---- Fixed Customizable GPA Column Template Engine ----
+            function getGpaTemplateWeightSum(tpl) {
+                const cols = Array.isArray(tpl?.cols) ? tpl.cols : [];
+                return roundGpaDecimal(
+                    cols.reduce(
+                        (acc, col) =>
+                            acc +
+                            (Number.isFinite(Number(col.weight))
+                                ? Number(col.weight)
+                                : 0),
+                        0,
+                    ),
+                    3,
+                );
+            }
+
+            function selectGpaTemplate(tplId) {
+                const tpl = getGpaTemplateById(tplId);
+                if (!tpl) return;
+                gpaState.activeTemplateId = tpl.id;
+                saveGpaToStorage();
+                renderGpaTemplateBar();
+            }
+
+            function toggleGpaTemplateEditor(forceOpen) {
+                gpaState.templateEditorOpen =
+                    typeof forceOpen === "boolean"
+                        ? forceOpen
+                        : !gpaState.templateEditorOpen;
+                renderGpaTemplateBar();
+            }
+
+            function addGpaTemplate() {
+                const tpl = {
+                    id: makeGpaId("tpl"),
+                    name: `Khung tùy chỉnh ${gpaState.templates.length + 1}`,
+                    cols: [
+                        { label: "Chuyên cần", weight: 0.1 },
+                        { label: "Giữa kỳ", weight: 0.3 },
+                        { label: "Cuối kỳ", weight: 0.6 },
+                    ],
+                };
+                gpaState.templates.push(tpl);
+                gpaState.activeTemplateId = tpl.id;
+                gpaState.templateEditorOpen = true;
+                saveGpaToStorage();
+                renderGpaTemplateBar();
+                showToast(`Đã tạo ${tpl.name}`);
+            }
+
+            function deleteGpaTemplate(tplId) {
+                if (gpaState.templates.length <= 1) {
+                    showToast("Cần giữ lại ít nhất 1 khung cột điểm");
+                    return;
+                }
+                const idx = gpaState.templates.findIndex((t) => t.id === tplId);
+                if (idx < 0) return;
+                const removedName = gpaState.templates[idx].name;
+                gpaState.templates.splice(idx, 1);
+                if (gpaState.activeTemplateId === tplId) {
+                    gpaState.activeTemplateId = gpaState.templates[0].id;
+                }
+                saveGpaToStorage();
+                renderGpaTemplateBar();
+                showToast(`Đã xóa ${removedName}`);
+            }
+
+            function handleGpaTemplateFieldInput(
+                tplId,
+                field,
+                value,
+                colIdx = -1,
+            ) {
+                const tpl = gpaState.templates.find((t) => t.id === tplId);
+                if (!tpl) return;
+                if (field === "name") {
+                    tpl.name = String(value || "");
+                    const opt = document.querySelector(
+                        `#gpaActiveTemplateSelect option[value="${CSS.escape(tplId)}"]`,
+                    );
+                    if (opt)
+                        opt.textContent =
+                            tpl.name.trim() || "Khung chưa đặt tên";
+                } else if (colIdx >= 0 && tpl.cols[colIdx]) {
+                    if (field === "colLabel") {
+                        tpl.cols[colIdx].label = String(value || "");
+                    } else if (field === "colWeight") {
+                        const raw = String(value ?? "").trim();
+                        const w = raw === "" ? 0 : Number(raw);
+                        tpl.cols[colIdx].weight = Number.isFinite(w)
+                            ? Math.max(0, Math.min(1, roundGpaDecimal(w, 3)))
+                            : 0;
+                        const pctEl = document.querySelector(
+                            `[data-tpl-col-pct="${colIdx}"]`,
+                        );
+                        if (pctEl) {
+                            pctEl.textContent = `${Math.round(tpl.cols[colIdx].weight * 100)}%`;
+                        }
+                    }
+                }
+                saveGpaToStorage();
+                // Surgical summary update without losing input focus
+                const sum = getGpaTemplateWeightSum(tpl);
+                const ok = Math.abs(sum - 1) < 0.001;
+                const sumEl = document.getElementById("gpaTplWeightStatus");
+                if (sumEl) {
+                    sumEl.textContent = ok
+                        ? `Tổng hệ số: ${sum.toFixed(2)} (hợp lệ)`
+                        : `Tổng hệ số: ${sum.toFixed(2)} (nên bằng 1.00)`;
+                    sumEl.style.color = ok ? "var(--ok)" : "var(--warn)";
+                }
+                const chipsEl = document.getElementById("gpaTplPreviewChips");
+                if (chipsEl) {
+                    chipsEl.innerHTML = tpl.cols
+                        .map(
+                            (col) => `
+                            <span class="gpa-template-chip">
+                                <span>${escapeHtml(col.label || "Cột")}</span>
+                                <span class="font-mono-num text-primary font-medium">${Math.round((Number(col.weight) || 0) * 100)}%</span>
+                            </span>`,
+                        )
+                        .join("");
+                }
+            }
+
+            function addGpaTemplateColumn(tplId) {
+                const tpl = gpaState.templates.find((t) => t.id === tplId);
+                if (!tpl) return;
+                const curSum = getGpaTemplateWeightSum(tpl);
+                const rem = Math.max(
+                    0,
+                    Math.min(1, roundGpaDecimal(1 - curSum, 2)),
+                );
+                tpl.cols.push({
+                    label: `Cột ${tpl.cols.length + 1}`,
+                    weight: rem,
+                });
+                saveGpaToStorage();
+                renderGpaTemplateBar();
+            }
+
+            function deleteGpaTemplateColumn(tplId, colIdx) {
+                const tpl = gpaState.templates.find((t) => t.id === tplId);
+                if (!tpl) return;
+                if (tpl.cols.length <= 1) {
+                    showToast("Khung cần giữ lại ít nhất 1 cột điểm");
+                    return;
+                }
+                tpl.cols.splice(colIdx, 1);
+                saveGpaToStorage();
+                renderGpaTemplateBar();
+            }
+
+            function autoBalanceGpaTemplateWeights(tplId) {
+                const tpl = gpaState.templates.find((t) => t.id === tplId);
+                if (!tpl || !tpl.cols.length) return;
+                const raw = tpl.cols.map((c) =>
+                    Math.max(0, Number(c.weight) || 0),
+                );
+                const sum = raw.reduce((a, b) => a + b, 0);
+                const exact =
+                    sum > 0
+                        ? raw.map((w) => (w / sum) * 100)
+                        : tpl.cols.map(() => 100 / tpl.cols.length);
+                const floors = exact.map((v) => Math.floor(v));
+                let rem = 100 - floors.reduce((a, b) => a + b, 0);
+                const order = exact
+                    .map((v, i) => ({ i, frac: v - floors[i] }))
+                    .sort((a, b) => b.frac - a.frac);
+                for (let k = 0; k < rem; k++) {
+                    floors[order[k % order.length].i] += 1;
+                }
+                tpl.cols.forEach((c, i) => {
+                    c.weight = Number((floors[i] / 100).toFixed(2));
+                });
+                saveGpaToStorage();
+                renderGpaTemplateBar();
+                showToast("Đã cân tổng hệ số khung về 1.00");
+            }
+
+            function mapCourseComponentsToTemplate(course, tpl) {
+                const prevComps = Array.isArray(course.components)
+                    ? course.components
+                    : [];
+                const usedPrevIdx = new Set();
+                return tpl.cols.map((col, idx) => {
+                    const targetKey = normalizeCompareField(col.label);
+                    let matchedScore = "";
+                    const labelMatchIdx = prevComps.findIndex(
+                        (p, pIdx) =>
+                            !usedPrevIdx.has(pIdx) &&
+                            normalizeCompareField(p.label) === targetKey,
+                    );
+                    if (labelMatchIdx >= 0) {
+                        matchedScore = prevComps[labelMatchIdx].score;
+                        usedPrevIdx.add(labelMatchIdx);
+                    } else if (
+                        idx < prevComps.length &&
+                        !usedPrevIdx.has(idx)
+                    ) {
+                        matchedScore = prevComps[idx].score;
+                        usedPrevIdx.add(idx);
+                    }
+                    return {
+                        id: makeGpaId("g"),
+                        label: String(col.label || `Cột ${idx + 1}`).trim(),
+                        weight: Number(col.weight) || 0,
+                        score: matchedScore,
+                    };
+                });
+            }
+
+            function applyGpaTemplateToCourse(courseId, tplId = null) {
+                const sem = getActiveGpaSemester();
+                if (!sem) return;
+                const course = sem.courses.find((c) => c.id === courseId);
+                if (!course) return;
+                const tpl = tplId
+                    ? getGpaTemplateById(tplId)
+                    : getActiveGpaTemplate();
+                course.components = mapCourseComponentsToTemplate(course, tpl);
+                saveGpaToStorage();
+                renderGpaAll();
+                showToast(
+                    `Đã áp dụng ${tpl.name} cho ${course.name || "môn học"}`,
+                );
+            }
+
+            function applyActiveGpaTemplateToSemester() {
+                const sem = getActiveGpaSemester();
+                if (!sem || !sem.courses.length) {
+                    showToast(
+                        "Chưa có môn học nào trong học kỳ này để áp dụng",
+                    );
+                    return;
+                }
+                const tpl = getActiveGpaTemplate();
+                sem.courses.forEach((course) => {
+                    course.components = mapCourseComponentsToTemplate(
+                        course,
+                        tpl,
+                    );
+                });
+                saveGpaToStorage();
+                renderGpaAll();
+                showToast(
+                    `Đã áp dụng ${tpl.name} cho ${sem.courses.length} môn học`,
+                );
+            }
+
+            function renderGpaTemplateBar() {
+                const bar = document.getElementById("gpaTemplateBar");
+                if (!bar) return;
+                const tpl = getActiveGpaTemplate();
+                const sum = getGpaTemplateWeightSum(tpl);
+                const ok = Math.abs(sum - 1) < 0.001;
+
+                const optionsHtml = gpaState.templates
+                    .map(
+                        (t) =>
+                            `<option value="${escapeHtml(t.id)}" ${t.id === tpl.id ? "selected" : ""}>${escapeHtml(t.name || "Khung chưa đặt tên")}</option>`,
+                    )
+                    .join("");
+
+                const chipsHtml = tpl.cols
+                    .map(
+                        (col) => `
+                        <span class="gpa-template-chip">
+                            <span>${escapeHtml(col.label || "Cột")}</span>
+                            <span class="font-mono-num text-primary font-medium">${Math.round((Number(col.weight) || 0) * 100)}%</span>
+                        </span>`,
+                    )
+                    .join("");
+
+                const editorHtml = gpaState.templateEditorOpen
+                    ? `
+                        <div class="pt-3 flex flex-col gap-2.5" style="border-top: 1px solid var(--border-hairline);">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <input
+                                    type="text"
+                                    value="${escapeHtml(tpl.name)}"
+                                    placeholder="Tên khung cột điểm (VD: Khung chuyên ngành)"
+                                    oninput="handleGpaTemplateFieldInput('${escapeHtml(tpl.id)}', 'name', this.value)"
+                                    class="ui-input flex-1 min-w-[180px] h-8 text-[12px] font-medium"
+                                />
+                                <button
+                                    type="button"
+                                    onclick="addGpaTemplate()"
+                                    class="ui-btn ui-btn-sm"
+                                >
+                                    + Khung mới
+                                </button>
+                                ${
+                                    gpaState.templates.length > 1
+                                        ? `<button type="button" onclick="deleteGpaTemplate('${escapeHtml(tpl.id)}')" class="ui-btn ui-btn-sm ui-btn-danger">Xóa khung</button>`
+                                        : ""
+                                }
+                            </div>
+
+                            <div class="flex flex-col gap-2">
+                                ${tpl.cols
+                                    .map(
+                                        (col, idx) => `
+                                    <div class="gpa-template-col-row">
+                                        <input
+                                            type="text"
+                                            value="${escapeHtml(col.label)}"
+                                            placeholder="Tên cột (Chuyên cần, Giữa kỳ, Cuối kỳ...)"
+                                            oninput="handleGpaTemplateFieldInput('${escapeHtml(tpl.id)}', 'colLabel', this.value, ${idx})"
+                                            class="ui-input w-full h-8 text-[12px]"
+                                        />
+                                        <div class="flex items-center gap-1.5 min-w-0">
+                                            <input
+                                                type="number"
+                                                inputmode="decimal"
+                                                min="0"
+                                                max="1"
+                                                step="0.05"
+                                                value="${col.weight}"
+                                                aria-label="Hệ số cột điểm từ 0 đến 1"
+                                                oninput="handleGpaTemplateFieldInput('${escapeHtml(tpl.id)}', 'colWeight', this.value, ${idx})"
+                                                class="ui-input w-full h-8 text-[12px] font-mono-num"
+                                            />
+                                            <span
+                                                data-tpl-col-pct="${idx}"
+                                                class="font-mono-num text-[11px] text-muted w-9 text-right shrink-0"
+                                            >${Math.round((Number(col.weight) || 0) * 100)}%</span>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onclick="deleteGpaTemplateColumn('${escapeHtml(tpl.id)}', ${idx})"
+                                            class="ui-btn ui-btn-icon-sm ui-btn-ghost"
+                                            title="Xóa cột khỏi khung"
+                                            aria-label="Xóa cột khỏi khung"
+                                        >${ICONS.x}</button>
+                                    </div>`,
+                                    )
+                                    .join("")}
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                <button
+                                    type="button"
+                                    onclick="addGpaTemplateColumn('${escapeHtml(tpl.id)}')"
+                                    class="ui-btn ui-btn-sm ui-btn-ghost"
+                                >
+                                    + Thêm cột vào khung
+                                </button>
+                                <div class="flex items-center gap-2">
+                                    <span
+                                        id="gpaTplWeightStatus"
+                                        class="font-mono-num text-[11px] font-medium"
+                                        style="color: ${ok ? "var(--ok)" : "var(--warn)"};"
+                                    >
+                                        ${ok ? `Tổng hệ số: ${sum.toFixed(2)} (hợp lệ)` : `Tổng hệ số: ${sum.toFixed(2)} (nên bằng 1.00)`}
+                                    </span>
+                                    ${
+                                        !ok
+                                            ? `<button type="button" onclick="autoBalanceGpaTemplateWeights('${escapeHtml(tpl.id)}')" class="ui-btn ui-btn-sm h-6 px-2 text-[11px]">Cân 1.00</button>`
+                                            : ""
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    `
+                    : "";
+
+                bar.innerHTML = `
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+                        <div class="flex flex-wrap items-center gap-2 min-w-0">
+                            <span class="text-[12px] font-medium text-secondary shrink-0">Khung cột điểm cố định</span>
+                            <select
+                                id="gpaActiveTemplateSelect"
+                                onchange="selectGpaTemplate(this.value)"
+                                class="ui-input h-8 text-[12px] font-medium max-w-[240px]"
+                                aria-label="Chọn khung cột điểm cố định"
+                            >
+                                ${optionsHtml}
+                            </select>
+                            <div id="gpaTplPreviewChips" class="flex flex-wrap items-center gap-1.5">
+                                ${chipsHtml}
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button
+                                type="button"
+                                onclick="toggleGpaTemplateEditor()"
+                                class="ui-btn ui-btn-sm ${gpaState.templateEditorOpen ? "ui-btn-primary" : "ui-btn-ghost"}"
+                            >
+                                ${gpaState.templateEditorOpen ? "Xong tùy chỉnh" : "Tùy chỉnh khung"}
+                            </button>
+                            <button
+                                type="button"
+                                onclick="applyActiveGpaTemplateToSemester()"
+                                class="ui-btn ui-btn-sm"
+                                title="Áp dụng khung cột điểm này cho tất cả môn trong học kỳ hiện tại (giữ nguyên điểm đã nhập)"
+                            >
+                                Áp dụng cả kỳ
+                            </button>
+                        </div>
+                    </div>
+                    ${editorHtml}
+                `;
             }
 
             function deleteGpaCourse(courseId) {
@@ -10158,6 +10992,11 @@
                                                 class="ui-input gpa-credits-input font-mono-num text-center"
                                             />
                                             <span class="text-[12px] text-secondary">TC</span>
+                                            ${
+                                                course.totalPeriods > 0
+                                                    ? `<span class="gpa-period-pill font-mono-num" title="Tự tính từ thời khóa biểu: ${course.totalPeriods} tiết ÷ ${GPA_PERIODS_PER_CREDIT} = ${calcCreditsFromPeriods(course.totalPeriods)} TC">${course.totalPeriods} tiết</span>`
+                                                    : ""
+                                            }
                                         </div>
 
                                         <label class="inline-flex items-center gap-1.5 text-[12px] text-secondary cursor-pointer shrink-0 pl-1">
@@ -10236,15 +11075,25 @@
                                     ${compsHtml}
                                 </div>
 
-                                <!-- Course Footer: Add Column + Smart Goal Hint -->
+                                <!-- Course Footer: Add Column + Apply Fixed Template + Smart Goal Hint -->
                                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                                    <button
-                                        type="button"
-                                        onclick="addGpaComponent('${escapeHtml(course.id)}')"
-                                        class="ui-btn ui-btn-sm ui-btn-ghost"
-                                    >
-                                        + Thêm cột điểm
-                                    </button>
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            onclick="addGpaComponent('${escapeHtml(course.id)}')"
+                                            class="ui-btn ui-btn-sm ui-btn-ghost"
+                                        >
+                                            + Thêm cột điểm
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onclick="applyGpaTemplateToCourse('${escapeHtml(course.id)}')"
+                                            class="ui-btn ui-btn-sm ui-btn-ghost"
+                                            title="Đặt lại các cột điểm của môn này theo khung cố định đang chọn"
+                                        >
+                                            Đặt theo khung
+                                        </button>
+                                    </div>
                                     <span
                                         data-course-goal="${escapeHtml(course.id)}"
                                         class="font-mono-num text-[11px] text-secondary ${m.goalHint ? "" : "hidden"}"
@@ -10361,6 +11210,7 @@
                 renderGpaOverviewCards(aggs);
                 renderGpaScaleRefBox();
                 renderGpaPeriodNavigator(aggs);
+                renderGpaTemplateBar();
                 renderGpaCourseList();
                 renderGpaBreakdownTable(aggs);
                 updateGpaHeaderAndNavNumbers(aggs);
@@ -10369,24 +11219,49 @@
                 }
             }
 
-            // ---- Import subjects from synced Timetable ----
-            function getUniqueSubjectsFromTimetableSemester(semObj) {
+            // ---- Export / Import subjects from synced Timetable (Auto 15 tiết = 1 TC) ----
+            function getUniqueSubjectsWithStatsFromTimetableSemester(semObj) {
                 if (!semObj || !Array.isArray(semObj.weeks)) return [];
-                const seen = new Map();
+                const map = new Map();
                 semObj.weeks.forEach((w) => {
                     (w.courses || []).forEach((c) => {
                         const cleanName = String(c.name || "").trim();
                         if (!cleanName) return;
                         const key = normalizeCompareField(cleanName);
-                        if (!seen.has(key)) {
-                            seen.set(key, cleanName);
+                        const sp = Number(c.startPeriod);
+                        const ep = Number(c.endPeriod);
+                        const periods =
+                            Number.isFinite(sp) &&
+                            Number.isFinite(ep) &&
+                            ep >= sp
+                                ? ep - sp + 1
+                                : 0;
+                        if (!map.has(key)) {
+                            map.set(key, {
+                                key,
+                                name: cleanName,
+                                totalPeriods: 0,
+                                sessionCount: 0,
+                            });
                         }
+                        const entry = map.get(key);
+                        entry.totalPeriods += periods;
+                        entry.sessionCount += 1;
                     });
                 });
-                return Array.from(seen.values());
+                return Array.from(map.values()).map((entry) => ({
+                    ...entry,
+                    credits: calcCreditsFromPeriods(entry.totalPeriods, 3),
+                }));
             }
 
-            function openGpaImportFromTkbModal() {
+            function getUniqueSubjectsFromTimetableSemester(semObj) {
+                return getUniqueSubjectsWithStatsFromTimetableSemester(
+                    semObj,
+                ).map((s) => s.name);
+            }
+
+            function openGpaImportFromTkbModal(switchToGpaAfter = false) {
                 if (
                     !Array.isArray(appState.semesters) ||
                     appState.semesters.length === 0
@@ -10396,6 +11271,8 @@
                     );
                     return;
                 }
+                gpaState.importSwitchToGpaAfter = Boolean(switchToGpaAfter);
+
                 const select = document.getElementById("gpaImportTkbSemSelect");
                 if (!select) return;
                 select.innerHTML = appState.semesters
@@ -10404,6 +11281,20 @@
                             `<option value="${idx}" ${idx === appState.currentSemesterIndex ? "selected" : ""}>${escapeHtml(s.semester)}</option>`,
                     )
                     .join("");
+
+                const tplSelect = document.getElementById(
+                    "gpaImportDefaultTemplate",
+                );
+                if (tplSelect) {
+                    const activeTplId = getActiveGpaTemplate().id;
+                    tplSelect.innerHTML = gpaState.templates
+                        .map(
+                            (t) =>
+                                `<option value="${escapeHtml(t.id)}" ${t.id === activeTplId ? "selected" : ""}>${escapeHtml(t.name || "Khung chưa đặt tên")}</option>`,
+                        )
+                        .join("");
+                }
+
                 renderGpaImportTkbPreview();
 
                 const modal = document.getElementById("gpaImportTkbModal");
@@ -10420,42 +11311,95 @@
             function renderGpaImportTkbPreview() {
                 const select = document.getElementById("gpaImportTkbSemSelect");
                 const preview = document.getElementById("gpaImportTkbPreview");
+                const summary = document.getElementById("gpaImportTkbSummary");
                 if (!select || !preview) return;
                 const sIdx = Number(select.value) || 0;
                 const tkbSem = appState.semesters[sIdx];
-                const subjects = getUniqueSubjectsFromTimetableSemester(tkbSem);
+                const subjects =
+                    getUniqueSubjectsWithStatsFromTimetableSemester(tkbSem);
                 const gpaSem = getActiveGpaSemester();
                 const existingKeys = new Set(
                     (gpaSem?.courses || []).map((c) =>
                         normalizeCompareField(c.name),
                     ),
                 );
+                const autoCalc =
+                    document.getElementById("gpaImportAutoCredits")?.checked !==
+                    false;
+                const updateExisting = Boolean(
+                    document.getElementById("gpaImportUpdateExisting")?.checked,
+                );
+                const fallbackCredits = Math.max(
+                    1,
+                    Math.min(
+                        15,
+                        Number(
+                            document.getElementById("gpaImportDefaultCredits")
+                                ?.value,
+                        ) || 3,
+                    ),
+                );
 
                 if (subjects.length === 0) {
+                    if (summary) summary.textContent = "";
                     preview.innerHTML =
                         '<span class="text-muted">Không tìm thấy môn học nào trong học kỳ này</span>';
                     return;
                 }
 
-                preview.innerHTML = subjects
-                    .map((name) => {
-                        const exists = existingKeys.has(
-                            normalizeCompareField(name),
-                        );
+                let totalPeriodsAll = 0;
+                let totalCreditsAll = 0;
+                const rowsHtml = subjects
+                    .map((subj) => {
+                        const exists = existingKeys.has(subj.key);
+                        const cr = autoCalc
+                            ? calcCreditsFromPeriods(
+                                  subj.totalPeriods,
+                                  fallbackCredits,
+                              )
+                            : fallbackCredits;
+                        totalPeriodsAll += subj.totalPeriods;
+                        totalCreditsAll += cr;
+                        const statusText = exists
+                            ? updateExisting
+                                ? "Cập nhật TC"
+                                : "Đã có"
+                            : "Sẽ thêm";
+                        const statusColor = exists
+                            ? updateExisting
+                                ? "var(--accent)"
+                                : "var(--text-muted)"
+                            : "var(--ok)";
                         return `
                             <div class="flex items-center justify-between gap-2">
-                                <span class="${exists ? "text-muted" : "text-primary font-medium"} truncate">${escapeHtml(name)}</span>
-                                <span class="font-mono-num text-[11px] shrink-0" style="color: ${exists ? "var(--text-muted)" : "var(--ok)"};">
-                                    ${exists ? "Đã có" : "Sẽ thêm"}
-                                </span>
+                                <span class="${exists && !updateExisting ? "text-muted" : "text-primary font-medium"} truncate">${escapeHtml(subj.name)}</span>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span class="font-mono-num text-[11px] text-secondary">
+                                        ${subj.totalPeriods > 0 ? `${subj.totalPeriods} tiết → ` : ""}<strong class="text-primary font-medium">${cr} TC</strong>
+                                    </span>
+                                    <span class="font-mono-num text-[11px]" style="color: ${statusColor};">
+                                        ${statusText}
+                                    </span>
+                                </div>
                             </div>
                         `;
                     })
                     .join("");
+
+                if (summary) {
+                    summary.textContent = `Tìm thấy ${subjects.length} môn · Tổng ${totalPeriodsAll} tiết ≈ ${totalCreditsAll} TC (${GPA_PERIODS_PER_CREDIT} tiết = 1 TC)`;
+                }
+                preview.innerHTML = rowsHtml;
             }
 
             function confirmGpaImportFromTkb() {
                 const select = document.getElementById("gpaImportTkbSemSelect");
+                const autoCalc =
+                    document.getElementById("gpaImportAutoCredits")?.checked !==
+                    false;
+                const updateExisting = Boolean(
+                    document.getElementById("gpaImportUpdateExisting")?.checked,
+                );
                 const defCredits = Math.max(
                     1,
                     Math.min(
@@ -10466,37 +11410,76 @@
                         ) || 3,
                     ),
                 );
-                const defPreset =
-                    document.getElementById("gpaImportDefaultPreset")?.value ||
-                    "40-60";
+                const tplId =
+                    document.getElementById("gpaImportDefaultTemplate")
+                        ?.value || getActiveGpaTemplate().id;
+                const chosenTpl = getGpaTemplateById(tplId);
                 const tkbSem = appState.semesters[Number(select?.value) || 0];
                 const gpaSem = getActiveGpaSemester();
                 if (!tkbSem || !gpaSem) return;
 
-                const subjects = getUniqueSubjectsFromTimetableSemester(tkbSem);
-                const existingKeys = new Set(
-                    gpaSem.courses.map((c) => normalizeCompareField(c.name)),
+                const subjects =
+                    getUniqueSubjectsWithStatsFromTimetableSemester(tkbSem);
+                const existingMap = new Map(
+                    gpaSem.courses.map((c) => [
+                        normalizeCompareField(c.name),
+                        c,
+                    ]),
                 );
                 let addedCount = 0;
-                subjects.forEach((name) => {
-                    const key = normalizeCompareField(name);
-                    if (!existingKeys.has(key)) {
+                let updatedCount = 0;
+                let totalCreditsAdded = 0;
+
+                subjects.forEach((subj) => {
+                    const cr = autoCalc
+                        ? calcCreditsFromPeriods(subj.totalPeriods, defCredits)
+                        : defCredits;
+                    const existing = existingMap.get(subj.key);
+                    if (!existing) {
                         gpaSem.courses.push(
-                            createDefaultGpaCourse(name, defCredits, defPreset),
+                            createDefaultGpaCourse(
+                                subj.name,
+                                cr,
+                                chosenTpl,
+                                subj.totalPeriods,
+                            ),
                         );
-                        existingKeys.add(key);
+                        existingMap.set(subj.key, true);
                         addedCount += 1;
+                        totalCreditsAdded += cr;
+                    } else if (updateExisting) {
+                        existing.credits = cr;
+                        existing.totalPeriods = subj.totalPeriods;
+                        updatedCount += 1;
                     }
                 });
 
+                const shouldSwitch = gpaState.importSwitchToGpaAfter;
+                gpaState.importSwitchToGpaAfter = false;
                 closeGpaImportTkbModal();
                 saveGpaToStorage();
                 renderGpaAll();
-                showToast(
-                    addedCount > 0
-                        ? `Đã nhập ${addedCount} môn học từ thời khóa biểu`
-                        : "Tất cả môn trong học kỳ này đã có sẵn trong bảng điểm",
-                );
+                if (shouldSwitch) {
+                    switchMainTab("gpa");
+                }
+
+                if (addedCount > 0 && updatedCount > 0) {
+                    showToast(
+                        `Đã xuất ${addedCount} môn (${totalCreditsAdded} TC) và cập nhật ${updatedCount} môn`,
+                    );
+                } else if (addedCount > 0) {
+                    showToast(
+                        `Đã xuất ${addedCount} môn từ TKB (${totalCreditsAdded} TC theo chuẩn ${GPA_PERIODS_PER_CREDIT} tiết/TC)`,
+                    );
+                } else if (updatedCount > 0) {
+                    showToast(
+                        `Đã cập nhật tín chỉ cho ${updatedCount} môn học`,
+                    );
+                } else {
+                    showToast(
+                        "Tất cả môn trong học kỳ này đã có sẵn trong bảng điểm",
+                    );
+                }
             }
 
             // ---- Export / Import GPA JSON Backup ----
@@ -10506,6 +11489,8 @@
                     version: APP_VERSION,
                     exportedAt: new Date().toISOString(),
                     scaleMode: gpaState.scaleMode,
+                    activeTemplateId: gpaState.activeTemplateId,
+                    templates: gpaState.templates,
                     years: gpaState.years,
                 };
                 const blob = new Blob([JSON.stringify(payload, null, 2)], {
@@ -10542,6 +11527,8 @@
                         gpaState.years = normalized.years;
                         gpaState.activeYearIdx = normalized.activeYearIdx;
                         gpaState.activeSemIdx = normalized.activeSemIdx;
+                        gpaState.templates = normalized.templates;
+                        gpaState.activeTemplateId = normalized.activeTemplateId;
                         saveGpaToStorage();
                         renderGpaAll();
                         showToast("Đã khôi phục bảng điểm từ tệp JSON");
@@ -11679,7 +12666,6 @@
             // 14. LEFT EXPLORER TREE CONTROLLER & SGU SIMULATION MODE
             // =========================================================================
 
-
             function toggleExplorerTreeGroup(group, ev) {
                 if (ev) {
                     ev.preventDefault();
@@ -11721,7 +12707,10 @@
             }
 
             function applyExplorerWidth(px) {
-                const clamped = Math.max(220, Math.min(380, Math.round(px || 264)));
+                const clamped = Math.max(
+                    220,
+                    Math.min(380, Math.round(px || 264)),
+                );
                 explorerState.width = clamped;
                 document.documentElement.style.setProperty(
                     "--explorer-width",
@@ -11739,11 +12728,21 @@
                             explorerState.ttTreeOpen = p.ttTreeOpen;
                         if (typeof p.gpaTreeOpen === "boolean")
                             explorerState.gpaTreeOpen = p.gpaTreeOpen;
-                        if (typeof p.width === "number" && p.width >= 220 && p.width <= 380)
+                        if (
+                            typeof p.width === "number" &&
+                            p.width >= 220 &&
+                            p.width <= 380
+                        )
                             explorerState.width = p.width;
-                        if (p.expandedSems && typeof p.expandedSems === "object")
+                        if (
+                            p.expandedSems &&
+                            typeof p.expandedSems === "object"
+                        )
                             explorerState.expandedSems = p.expandedSems;
-                        if (p.expandedGpaYears && typeof p.expandedGpaYears === "object")
+                        if (
+                            p.expandedGpaYears &&
+                            typeof p.expandedGpaYears === "object"
+                        )
                             explorerState.expandedGpaYears = p.expandedGpaYears;
                     }
                 } catch (e) {}
@@ -11802,12 +12801,16 @@
                     if (latestX < 148) {
                         if (!explorerState.collapsed) {
                             explorerState.collapsed = true;
-                            document.documentElement.classList.add("explorer-collapsed");
+                            document.documentElement.classList.add(
+                                "explorer-collapsed",
+                            );
                         }
                     } else {
                         if (explorerState.collapsed) {
                             explorerState.collapsed = false;
-                            document.documentElement.classList.remove("explorer-collapsed");
+                            document.documentElement.classList.remove(
+                                "explorer-collapsed",
+                            );
                         }
                         applyExplorerWidth(latestX);
                     }
@@ -11819,7 +12822,9 @@
                     latestX = e.clientX;
                     handle.classList.add("is-active");
                     document.body.classList.add("is-resizing-explorer");
-                    try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+                    try {
+                        handle.setPointerCapture(e.pointerId);
+                    } catch (_) {}
                     e.preventDefault();
                 });
 
@@ -11838,7 +12843,9 @@
                     }
                     handle.classList.remove("is-active");
                     document.body.classList.remove("is-resizing-explorer");
-                    try { handle.releasePointerCapture(e.pointerId); } catch (_) {}
+                    try {
+                        handle.releasePointerCapture(e.pointerId);
+                    } catch (_) {}
                     saveExplorerPrefs();
                 };
 
@@ -11846,7 +12853,9 @@
                 handle.addEventListener("pointercancel", finishResize);
                 handle.addEventListener("dblclick", () => {
                     explorerState.collapsed = false;
-                    document.documentElement.classList.remove("explorer-collapsed");
+                    document.documentElement.classList.remove(
+                        "explorer-collapsed",
+                    );
                     applyExplorerWidth(264);
                     saveExplorerPrefs();
                 });
@@ -11873,7 +12882,10 @@
                     const ratio =
                         mode === "open"
                             ? Math.max(0, Math.min(1, currentDx / drawerWidth))
-                            : Math.max(0, Math.min(1, 1 + currentDx / drawerWidth));
+                            : Math.max(
+                                  0,
+                                  Math.min(1, 1 + currentDx / drawerWidth),
+                              );
                     const translatePx = (ratio - 1) * drawerWidth;
                     sb.style.transform = `translate3d(${translatePx}px, 0, 0)`;
                     bd.style.opacity = String(ratio.toFixed(3));
@@ -11890,12 +12902,13 @@
                 document.addEventListener(
                     "touchstart",
                     (e) => {
-                        if (window.innerWidth >= 1024 || e.touches.length !== 1) return;
+                        if (window.innerWidth >= 1024 || e.touches.length !== 1)
+                            return;
                         const t = e.touches[0];
                         const isOpen = sb.classList.contains("is-mobile-open");
                         if (!isOpen && t.clientX <= 26) {
                             mode = "open";
-                        } else if (isOpen && (t.clientX <= sb.offsetWidth + 24)) {
+                        } else if (isOpen && t.clientX <= sb.offsetWidth + 24) {
                             mode = "close";
                         } else {
                             mode = null;
@@ -11919,7 +12932,10 @@
                         const dy = t.clientY - startY;
 
                         if (!lockedHorizontal) {
-                            if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+                            if (
+                                Math.abs(dy) > Math.abs(dx) &&
+                                Math.abs(dy) > 10
+                            ) {
                                 mode = null;
                                 return;
                             }
@@ -11930,14 +12946,16 @@
                                 lockedHorizontal = true;
                                 sb.classList.add("is-dragging-drawer");
                                 bd.classList.add("is-dragging-drawer");
-                                if (mode === "open" && edge) edge.classList.add("is-active");
+                                if (mode === "open" && edge)
+                                    edge.classList.add("is-active");
                             } else {
                                 return;
                             }
                         }
 
                         currentDx = dx;
-                        if (!rafId) rafId = requestAnimationFrame(applyDrawerFrame);
+                        if (!rafId)
+                            rafId = requestAnimationFrame(applyDrawerFrame);
                     },
                     { passive: true },
                 );
@@ -11964,8 +12982,12 @@
                     }
                 };
 
-                document.addEventListener("touchend", finishTouch, { passive: true });
-                document.addEventListener("touchcancel", finishTouch, { passive: true });
+                document.addEventListener("touchend", finishTouch, {
+                    passive: true,
+                });
+                document.addEventListener("touchcancel", finishTouch, {
+                    passive: true,
+                });
             })();
 
             // 3. Global Grab-to-Pan Horizontal Drag Scrolling (Timetable Grid, GPA Tables, Day Strips)
@@ -12006,7 +13028,8 @@
                         ".timetable-viewport, .ui-segment, [data-drag-scroll]",
                     );
                     if (!container) return;
-                    if (container.scrollWidth <= container.clientWidth + 2) return;
+                    if (container.scrollWidth <= container.clientWidth + 2)
+                        return;
 
                     if (inertiaId) {
                         cancelAnimationFrame(inertiaId);
@@ -12090,13 +13113,19 @@
 
                 document.addEventListener("pointerdown", (e) => {
                     const target = e.target.closest(".week-stepper-label");
-                    if (!target || (e.pointerType === "mouse" && e.button !== 0)) return;
+                    if (
+                        !target ||
+                        (e.pointerType === "mouse" && e.button !== 0)
+                    )
+                        return;
                     pill = target;
                     startX = e.clientX;
                     dx = 0;
                     pointerId = e.pointerId;
                     pill.classList.add("is-dragging");
-                    try { pill.setPointerCapture(pointerId); } catch (_) {}
+                    try {
+                        pill.setPointerCapture(pointerId);
+                    } catch (_) {}
                 });
 
                 document.addEventListener("pointermove", (e) => {
@@ -12114,10 +13143,15 @@
                     pointerId = null;
                     el.classList.remove("is-dragging");
                     el.style.transform = "";
-                    try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+                    try {
+                        el.releasePointerCapture(e.pointerId);
+                    } catch (_) {}
 
                     const activeWeeks = getActiveWeeksList();
-                    if (finalDx <= -36 && appState.currentWeekIndex < activeWeeks.length - 1) {
+                    if (
+                        finalDx <= -36 &&
+                        appState.currentWeekIndex < activeWeeks.length - 1
+                    ) {
                         switchWeek(appState.currentWeekIndex + 1);
                     } else if (finalDx >= 36 && appState.currentWeekIndex > 0) {
                         switchWeek(appState.currentWeekIndex - 1);
@@ -12195,21 +13229,35 @@
             function renderExplorerNavigation() {
                 const ttTree = document.getElementById("explorerTimetableTree");
                 const gpaTree = document.getElementById("explorerGpaTree");
-                const ttBadge = document.getElementById("explorerTimetableBadge");
+                const ttBadge = document.getElementById(
+                    "explorerTimetableBadge",
+                );
                 const chevTt = document.getElementById("expChevronTt");
                 const chevGpa = document.getElementById("expChevronGpa");
 
                 const totalWeeks = getTotalStoredWeeksCount();
                 if (ttBadge) {
-                    ttBadge.textContent = totalWeeks > 0 ? `${totalWeeks}t` : "";
+                    ttBadge.textContent =
+                        totalWeeks > 0 ? `${totalWeeks}t` : "";
                 }
 
-                if (chevTt) chevTt.classList.toggle("is-open", explorerState.ttTreeOpen);
-                if (chevGpa) chevGpa.classList.toggle("is-open", explorerState.gpaTreeOpen);
+                if (chevTt)
+                    chevTt.classList.toggle(
+                        "is-open",
+                        explorerState.ttTreeOpen,
+                    );
+                if (chevGpa)
+                    chevGpa.classList.toggle(
+                        "is-open",
+                        explorerState.gpaTreeOpen,
+                    );
 
                 // 1. Render Timetable Explorer Tree (Semester -> Weeks) with true expand/collapse & preserved scroll
                 if (ttTree) {
-                    ttTree.classList.toggle("hidden", !explorerState.ttTreeOpen);
+                    ttTree.classList.toggle(
+                        "hidden",
+                        !explorerState.ttTreeOpen,
+                    );
                     if (explorerState.ttTreeOpen) {
                         const prevScroll = ttTree.scrollTop;
                         if (appState.semesters.length === 0) {
@@ -12219,10 +13267,15 @@
                                 </div>
                             `;
                         } else {
-                            const activeSemKey = String(appState.currentSemesterIndex);
+                            const activeSemKey = String(
+                                appState.currentSemesterIndex,
+                            );
                             if (
-                                Object.keys(explorerState.expandedSems).length === 0 &&
-                                appState.semesters[appState.currentSemesterIndex]
+                                Object.keys(explorerState.expandedSems)
+                                    .length === 0 &&
+                                appState.semesters[
+                                    appState.currentSemesterIndex
+                                ]
                             ) {
                                 explorerState.expandedSems[activeSemKey] = true;
                             }
@@ -12234,7 +13287,9 @@
                                     const isSemActive =
                                         sIdx === appState.currentSemesterIndex;
                                     const isExpanded =
-                                        explorerState.expandedSems[String(sIdx)] === true;
+                                        explorerState.expandedSems[
+                                            String(sIdx)
+                                        ] === true;
                                     const isTtTab =
                                         appState.activeTab === "timetable";
                                     const wks = Array.isArray(semObj.weeks)
@@ -12255,10 +13310,14 @@
                                                       (
                                                           w.week ||
                                                           `Tuần ${wIdx + 1}`
-                                                      ).match(/Tuần\s*\d+/i)?.[0] ||
+                                                      ).match(
+                                                          /Tuần\s*\d+/i,
+                                                      )?.[0] ||
                                                       `Tuần ${wIdx + 1}`;
                                                   const dateHint =
-                                                      String(w.week || "").match(
+                                                      String(
+                                                          w.week || "",
+                                                      ).match(
                                                           /\d{2}\/\d{2}/,
                                                       )?.[0] || "";
                                                   return `
@@ -12316,23 +13375,30 @@
 
                 // 2. Render GPA Explorer Tree (Year -> Semesters) with true expand/collapse & preserved scroll
                 if (gpaTree) {
-                    gpaTree.classList.toggle("hidden", !explorerState.gpaTreeOpen);
+                    gpaTree.classList.toggle(
+                        "hidden",
+                        !explorerState.gpaTreeOpen,
+                    );
                     if (explorerState.gpaTreeOpen) {
                         const prevScroll = gpaTree.scrollTop;
                         const aggs = computeAllGpaAggregates();
                         const isGpaTab = appState.activeTab === "gpa";
                         const activeYrKey = String(gpaState.activeYearIdx);
                         if (
-                            Object.keys(explorerState.expandedGpaYears).length === 0 &&
+                            Object.keys(explorerState.expandedGpaYears)
+                                .length === 0 &&
                             aggs.years[gpaState.activeYearIdx]
                         ) {
                             explorerState.expandedGpaYears[activeYrKey] = true;
                         }
                         gpaTree.innerHTML = aggs.years
                             .map((yObj, yIdx) => {
-                                const isYrActive = yIdx === gpaState.activeYearIdx;
+                                const isYrActive =
+                                    yIdx === gpaState.activeYearIdx;
                                 const isExpanded =
-                                    explorerState.expandedGpaYears[String(yIdx)] === true;
+                                    explorerState.expandedGpaYears[
+                                        String(yIdx)
+                                    ] === true;
                                 const yrGpa =
                                     yObj.stats.gpa4 !== null
                                         ? yObj.stats.gpa4.toFixed(2)
@@ -12343,10 +13409,13 @@
                                               const isSemActive =
                                                   isGpaTab &&
                                                   isYrActive &&
-                                                  sIdx === gpaState.activeSemIdx;
+                                                  sIdx ===
+                                                      gpaState.activeSemIdx;
                                               const sGpa =
                                                   sObj.stats.gpa4 !== null
-                                                      ? sObj.stats.gpa4.toFixed(2)
+                                                      ? sObj.stats.gpa4.toFixed(
+                                                            2,
+                                                        )
                                                       : "--";
                                               return `
                                                   <div
@@ -12397,7 +13466,9 @@
             // SETTINGS MODAL & FULL APP JSON EXPORT / IMPORT
             // =========================================================================
             function refreshSettingsModalUi() {
-                const summaryEl = document.getElementById("settingsStorageSummary");
+                const summaryEl = document.getElementById(
+                    "settingsStorageSummary",
+                );
                 if (summaryEl) {
                     const totalSem = appState.semesters.length;
                     const totalWks = getTotalStoredWeeksCount();
@@ -12441,8 +13512,16 @@
 
                 const s8 = document.getElementById("settingsScale8Btn");
                 const s5 = document.getElementById("settingsScale5Btn");
-                if (s8) s8.classList.toggle("is-active", gpaState.scaleMode === "8tier");
-                if (s5) s5.classList.toggle("is-active", gpaState.scaleMode === "5tier");
+                if (s8)
+                    s8.classList.toggle(
+                        "is-active",
+                        gpaState.scaleMode === "8tier",
+                    );
+                if (s5)
+                    s5.classList.toggle(
+                        "is-active",
+                        gpaState.scaleMode === "5tier",
+                    );
             }
 
             function openSettingsModal() {
@@ -12464,7 +13543,8 @@
             function exportFullAppBackupJson() {
                 try {
                     const includeWp = Boolean(
-                        document.getElementById("settingsIncludeWallpaper")?.checked,
+                        document.getElementById("settingsIncludeWallpaper")
+                            ?.checked,
                     );
                     const safeReadJson = (key) => {
                         try {
@@ -12484,7 +13564,10 @@
                         meta: {
                             app: "SGU-TKB-GPA",
                             schemaVersion: 2,
-                            appVersion: typeof APP_VERSION !== "undefined" ? APP_VERSION : "V1.4.0",
+                            appVersion:
+                                typeof APP_VERSION !== "undefined"
+                                    ? APP_VERSION
+                                    : "V1.4.0",
                             exportedAt: new Date().toISOString(),
                         },
                         timetable: safeReadJson(STORAGE_KEY) || {
@@ -12498,8 +13581,10 @@
                         },
                         gpa: safeReadJson(GPA_STORAGE_KEY) || gpaState,
                         glassPrefs: safeReadJson(GLASS_PREFS_KEY) || glassPrefs,
-                        explorer: safeReadJson(EXPLORER_PREFS_KEY) || explorerState,
-                        endpoint: localStorage.getItem(ENDPOINT_STORAGE_KEY) || "",
+                        explorer:
+                            safeReadJson(EXPLORER_PREFS_KEY) || explorerState,
+                        endpoint:
+                            localStorage.getItem(ENDPOINT_STORAGE_KEY) || "",
                         wallpaper: includeWp
                             ? localStorage.getItem(BG_STORAGE_KEY) || ""
                             : "",
@@ -12554,7 +13639,10 @@
                         }
 
                         let restoredParts = [];
-                        if (parsed.timetable && typeof parsed.timetable === "object") {
+                        if (
+                            parsed.timetable &&
+                            typeof parsed.timetable === "object"
+                        ) {
                             localStorage.setItem(
                                 STORAGE_KEY,
                                 JSON.stringify(parsed.timetable),
@@ -12568,36 +13656,55 @@
                             );
                             restoredParts.push("GPA");
                         }
-                        if (parsed.glassPrefs && typeof parsed.glassPrefs === "object") {
+                        if (
+                            parsed.glassPrefs &&
+                            typeof parsed.glassPrefs === "object"
+                        ) {
                             localStorage.setItem(
                                 GLASS_PREFS_KEY,
                                 JSON.stringify(parsed.glassPrefs),
                             );
                             restoredParts.push("Liquid Glass");
                         }
-                        if (parsed.explorer && typeof parsed.explorer === "object") {
+                        if (
+                            parsed.explorer &&
+                            typeof parsed.explorer === "object"
+                        ) {
                             localStorage.setItem(
                                 EXPLORER_PREFS_KEY,
                                 JSON.stringify(parsed.explorer),
                             );
                         }
-                        if (typeof parsed.endpoint === "string" && parsed.endpoint.trim()) {
+                        if (
+                            typeof parsed.endpoint === "string" &&
+                            parsed.endpoint.trim()
+                        ) {
                             localStorage.setItem(
                                 ENDPOINT_STORAGE_KEY,
                                 parsed.endpoint.trim(),
                             );
                         }
-                        if (typeof parsed.wallpaper === "string" && parsed.wallpaper.startsWith("data:image/")) {
+                        if (
+                            typeof parsed.wallpaper === "string" &&
+                            parsed.wallpaper.startsWith("data:image/")
+                        ) {
                             try {
-                                localStorage.setItem(BG_STORAGE_KEY, parsed.wallpaper);
-                                if (typeof _cachedSavedWallpaper !== "undefined") {
+                                localStorage.setItem(
+                                    BG_STORAGE_KEY,
+                                    parsed.wallpaper,
+                                );
+                                if (
+                                    typeof _cachedSavedWallpaper !== "undefined"
+                                ) {
                                     _cachedSavedWallpaper = parsed.wallpaper;
                                 }
                             } catch (_) {}
                         }
 
                         if (restoredParts.length === 0) {
-                            throw new Error("Tệp JSON không chứa dữ liệu TKB hoặc GPA hợp lệ");
+                            throw new Error(
+                                "Tệp JSON không chứa dữ liệu TKB hoặc GPA hợp lệ",
+                            );
                         }
 
                         loadFromStorage();
@@ -12650,7 +13757,9 @@
                 const btn = document.getElementById("btnSettingsClearAll");
                 if (!_clearAllArmedTimer) {
                     if (btn) btn.textContent = "Bấm lần nữa để xác nhận xóa";
-                    showToast("Bấm thêm lần nữa trong 4 giây để xác nhận xóa toàn bộ dữ liệu");
+                    showToast(
+                        "Bấm thêm lần nữa trong 4 giây để xác nhận xóa toàn bộ dữ liệu",
+                    );
                     _clearAllArmedTimer = setTimeout(() => {
                         _clearAllArmedTimer = 0;
                         if (btn) btn.textContent = "Xóa toàn bộ dữ liệu cục bộ";
@@ -12691,7 +13800,9 @@
                 const onScrollTick = () => {
                     rafPending = false;
                     if (window.innerWidth >= 1024) return;
-                    const theme = document.documentElement.getAttribute("data-theme") || "";
+                    const theme =
+                        document.documentElement.getAttribute("data-theme") ||
+                        "";
                     if (!theme.startsWith("glass-")) return;
 
                     const curY = window.scrollY || 0;
@@ -12700,14 +13811,18 @@
 
                     if (delta > 14 && !isFling) {
                         isFling = true;
-                        document.documentElement.classList.add("is-fast-scrolling");
+                        document.documentElement.classList.add(
+                            "is-fast-scrolling",
+                        );
                     }
                     if (scrollEndTimer) clearTimeout(scrollEndTimer);
                     scrollEndTimer = setTimeout(() => {
                         scrollEndTimer = 0;
                         if (isFling) {
                             isFling = false;
-                            document.documentElement.classList.remove("is-fast-scrolling");
+                            document.documentElement.classList.remove(
+                                "is-fast-scrolling",
+                            );
                         }
                     }, 140);
                 };
