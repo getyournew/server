@@ -935,66 +935,129 @@
                 transition: background-color 180ms var(--ease-std);
             }
 
-            /* Liquid Glass — Kính Sáng (giống mẫu Hoa Iris & Sóng lụa trắng) */
+            /* Liquid Glass — Kính Sáng (pha lê trong suốt, ánh phản xạ mềm & chữ sắc nét) */
             html[data-theme="glass-light"] {
-                --bg-page: #dce8f5;
-                --bg-surface: rgba(255, 255, 255, var(--glass-opacity, 0.42));
+                --bg-page: #dceaf7;
+                --bg-surface: rgba(
+                    255,
+                    255,
+                    255,
+                    calc(var(--glass-opacity, 0.42) * 0.64)
+                );
                 --bg-subtle: rgba(
                     255,
                     255,
                     255,
-                    calc(var(--glass-opacity, 0.42) * 0.72)
+                    calc(var(--glass-opacity, 0.42) * 0.44)
                 );
                 --bg-hover: rgba(
                     255,
                     255,
                     255,
-                    calc(var(--glass-opacity, 0.42) + 0.16)
+                    calc(var(--glass-opacity, 0.42) * 0.86)
                 );
                 --bg-active: rgba(
                     255,
                     255,
                     255,
-                    calc(var(--glass-opacity, 0.42) + 0.24)
+                    min(0.72, calc(var(--glass-opacity, 0.42) + 0.16))
                 );
-                --bg-input: rgba(255, 255, 255, 0.58);
+                --bg-input: rgba(255, 255, 255, 0.36);
 
-                --text-primary: #0f172a;
+                --text-primary: #0b1324;
                 --text-secondary: #1e293b;
                 --text-muted: #475569;
 
-                --border-hairline: rgba(255, 255, 255, 0.52);
-                --border-strong: rgba(255, 255, 255, 0.78);
+                --border-hairline: rgba(255, 255, 255, 0.64);
+                --border-strong: rgba(255, 255, 255, 0.88);
                 --shadow-soft:
-                    0 12px 32px -10px rgba(15, 23, 42, 0.16),
-                    0 2px 8px rgba(15, 23, 42, 0.06);
+                    0 10px 30px -10px rgba(15, 35, 72, 0.12),
+                    0 2px 8px rgba(15, 35, 72, 0.04);
                 --shadow-popover:
-                    0 20px 48px -12px rgba(15, 23, 42, 0.24),
-                    0 4px 12px rgba(15, 23, 42, 0.08);
+                    0 22px 52px -12px rgba(15, 35, 72, 0.2),
+                    0 4px 14px rgba(15, 35, 72, 0.06);
 
-                --col-today-bg: rgba(var(--accent-rgb), 0.14);
-                --col-today-head: rgba(var(--accent-rgb), 0.24);
-                --col-tomorrow-bg: rgba(var(--tomorrow-rgb), 0.1);
-                --col-tomorrow-head: rgba(var(--tomorrow-rgb), 0.18);
-                --card-tint-alpha: 0.24;
-                --card-today-tint-alpha: 0.32;
-                --card-tomorrow-tint-alpha: 0.27;
-                --card-border-alpha: 0.52;
-                --brief-tint-alpha: 0.18;
-                --mini-tint-alpha: 0.16;
+                --col-today-bg: rgba(var(--accent-rgb), 0.12);
+                --col-today-head: rgba(var(--accent-rgb), 0.2);
+                --col-tomorrow-bg: rgba(var(--tomorrow-rgb), 0.08);
+                --col-tomorrow-head: rgba(var(--tomorrow-rgb), 0.15);
+                --card-tint-alpha: 0.2;
+                --card-today-tint-alpha: 0.28;
+                --card-tomorrow-tint-alpha: 0.23;
+                --card-border-alpha: 0.56;
+                --brief-tint-alpha: 0.15;
+                --mini-tint-alpha: 0.14;
 
                 --glass-specular-shadow:
-                    inset 0 1px 0 0 rgba(255, 255, 255, var(--glass-rim, 0.65)),
-                    inset 1px 0 0 0
-                        rgba(255, 255, 255, calc(var(--glass-rim, 0.65) * 0.55)),
-                    inset 0 -1px 0 0 rgba(255, 255, 255, 0.22);
+                    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+                    inset 1px 0 0 0 rgba(255, 255, 255, 0.58),
+                    inset 0 -1px 0 0 rgba(148, 185, 235, 0.28),
+                    0 0 0 0.5px rgba(15, 35, 72, 0.05);
                 --glass-sheen-grad: linear-gradient(
-                    135deg,
-                    rgba(255, 255, 255, var(--glass-sheen, 0.28)) 0%,
-                    rgba(255, 255, 255, 0.04) 48%,
-                    rgba(255, 255, 255, 0.12) 100%
+                    138deg,
+                    rgba(255, 255, 255, 0.34) 0%,
+                    rgba(255, 255, 255, 0.06) 42%,
+                    rgba(255, 255, 255, 0.02) 70%,
+                    rgba(255, 255, 255, 0.18) 100%
                 );
-                --glass-sticky-bg: rgba(255, 255, 255, 0.72);
+                --glass-sticky-bg: rgba(255, 255, 255, 0.44);
+            }
+
+            /* Luminous light veil for glass-light wallpaper (prevents muddy gray tint) */
+            html[data-theme="glass-light"] #appWallpaperDim {
+                background-color: rgba(
+                    246,
+                    251,
+                    255,
+                    calc(var(--wp-dim, 0.14) * 0.42)
+                );
+            }
+
+            /* Crystal vibrancy boost on desktop glass-light shells */
+            @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+                html[data-theme="glass-light"] .ui-panel,
+                html[data-theme="glass-light"] .ui-modal,
+                html[data-theme="glass-light"] .explorer-sidebar,
+                html[data-theme="glass-light"] .gpa-stat-card,
+                html[data-theme="glass-light"] .gpa-course-card {
+                    backdrop-filter: blur(var(--glass-blur-eff, 14px)) saturate(145%) brightness(1.03);
+                    -webkit-backdrop-filter: blur(var(--glass-blur-eff, 14px)) saturate(145%) brightness(1.03);
+                }
+            }
+
+            html[data-theme="glass-light"] .explorer-sidebar {
+                background-color: rgba(
+                    255,
+                    255,
+                    255,
+                    calc(var(--glass-opacity, 0.42) * 0.58)
+                );
+                border-right-color: rgba(255, 255, 255, 0.72);
+            }
+
+            html[data-theme="glass-light"] .ui-btn:not(.ui-btn-primary):not(.ui-btn-ghost) {
+                background-color: rgba(255, 255, 255, 0.36);
+                border-color: rgba(255, 255, 255, 0.72);
+                box-shadow:
+                    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+                    0 2px 8px -2px rgba(15, 35, 72, 0.08);
+            }
+
+            html[data-theme="glass-light"] .ui-btn:not(.ui-btn-primary):not(.ui-btn-ghost):hover {
+                background-color: rgba(255, 255, 255, 0.56);
+                border-color: rgba(255, 255, 255, 0.92);
+            }
+
+            html[data-theme="glass-light"] .ui-segment {
+                background-color: rgba(255, 255, 255, 0.28);
+                border-color: rgba(255, 255, 255, 0.65);
+            }
+
+            html[data-theme="glass-light"] .ui-segment-btn.is-active {
+                background-color: rgba(255, 255, 255, 0.68);
+                box-shadow:
+                    0 2px 8px -2px rgba(15, 35, 72, 0.1),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.95);
             }
 
             /* Liquid Glass — Kính Tối (giống mẫu Settings nền đồi xanh) */
@@ -1057,29 +1120,63 @@
                 --glass-sticky-bg: rgba(15, 23, 36, 0.72);
             }
 
-            /* Universal High-Performance Liquid Glass: single-pass blur across all glass surfaces */
+            /* Universal High-Performance Liquid Glass: single-depth compositor budget */
             html[data-theme^="glass-"] {
                 --glass-blur-eff: var(--glass-blur, 14px);
             }
 
-            @media (hover: none), (pointer: coarse), (max-width: 1023px) {
-                html[data-theme^="glass-"] {
-                    --glass-blur-eff: calc(var(--glass-blur, 14px) * 0.78);
-                }
-            }
-
+            /* Top-level glass shells: full single-pass blur on all devices */
             html[data-theme^="glass-"] .ui-panel,
             html[data-theme^="glass-"] .ui-modal,
             html[data-theme^="glass-"] .explorer-sidebar,
             html[data-theme^="glass-"] .gpa-stat-card,
-            html[data-theme^="glass-"] .gpa-course-card,
-            html[data-theme^="glass-"] .brief-card,
-            html[data-theme^="glass-"] .tomorrow-mini-card,
-            html[data-theme^="glass-"] .grid-sticky-col,
-            html[data-theme^="glass-"] .ui-segment,
-            html[data-theme^="glass-"] .ui-btn:not(.ui-btn-primary):not(.ui-btn-ghost) {
+            html[data-theme^="glass-"] .gpa-course-card {
                 backdrop-filter: blur(var(--glass-blur-eff, 14px));
                 -webkit-backdrop-filter: blur(var(--glass-blur-eff, 14px));
+            }
+
+            /* Nested inner controls get blur ONLY on desktop GPUs (avoids recursive readbacks on mobile) */
+            @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+                html[data-theme^="glass-"] .brief-card,
+                html[data-theme^="glass-"] .tomorrow-mini-card,
+                html[data-theme^="glass-"] .grid-sticky-col,
+                html[data-theme^="glass-"] .ui-segment,
+                html[data-theme^="glass-"] .ui-btn:not(.ui-btn-primary):not(.ui-btn-ghost) {
+                    backdrop-filter: blur(var(--glass-blur-eff, 14px));
+                    -webkit-backdrop-filter: blur(var(--glass-blur-eff, 14px));
+                }
+            }
+
+            /* Mobile GPU optimization: capped single-depth blur + viewport culling + scroll-fling throttling */
+            @media (hover: none), (pointer: coarse), (max-width: 1023px) {
+                html[data-theme^="glass-"] {
+                    --glass-blur-eff: min(calc(var(--glass-blur, 14px) * 0.72), 18px);
+                }
+
+                html[data-theme^="glass-"].is-fast-scrolling {
+                    --glass-blur-eff: min(calc(var(--glass-blur, 14px) * 0.34), 8px);
+                }
+
+                html[data-theme^="glass-"].is-fast-scrolling .ui-panel,
+                html[data-theme^="glass-"].is-fast-scrolling .gpa-stat-card,
+                html[data-theme^="glass-"].is-fast-scrolling .gpa-course-card {
+                    box-shadow: var(--glass-specular-shadow) !important;
+                }
+
+                html[data-theme^="glass-"] .brief-card,
+                html[data-theme^="glass-"] .tomorrow-mini-card,
+                html[data-theme^="glass-"] .grid-sticky-col,
+                html[data-theme^="glass-"] .ui-segment,
+                html[data-theme^="glass-"] .ui-btn:not(.ui-btn-primary):not(.ui-btn-ghost) {
+                    backdrop-filter: none !important;
+                    -webkit-backdrop-filter: none !important;
+                }
+
+                .gpa-course-card,
+                .brief-card {
+                    content-visibility: auto;
+                    contain-intrinsic-size: auto 210px;
+                }
             }
 
             html[data-theme^="glass-"] .ui-panel,
@@ -1941,21 +2038,115 @@
                     gap: 6px;
                 }
 
-                .gpa-mobile-field-label {
-                    display: block;
+                /* Compact Mobile GPA Overview Grid (Hero GPA + 2-col Metrics + Year Strip) */
+                #gpaOverviewCards {
+                    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                    gap: 8px !important;
                 }
 
-                .gpa-comp-grid {
-                    grid-template-columns: 1fr 1fr;
+                #gpaOverviewCards > .gpa-stat-card {
+                    padding: 12px;
+                    gap: 4px;
+                    border-radius: 12px;
+                }
+
+                #gpaOverviewCards > .gpa-stat-card:first-child,
+                #gpaOverviewCards > .gpa-stat-card:last-child {
+                    grid-column: 1 / -1;
+                }
+
+                #gpaOverviewCards > .gpa-stat-card:last-child {
+                    padding: 10px 12px;
+                }
+
+                #gpaPeriodNavigator {
+                    padding: 10px 12px !important;
+                }
+
+                #gpaTabPanel > section.ui-panel {
+                    padding: 12px !important;
+                    gap: 12px !important;
+                }
+
+                .gpa-header-actions {
+                    display: grid !important;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    width: 100%;
+                    gap: 8px !important;
+                }
+
+                .gpa-header-actions > .ui-btn {
+                    width: 100%;
+                    justify-content: center;
+                }
+
+                .gpa-course-card {
+                    padding: 12px;
                     gap: 10px;
+                    border-radius: 12px;
+                }
+
+                .gpa-course-name-input {
+                    flex: 1 1 100% !important;
+                    width: 100% !important;
+                }
+
+                .gpa-credits-input {
+                    width: 58px !important;
+                    min-width: 58px !important;
+                    height: 36px !important;
+                    min-height: 36px !important;
+                    padding: 4px 6px !important;
+                }
+
+                .gpa-mobile-field-label {
+                    display: block;
+                    font-size: 11px;
+                    margin-bottom: 2px;
+                }
+
+                /* Sleek 2-row Mobile Component Row (Name + Delete on Row 1; Weight + Score on Row 2; Contrib strip on Row 3) */
+                .gpa-comp-grid {
+                    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 36px;
+                    gap: 8px;
                     padding: 10px;
                     border-radius: 10px;
                     background-color: var(--bg-subtle);
                     border: 1px solid var(--border-hairline);
                 }
 
+                .gpa-comp-grid .ui-input {
+                    min-height: 38px;
+                    height: 38px;
+                    padding: 6px 10px;
+                }
+
+                .gpa-comp-label-cell {
+                    grid-column: 1 / 3 !important;
+                    grid-row: 1;
+                }
+
+                .gpa-comp-del-cell {
+                    grid-column: 3;
+                    grid-row: 1;
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-end;
+                }
+
+                .gpa-comp-weight-cell {
+                    grid-column: 1;
+                    grid-row: 2;
+                }
+
+                .gpa-comp-score-cell {
+                    grid-column: 2 / 4;
+                    grid-row: 2;
+                }
+
                 .gpa-comp-contrib-cell {
                     grid-column: 1 / -1;
+                    grid-row: 3;
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
@@ -2904,7 +3095,7 @@
                             </p>
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-2">
+                        <div class="gpa-header-actions flex flex-wrap items-center gap-2">
                             <button
                                 type="button"
                                 onclick="openGpaImportFromTkbModal()"
@@ -9880,7 +10071,7 @@
                                             />
                                         </div>
 
-                                        <div class="gpa-comp-field-wrap">
+                                        <div class="gpa-comp-field-wrap gpa-comp-weight-cell">
                                             <span class="gpa-mobile-field-label">Hệ số (0–1)</span>
                                             <div class="flex items-center gap-1.5 min-w-0 w-full">
                                                 <input
@@ -9902,7 +10093,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="gpa-comp-field-wrap">
+                                        <div class="gpa-comp-field-wrap gpa-comp-score-cell">
                                             <span class="gpa-mobile-field-label">Điểm (0–10)</span>
                                             <input
                                                 type="number"
@@ -9927,7 +10118,7 @@
                                             >${contribText}</span>
                                         </div>
 
-                                        <div class="flex justify-end">
+                                        <div class="gpa-comp-del-cell flex justify-end">
                                             <button
                                                 type="button"
                                                 onclick="deleteGpaComponent('${escapeHtml(course.id)}', '${escapeHtml(g.id)}')"
@@ -12489,6 +12680,49 @@
                 refreshSettingsModalUi();
                 showToast("Đã xóa toàn bộ dữ liệu cục bộ");
             }
+
+            // Adaptive Mobile Liquid Glass Scroll-Fling Throttler (locks 60fps during rapid touch scroll)
+            (function initMobileGlassScrollThrottler() {
+                let scrollEndTimer = 0;
+                let lastY = window.scrollY || 0;
+                let isFling = false;
+                let rafPending = false;
+
+                const onScrollTick = () => {
+                    rafPending = false;
+                    if (window.innerWidth >= 1024) return;
+                    const theme = document.documentElement.getAttribute("data-theme") || "";
+                    if (!theme.startsWith("glass-")) return;
+
+                    const curY = window.scrollY || 0;
+                    const delta = Math.abs(curY - lastY);
+                    lastY = curY;
+
+                    if (delta > 14 && !isFling) {
+                        isFling = true;
+                        document.documentElement.classList.add("is-fast-scrolling");
+                    }
+                    if (scrollEndTimer) clearTimeout(scrollEndTimer);
+                    scrollEndTimer = setTimeout(() => {
+                        scrollEndTimer = 0;
+                        if (isFling) {
+                            isFling = false;
+                            document.documentElement.classList.remove("is-fast-scrolling");
+                        }
+                    }, 140);
+                };
+
+                window.addEventListener(
+                    "scroll",
+                    () => {
+                        if (!rafPending) {
+                            rafPending = true;
+                            requestAnimationFrame(onScrollTick);
+                        }
+                    },
+                    { passive: true },
+                );
+            })();
 
             document.addEventListener("keydown", (e) => {
                 if (e.key === "Escape") {
